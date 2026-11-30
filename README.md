@@ -1,44 +1,76 @@
 # Abysse
-
-English · [Русский](README.ru.md)
-
-Abysse is a desktop VPN client for Windows and macOS built on the [Mihomo](https://github.com/MetaCubeX/mihomo) core. It is a fork of [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) and is distributed under the GPL-3.0 license.
+<p align="center">
+  <img src="./src-tauri/icons/128x128@2x.png" alt="Abysse" width="128" />
+  <br>
+  <br>
+  <a href="https://github.com/killmemisa/abysse/releases">
+    <img src="https://img.shields.io/github/v/release/killmemisa/abysse" alt="Release">
+  </a>
+</p>
+<h3 align="center">Desktop VPN client for <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> on Windows and macOS</h3>
+<p align="center">English · <a href="README.ru.md">Русский</a></p>
 
 ## Features
 
-- **TUN and system proxy.** Route all system traffic through a virtual network adapter, or use the system proxy.
-- **Server selection.** Servers are shown on an interactive globe, with latency tests and an in-depth node check.
-- **Per-service routing.** Modules for YouTube, Telegram, Discord, ChatGPT, Claude, Gemini, games and other services: follow the subscription rules, connect directly, block, or route through a chosen proxy group.
-- **Presets for Russia.** Russian sites and apps bypass the VPN, a chosen browser for Russian sites bypasses it entirely, and Yandex telemetry is blocked.
-- **Kill switch (Windows).** While enabled, the internet is reachable only through the VPN.
-- **Remnawave support.** HWID, provider-managed settings and server descriptions.
-- **Region check.** Shows how online services see your connection.
-- **Automatic updates.** Signed updates are delivered through GitHub Releases.
-- **Localization.** English, Russian and Chinese.
+- [x] TUN mode and system proxy
+- [x] Per-service routing modules for YouTube, Telegram, Discord, ChatGPT, games and more
+- [x] Interactive globe with latency and in-depth node checks
+- [x] Kill switch on Windows
+- [x] Remnawave subscriptions: HWID, provider settings, server descriptions
+- [x] Signed automatic updates
+- [x] English, Russian and Chinese interface
+
+## Screenshots
+![Preview](./docs/preview.webp)
 
 ## Download
-
-Installers are available on the [Releases](https://github.com/killmemisa/abysse/releases) page.
 
 | Platform | Requirements | Package |
 | --- | --- | --- |
 | Windows | Windows 10 or 11, x64 | `Abysse_<version>_x64-setup.exe` |
 | macOS | macOS 26 or later, Apple Silicon | `Abysse_<version>_aarch64.dmg` |
 
-The macOS build is not notarized by Apple. On first launch, open **System Settings → Privacy & Security** and choose **Open Anyway**.
+Installers are on the [Releases](https://github.com/killmemisa/abysse/releases) page. The macOS build is not notarized: on first launch, choose **Open Anyway** in System Settings → Privacy & Security. [PRIVACY.md](PRIVACY.md) describes what Abysse does with your data.
 
-## Building from source
+## Development
 
-See [ABYSSE.md](ABYSSE.md).
+### Requirements
 
-## Privacy and security
+- **Node.js** 26, **pnpm** 12 and **Rust** 1.99 (pinned in `.tool-versions`)
+- **Windows:** Visual Studio C++ build tools
+- **macOS:** Xcode Command Line Tools
 
-[PRIVACY.md](PRIVACY.md) describes what the application does with your data. To report a vulnerability, follow [SECURITY.md](SECURITY.md).
+### Tech Stack
 
-## Acknowledgements
+Abysse is built with Tauri 2 + React + TypeScript.
 
-Abysse is based on [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev), runs the [Mihomo](https://github.com/MetaCubeX/mihomo) core and is built with [Tauri](https://github.com/tauri-apps/tauri). It also uses the Inter font, Twemoji, Three.js, Dashboard Icons, Simple Icons, checks from the ipregion scripts, the world-atlas map based on Natural Earth data, and the Loyalsoldier/geoip and MetaCubeX/meta-rules-dat databases with GeoLite data by MaxMind. The full list with licenses is in [THIRD_PARTY_NOTICES.md](src/public/THIRD_PARTY_NOTICES.md).
+**Frontend:** React 19, MUI, Three.js
 
-## License
+**Backend:** Rust, Tauri 2, Mihomo core, a system service for TUN mode
 
-[GPL-3.0-only](LICENSE)
+### Quick Start
+
+```bash
+git clone https://github.com/killmemisa/abysse.git
+cd abysse
+pnpm install --frozen-lockfile
+pnpm prebuild
+pnpm dev
+```
+
+### Commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Run the app in development mode |
+| `pnpm lint` | Run ESLint |
+| `pnpm typecheck` | TypeScript type checking |
+| `pnpm test` | Run unit tests |
+| `pnpm build` | Build the Windows installer |
+| `pnpm build:macos` | Build the macOS app and dmg |
+
+Build inputs, the service and platform notes are described in [ABYSSE.md](ABYSSE.md).
+
+## Credits
+
+Based on [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) by the [Clash Verge Rev team](https://github.com/clash-verge-rev).
