@@ -24,7 +24,7 @@ issues.
 Before committing, run the checks of the part you changed:
 
 ```sh
-cargo clippy-all
+cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt
 pnpm typecheck
 pnpm lint

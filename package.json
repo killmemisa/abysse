@@ -3,7 +3,6 @@
   "version": "1.1.2",
   "license": "GPL-3.0-only",
   "scripts": {
-    "prepare": "husky || true",
     "dev": "node scripts/dev.mjs dev",
     "dev:service": "node scripts/dev.mjs service",
     "dev:sidecar": "node scripts/dev.mjs sidecar",
@@ -19,10 +18,6 @@
     "web:build": "tsrs -p . --noEmit && vite build",
     "web:serve": "vite preview",
     "prebuild": "node scripts/prebuild.mjs",
-    "updater": "node scripts/updater.mjs",
-    "release-version": "node scripts/release-version.mjs",
-    "release:autobuild": "pnpm release-version autobuild",
-    "release:deploytest": "pnpm release-version deploytest",
     "eslint": "pnpm lint",
     "lint": "eslint -c eslint.config.ts --max-warnings=0 --cache --cache-location .eslintcache src",
     "lint:fix": "eslint -c eslint.config.ts --max-warnings=0 --cache --cache-location .eslintcache --fix src",
@@ -36,8 +31,6 @@
     "typecheck": "tsrs -p . --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "knip:check": "knip",
-    "knip:report": "knip --no-exit-code",
     "perf:build": "node scripts/perf/build.mjs",
     "perf:run": "node scripts/perf/run.mjs",
     "perf:compare": "node scripts/perf/compare.mjs",
@@ -138,15 +131,6 @@
     "vitest": "^5.0.1",
     "webdriverio": "10.1.0",
     "ws": "8.22.1"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,mjs}": [
-      "eslint --fix --max-warnings=0",
-      "biome format --write"
-    ],
-    "*.{css,json}": [
-      "biome format --write"
-    ]
   },
   "type": "module",
   "packageManager": "pnpm@12.16.1"
