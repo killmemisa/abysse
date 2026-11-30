@@ -1006,6 +1006,10 @@
   },
   "orbita": {
     "summary": "變更會立即儲存",
+    "simpleMode": {
+      "title": "簡潔模式",
+      "hint": "隱藏進階設定：訂閱擴充、連接埠與 DNS、工具和服務存取檢測。隱藏的設定仍然生效。"
+    },
     "tabsLabel": "設定區段",
     "tabs": {
       "general": "一般",

@@ -525,6 +525,11 @@
   .srow .ping { min-width: 64px; justify-content: flex-end; }
   .srow .ping.is-fresh b { animation: o-ping-pop .3s var(--ease-out); }
   .spinner { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .15); border-top-color: var(--accent); animation: o-orb-spin .7s linear infinite; }
+  /* the ping wait stands where the delay's digits stand: the ring is as tall and as heavy as those digits
+     (in Abysse Inter at 620 they are .74 em tall and .125 em thick; a ring reads lighter, so a little more),
+     its track in the text's own colour so it shows in every style. A border is drawn in whole pixels,
+     rounded down: under 2 px it would come out 1 px, the thin ring this replaces. */
+  .spinner.is-ping { width: .85em; height: .85em; border: max(2px, .17em) solid rgb(255 255 255 / .2); border-color: color-mix(in srgb, currentColor 30%, transparent); border-top-color: var(--accent); }
   /* one turn for every spinner (the ping wait, «Обновить»); it went missing with the old connect button */
   .picker-foot { display: flex; gap: 14px; justify-content: center; padding: 10px 0 2px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11.5px; }
   .picker-foot kbd { margin-right: 3px; }

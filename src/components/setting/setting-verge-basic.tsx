@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { AppearanceSettings } from '@/components/abysse/appearance-settings'
 import { DialogRef } from '@/components/base'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
+import { useSimpleMode } from '@/hooks/use-simple-mode'
 import { useVerge } from '@/hooks/use-verge'
 import { navigationItems } from '@/pages/_navigation-meta'
 import { copyClashEnv } from '@/services/cmds'
@@ -44,6 +45,7 @@ const SettingVergeBasic = ({ onError, part }: Props) => {
   const { t } = useTranslation()
 
   const { verge, patchVerge, mutateVerge } = useVerge()
+  const simple = useSimpleMode()
   const { language, tray_event, env_type, startup_script, start_page } =
     verge ?? {}
   const configRef = useRef<DialogRef>(null)
@@ -274,7 +276,9 @@ const SettingVergeBasic = ({ onError, part }: Props) => {
   return part === 'look' ? (
     <>
       <AppearanceSettings />
-      <SettingList title={t('settings.orbita.groups.window')}>{rows}</SettingList>
+      {!simple && (
+        <SettingList title={t('settings.orbita.groups.window')}>{rows}</SettingList>
+      )}
     </>
   ) : (
     rows

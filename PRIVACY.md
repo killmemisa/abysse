@@ -1,7 +1,7 @@
 # Privacy
 
 **Applies to:** Abysse, a fork of Clash Verge Rev 2.5.9 for Windows x64
-and macOS (Apple Silicon), version 1.1.1 of this source tree.
+and macOS (Apple Silicon), version 1.1.2 of this source tree.
 
 **Last updated:** 2026-11-30
 

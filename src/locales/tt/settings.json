@@ -994,6 +994,10 @@
   },
   "orbita": {
     "summary": "Үзгәрешләр шунда ук саклана.",
+    "simpleMode": {
+      "title": "Simple mode",
+      "hint": "Hides advanced settings: subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working."
+    },
     "tabsLabel": "Көйләүләр бүлекләре",
     "tabs": {
       "general": "Гомуми",

@@ -36,6 +36,9 @@
   --warn: #f5c57e;
   --bad: #ff8597;
   --bad-a: rgba(255, 133, 151, 0.14);
+  /* the order of rules: what goes direct, and what is turned away */
+  --route-direct: var(--ok);
+  --route-block: var(--bad);
   --line: rgba(236, 226, 255, 0.075);
   --line-2: rgba(236, 226, 255, 0.13);
   --surface: rgba(255, 255, 255, 0.028);
@@ -740,6 +743,47 @@
     border-radius: 50%;
     background: var(--warn);
     vertical-align: 1px;
+  }
+
+  /* In the flow even while hidden: showing it moves nothing, and at the end of
+     the page it stands below the last card instead of over it. */
+  .rt-savebar {
+    position: sticky;
+    /* 16 px from the window's edge: the page keeps 28 px below its content */
+    bottom: -12px;
+    z-index: 4;
+    margin-top: 16px;
+  }
+
+  .rt-savebar-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--r-lg);
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
+    transition:
+      opacity 0.18s,
+      transform 0.28s var(--ease-out),
+      visibility 0s linear 0.28s;
+  }
+
+  .rt-savebar.is-shown .rt-savebar-panel {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      opacity 0.18s,
+      transform 0.28s var(--ease-out);
+  }
+
+  .rt-savebar .rt-status {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .rt-bar {
@@ -1618,6 +1662,16 @@
   .rt-flow-policy::before {
     content: "→ ";
     color: var(--ink-4);
+  }
+
+  .rt-flow-policy.is-direct,
+  .rt-flow-route.is-direct {
+    color: var(--route-direct);
+  }
+
+  .rt-flow-policy.is-block,
+  .rt-flow-route.is-block {
+    color: var(--route-block);
   }
 
   .rt-flow-fold button {

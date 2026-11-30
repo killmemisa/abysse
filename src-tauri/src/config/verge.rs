@@ -128,6 +128,9 @@ pub struct IVerge {
     pub abysse_cosmic_enabled: Option<bool>,
     pub abysse_cosmic_depth: Option<f64>,
     pub abysse_custom_cursor: Option<bool>,
+    /// Hides the advanced places of the interface; what they set keeps working. A new installation
+    /// starts with it on (the template); a settings file from before it has none, read as off.
+    pub abysse_simple_mode: Option<bool>,
     /// The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`.
     #[specta(type = Option<std::string::String>)]
     pub abysse_style: Option<String>,
@@ -602,6 +605,7 @@ impl IVerge {
             abysse_subscription_auto_update: Some(true),
             abysse_subscription_interval_minutes: Some(0),
             abysse_provider_settings: Some(true),
+            abysse_simple_mode: Some(true),
             enable_builtin_enhanced: Some(true),
             auto_log_clean: Some(2), // 1: 1天, 2: 7天, 3: 30天, 4: 90天
             enable_auto_backup_schedule: Some(false),
@@ -706,6 +710,7 @@ impl IVerge {
         patch!(abysse_planet_style);
         patch!(abysse_network_lookup_on_connect);
         patch!(abysse_custom_cursor);
+        patch!(abysse_simple_mode);
         patch!(web_ui_list);
         patch!(clash_core);
         patch!(hotkeys);
@@ -845,6 +850,22 @@ mod tests {
             config = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&config)?)?;
             assert_eq!(config.abysse_log_protection, Some(enabled));
         }
+        Ok(())
+    }
+
+    #[test]
+    fn simple_mode_starts_on_only_in_a_new_settings_file() -> anyhow::Result<()> {
+        // Only a new installation is written from the template; a file from an earlier version
+        // keeps no field, which the interface reads as off.
+        assert_eq!(IVerge::template().abysse_simple_mode, Some(true));
+        let mut config: IVerge = serde_yaml_ng::from_str("abysse_ui_version: 2")?;
+        assert_eq!(config.abysse_simple_mode, None);
+        config.patch_config(&IVerge {
+            abysse_simple_mode: Some(false),
+            ..IVerge::default()
+        });
+        config = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&config)?)?;
+        assert_eq!(config.abysse_simple_mode, Some(false));
         Ok(())
     }
 

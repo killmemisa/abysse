@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useSearchParams } from 'react-router'
 
@@ -15,6 +15,7 @@ import { Segmented } from '@/components/orbita/segmented'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import { useProfiles } from '@/hooks/use-profiles'
 import { regionExitsKey } from '@/hooks/use-region-exits'
+import { useSimpleMode } from '@/hooks/use-simple-mode'
 import {
   useClashConfigData,
   useProxiesData,
@@ -54,7 +55,13 @@ const RegionPage = () => {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || 'en'
   const [searchParams, setSearchParams] = useSearchParams()
-  const tab = searchParams.get('tab') === 'services' ? 'services' : 'region'
+  const simple = useSimpleMode()
+  // Simple mode hides the service access tab and with it the tabs themselves.
+  const asked = searchParams.get('tab') === 'services' ? 'services' : 'region'
+  const tab = simple ? 'region' : asked
+  useEffect(() => {
+    if (simple && asked === 'services') setSearchParams({}, { replace: true })
+  }, [simple, asked, setSearchParams])
   const { current, profiles } = useProfiles()
   const { proxyView } = useProxiesData()
   const { clashConfig } = useClashConfigData()
@@ -261,20 +268,22 @@ const RegionPage = () => {
           </p>
         </div>
       </header>
-      <Segmented
-        className="tabs"
-        label={t('region.tabs.label')}
-        value={tab}
-        options={TABS.map((value) => ({
-          value,
-          label: t(`region.tabs.${value}`),
-        }))}
-        onChange={(value) =>
-          setSearchParams(value === 'services' ? { tab: value } : {}, {
-            replace: true,
-          })
-        }
-      />
+      {!simple && (
+        <Segmented
+          className="tabs"
+          label={t('region.tabs.label')}
+          value={tab}
+          options={TABS.map((value) => ({
+            value,
+            label: t(`region.tabs.${value}`),
+          }))}
+          onChange={(value) =>
+            setSearchParams(value === 'services' ? { tab: value } : {}, {
+              replace: true,
+            })
+          }
+        />
+      )}
     </>
   )
 

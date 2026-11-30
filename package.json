@@ -1,6 +1,6 @@
 {
   "name": "abysse",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "GPL-3.0-only",
   "scripts": {
     "prepare": "husky || true",
@@ -20,7 +20,6 @@
     "web:serve": "vite preview",
     "prebuild": "node scripts/prebuild.mjs",
     "updater": "node scripts/updater.mjs",
-    "updater-fixed-webview2": "node scripts/updater-fixed-webview2.mjs",
     "release-version": "node scripts/release-version.mjs",
     "release:autobuild": "pnpm release-version autobuild",
     "release:deploytest": "pnpm release-version deploytest",

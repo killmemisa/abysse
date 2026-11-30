@@ -42,21 +42,7 @@ import { changedModuleIds, reconcileModules } from './modules-reconcile'
 type Profile = IProfileItem & { uid: string }
 type Translate = ReturnType<typeof useTranslation>['t']
 
-function PageHeader({
-  dirty = false,
-  pending = false,
-  canSave = false,
-  onSave,
-  onDiscard,
-  loaded = false,
-}: {
-  dirty?: boolean
-  pending?: boolean
-  canSave?: boolean
-  loaded?: boolean
-  onSave?: () => void
-  onDiscard?: () => void
-}) {
+function PageHeader({ saved }: { saved?: boolean }) {
   const { t } = useTranslation()
   return (
     <header className="page-head">
@@ -64,44 +50,72 @@ function PageHeader({
         <h2>{t('modules.page.title')}</h2>
         <p>{t('modules.page.description')}</p>
       </div>
-      {/* Without a subscription there is nothing to save or discard. */}
-      {onSave && (
+      {/* Without a subscription there is nothing to save. */}
+      {saved !== undefined && (
         <div className="head-actions">
-          <span
-            id="rt-status"
-            className={dirty ? 'rt-status is-dirty' : 'rt-status'}
-            role="status"
-          >
-            {pending
-              ? t('modules.page.saving')
-              : dirty
-                ? t('modules.page.dirty')
-                : loaded
-                  ? t('modules.page.saved')
-                  : ''}
+          <span className="rt-status" role="status">
+            {saved ? t('modules.page.saved') : ''}
           </span>
-          <button
-            type="button"
-            id="rt-discard"
-            className="btn btn-ghost"
-            disabled={!dirty || pending}
-            onClick={onDiscard}
-          >
-            {t('modules.page.discard')}
-          </button>
-          <button
-            type="button"
-            id="rt-save"
-            className="btn btn-primary"
-            disabled={!canSave}
-            onClick={onSave}
-          >
-            <ModuleIcon name="check" />
-            {t('modules.page.save')}
-          </button>
         </div>
       )}
     </header>
+  )
+}
+
+/**
+ * Saving and discarding, shown at the foot of the scrolling page while there
+ * are changes, wherever the list is scrolled to. It keeps its place in the
+ * flow when hidden, so showing it moves nothing and it never covers the last
+ * cards.
+ */
+function SaveBar({
+  dirty,
+  pending,
+  canSave,
+  onSave,
+  onDiscard,
+}: {
+  dirty: boolean
+  pending: boolean
+  canSave: boolean
+  onSave: () => void
+  onDiscard: () => void
+}) {
+  const { t } = useTranslation()
+  return (
+    <div
+      className={dirty ? 'rt-savebar is-shown' : 'rt-savebar'}
+      inert={!dirty}
+    >
+      <div className="rt-savebar-panel glass">
+        <span id="rt-status" className="rt-status is-dirty" role="status">
+          {dirty
+            ? pending
+              ? t('modules.page.saving')
+              : t('modules.page.dirty')
+            : ''}
+        </span>
+        <button
+          type="button"
+          id="rt-discard"
+          className="btn btn-ghost"
+          disabled={!dirty || pending}
+          onClick={onDiscard}
+        >
+          {t('modules.page.discard')}
+        </button>
+        <button
+          type="button"
+          id="rt-save"
+          className="btn btn-primary"
+          disabled={!canSave}
+          onClick={onSave}
+        >
+          <ModuleIcon name="check" />
+          {t('modules.page.save')}
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -449,16 +463,7 @@ function ProfileModules({
 
   return (
     <>
-      <PageHeader
-        dirty={!!draft}
-        pending={draft?.pending}
-        canSave={
-          !!draft && !draft.pending && !conflict && !!view && !query.error
-        }
-        loaded={!!view && !query.error}
-        onSave={() => void save()}
-        onDiscard={discard}
-      />
+      <PageHeader saved={!draft && !!view && !query.error} />
       <ProfileBar
         profiles={profiles}
         selected={selected}
@@ -577,6 +582,15 @@ function ProfileModules({
           onChange={change}
         />
       )}
+      <SaveBar
+        dirty={!!draft}
+        pending={!!draft?.pending}
+        canSave={
+          !!draft && !draft.pending && !conflict && !!view && !query.error
+        }
+        onSave={() => void save()}
+        onDiscard={discard}
+      />
     </>
   )
 }

@@ -1006,6 +1006,10 @@
   },
   "orbita": {
     "summary": "Changes are saved right away",
+    "simpleMode": {
+      "title": "Simple mode",
+      "hint": "Hides advanced settings: subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working."
+    },
     "tabsLabel": "Settings sections",
     "tabs": {
       "general": "General",

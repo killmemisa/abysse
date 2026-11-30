@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 
@@ -17,10 +18,12 @@ import { SettingHwid } from '@/components/setting/setting-hwid'
 import { SettingLogProtection } from '@/components/setting/setting-log-protection'
 import SettingPing from '@/components/setting/setting-ping'
 import { SettingRegion } from '@/components/setting/setting-region'
+import { SettingSimpleMode } from '@/components/setting/setting-simple-mode'
 import { SettingSubscriptionUpdates } from '@/components/setting/setting-subscription-updates'
 import SettingSystem from '@/components/setting/setting-system'
 import SettingVergeAdvanced from '@/components/setting/setting-verge-advanced'
 import SettingVergeBasic from '@/components/setting/setting-verge-basic'
+import { useSimpleMode } from '@/hooks/use-simple-mode'
 import { openLogsDir } from '@/services/cmds'
 import { showNotice } from '@/services/notice-service'
 
@@ -56,9 +59,18 @@ const SettingPage = () => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const simple = useSimpleMode()
   const section = searchParams.get('section') || 'general'
-  const tab: Tab =
+  const wanted: Tab =
     TABS.find((name) => name === section) ?? FORMER[section] ?? 'general'
+  // Simple mode hides the Tools tab; a link to it opens General.
+  const tab: Tab = simple && wanted === 'tools' ? 'general' : wanted
+  const tabs = simple ? TABS.filter((name) => name !== 'tools') : TABS
+
+  useEffect(() => {
+    if (simple && wanted === 'tools')
+      setSearchParams({ section: 'general' }, { replace: true })
+  }, [simple, wanted, setSearchParams])
 
   const onError = (err: any) => {
     showNotice.error(err)
@@ -79,7 +91,7 @@ const SettingPage = () => {
         className="tabs"
         label={t('settings.orbita.tabsLabel')}
         value={tab}
-        options={TABS.map((value) => ({
+        options={tabs.map((value) => ({
           value,
           label: t(TAB_LABELS[value]),
         }))}
@@ -91,6 +103,7 @@ const SettingPage = () => {
         {tab === 'general' && (
           <>
             <SettingList>
+              <SettingSimpleMode onError={onError} />
               <SettingSystem part="general" onError={onError} />
               <SettingVergeBasic part="general" onError={onError} />
             </SettingList>
@@ -116,8 +129,8 @@ const SettingPage = () => {
           <>
             <SettingSystem part="network" onError={onError} />
             <KillSwitchPanel />
-            <LocalPortPanel />
-            <SettingClash part="network" onError={onError} />
+            {!simple && <LocalPortPanel />}
+            {!simple && <SettingClash part="network" onError={onError} />}
           </>
         )}
         {tab === 'look' && <SettingVergeBasic part="look" onError={onError} />}

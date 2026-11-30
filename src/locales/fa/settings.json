@@ -994,6 +994,10 @@
   },
   "orbita": {
     "summary": "تغییرات بلافاصله ذخیره می‌شوند.",
+    "simpleMode": {
+      "title": "Simple mode",
+      "hint": "Hides advanced settings: subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working."
+    },
     "tabsLabel": "بخش‌های تنظیمات",
     "tabs": {
       "general": "عمومی",

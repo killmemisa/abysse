@@ -178,6 +178,16 @@
   color-scheme: light;
 }
 
+/* Modules' order of rules: a muted green of the style's own for what goes direct (its success is
+   plain light); what is turned away keeps the style's rose. */
+:root[data-abysse-style="monochrome"] .orbita-modules {
+  --route-direct: #a9cdb6;
+}
+
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita-modules {
+  --route-direct: #2f6650;
+}
+
 /* A select outside .orbita (in a dialog) falls back to the theme hue at full
    saturation; here it takes the neutral accent instead. */
 :root[data-abysse-style="monochrome"] .orbita-select {

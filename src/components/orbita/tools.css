@@ -536,9 +536,9 @@
     font-weight: 500;
   }
 
+  /* as tall and as heavy as the 11 px digits it stands for */
   .node .spinner {
-    width: 11px;
-    height: 11px;
+    font-size: 11px;
   }
 
   /* ---------- rules: the mockup's .rule-row ---------- */

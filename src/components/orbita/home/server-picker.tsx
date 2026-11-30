@@ -808,7 +808,7 @@ export function OrbitaServerPicker({
                           {state === 'testing' ? (
                             <span className="ping">
                               <span
-                                className="spinner"
+                                className="spinner is-ping"
                                 role="status"
                                 aria-label={t('home.abysse.testing')}
                               />

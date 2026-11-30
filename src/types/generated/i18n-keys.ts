@@ -1661,6 +1661,8 @@ export const translationKeys = [
   'settings.killSwitch.localNetwork.hint',
   'settings.killSwitch.localNetwork.inactive',
   'settings.orbita.summary',
+  'settings.orbita.simpleMode.title',
+  'settings.orbita.simpleMode.hint',
   'settings.orbita.tabsLabel',
   'settings.orbita.tabs.general',
   'settings.orbita.tabs.network',

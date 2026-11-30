@@ -22,7 +22,22 @@ import {
   type RuleOrder,
 } from './module-order'
 
-export type CardFace = { badge: ReactNode; name: string; route: string }
+export type CardFace = {
+  badge: ReactNode
+  name: string
+  route: string
+  /** «direct» and «block» routes are coloured like the rules' DIRECT and REJECT. */
+  routeKind?: string
+}
+
+/** The class that colours a rule's policy: going direct, or turned away. */
+function policyTone(policy: string) {
+  const name = policy.toUpperCase()
+  if (name === 'DIRECT') return ' is-direct'
+  if (name === 'REJECT' || name === 'REJECT-DROP' || name === 'BLOCK')
+    return ' is-block'
+  return ''
+}
 
 type Props = {
   order: RuleOrder
@@ -110,11 +125,24 @@ function Card({
       <span className="svc-copy">
         <strong>{face.name}</strong>
         <small>
-          {placement.lost
-            ? t('modules.order.lost')
-            : pinned
-              ? `${face.route} · ${t('modules.order.pinned')}`
-              : face.route}
+          {placement.lost ? (
+            t('modules.order.lost')
+          ) : (
+            <>
+              <span
+                className={
+                  face.routeKind === 'direct'
+                    ? 'rt-flow-route is-direct'
+                    : face.routeKind === 'block'
+                      ? 'rt-flow-route is-block'
+                      : 'rt-flow-route'
+                }
+              >
+                {face.route}
+              </span>
+              {pinned && ` · ${t('modules.order.pinned')}`}
+            </>
+          )}
         </small>
       </span>
       {pinned && (
@@ -263,7 +291,9 @@ export function ModulesOrder({
                     <em> · {parts.options.join(', ')}</em>
                   )}
                 </span>
-                <span className="rt-flow-policy">{parts.policy}</span>
+                <span className={`rt-flow-policy${policyTone(parts.policy)}`}>
+                  {parts.policy}
+                </span>
               </Fixed>
             )
           })}

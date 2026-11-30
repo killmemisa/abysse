@@ -1006,6 +1006,10 @@
   },
   "orbita": {
     "summary": "更改会立即保存",
+    "simpleMode": {
+      "title": "简洁模式",
+      "hint": "隐藏高级设置：订阅扩展、端口与 DNS、工具和服务访问检测。隐藏的设置仍然生效。"
+    },
     "tabsLabel": "设置分区",
     "tabs": {
       "general": "常规",

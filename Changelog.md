@@ -1,3 +1,11 @@
+## Abysse 1.1.2
+
+- Settings → General: Simple mode hides advanced settings — subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working. New installations start with it on.
+- Modules: while there are unsaved changes, Discard and Save changes stay at the bottom of the page wherever the list is scrolled.
+- Modules → Order: routes that go DIRECT are green, and REJECT and BLOCK are red.
+- The ring that stands in for a server's delay while it is measured is now as tall and as heavy as the digits it replaces.
+- Home: an address in Crimea is shown in Russia on the globe and in the address card, as the services you reach see it.
+
 ## Abysse 1.1.1
 
 - Home: the liquid glass of the connect button, the server card and the server list costs the computer far less: the window no longer sends the graphics card a new copy of it with every refresh of the screen.

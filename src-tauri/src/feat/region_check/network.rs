@@ -109,6 +109,10 @@ async fn read_saved(path: &std::path::Path) -> Option<NetworkLookup> {
     serde_json::from_slice::<NetworkLookup>(&bytes)
         .ok()
         .filter(|lookup| lookup.info.is_some())
+        .map(|mut lookup| {
+            lookup.info = lookup.info.map(russian_crimea);
+            lookup
+        })
 }
 
 pub(super) async fn save(lookup: &NetworkLookup) {
@@ -238,6 +242,42 @@ fn ip_sb(json: &Value) -> Option<NetworkInfo> {
     })
 }
 
+/// Crimea and Sevastopol in the languages the services answer in; the last seven are Sevastopol's.
+const CRIMEA: [&str; 13] = [
+    "crime", "krim", "крым", "крим", "クリミア", "克里米亚", "sevastop", "sewastop", "sebastop", "севастоп",
+    "セヴァストポリ", "セバストポリ", "塞瓦斯托波尔",
+];
+
+/// Whether an answer places the address in Crimea: by the region's name, by Sevastopol as the
+/// city, or by coordinates south of the Perekop isthmus.
+fn in_crimea(info: &NetworkInfo) -> bool {
+    let names = |value: Option<&str>, parts: &[&str]| {
+        value.is_some_and(|value| {
+            let value = value.to_lowercase();
+            parts.iter().any(|part| value.contains(part))
+        })
+    };
+    let placed = matches!(
+        (info.latitude, info.longitude),
+        (Some(latitude), Some(longitude))
+            if (44.3..=46.18).contains(&latitude)
+                && (32.4..=36.65).contains(&longitude)
+                // North of 46° only the Perekop isthmus is Crimean; Skadovsk, Chonhar and
+                // Henichesk are not.
+                && (latitude <= 46.0 || (33.4..=34.1).contains(&longitude))
+    );
+    names(info.region.as_deref(), &CRIMEA) || names(info.city.as_deref(), &CRIMEA[6..]) || placed
+}
+
+/// Crimean addresses are Russian, whatever a lookup service calls them: the services the user
+/// reaches see them as Russian, and so do the globe and the address card (owner, 30.11).
+fn russian_crimea(mut info: NetworkInfo) -> NetworkInfo {
+    if matches!(info.country.as_deref(), None | Some("UA")) && in_crimea(&info) {
+        info.country = Some("RU".into());
+    }
+    info
+}
+
 /// The language ipwho.is names places in, for the interface language.
 fn place_language(language: &str) -> &'static str {
     match language {
@@ -268,7 +308,7 @@ pub(super) async fn lookup<P: Probe>(probe: &P, language: &str) -> Option<Networ
             && response.status == 200
             && let Some(info) = response.json().as_ref().and_then(parse)
         {
-            return Some(info);
+            return Some(russian_crimea(info));
         }
     }
     None
@@ -358,5 +398,48 @@ mod tests {
         assert_eq!(autonomous_system("Rostelecom"), (None, Some("Rostelecom".into())));
         assert_eq!(place_language("zhtw"), "zh-CN");
         assert_eq!(place_language("fa"), "en");
+    }
+
+    #[tokio::test]
+    async fn crimean_addresses_are_russian() {
+        let probe = Recorded::new(&[(
+            "https://ipwho.is/?lang=en",
+            200,
+            r#"{"success":true,"ip":"203.0.113.40","country_code":"UA","region":"Autonomous Republic of Crimea",
+               "city":"Simferopol","latitude":44.9521,"longitude":34.1024}"#,
+        )]);
+        assert_eq!(lookup(&probe, "en").await.unwrap().country.as_deref(), Some("RU"));
+        let sevastopol = Recorded::new(&[
+            ("https://ipwho.is/?lang=ru", 200, r#"{"success":false}"#),
+            (
+                "https://ipinfo.io/json",
+                200,
+                r#"{"ip":"203.0.113.41","city":"Sevastopol","region":"Sevastopol","country":"UA","loc":"44.6054,33.5221"}"#,
+            ),
+        ]);
+        assert_eq!(lookup(&sevastopol, "ru").await.unwrap().country.as_deref(), Some("RU"));
+        let place = |country: &str, region: Option<&str>, latitude: f64, longitude: f64| NetworkInfo {
+            ip: "203.0.113.42".into(),
+            isp: None,
+            organization: None,
+            asn: None,
+            city: None,
+            region: region.map(Into::into),
+            country: Some(country.into()),
+            latitude: Some(latitude),
+            longitude: Some(longitude),
+            timezone: None,
+            source: "test".into(),
+        };
+        // Kerch by its coordinates alone; Armyansk on the isthmus.
+        assert_eq!(russian_crimea(place("UA", None, 45.3566, 36.4675)).country.as_deref(), Some("RU"));
+        assert_eq!(russian_crimea(place("UA", None, 46.1092, 33.6923)).country.as_deref(), Some("RU"));
+        // Kherson, Henichesk and Skadovsk stay Ukrainian, and other countries are left alone.
+        for (latitude, longitude) in [(46.6354, 32.6169), (46.1717, 34.8034), (46.1167, 32.9113)] {
+            let info = russian_crimea(place("UA", Some("Kherson Oblast"), latitude, longitude));
+            assert_eq!(info.country.as_deref(), Some("UA"));
+        }
+        let krimpen = russian_crimea(place("NL", Some("Krimpen aan den IJssel"), 51.91, 4.6));
+        assert_eq!(krimpen.country.as_deref(), Some("NL"));
     }
 }

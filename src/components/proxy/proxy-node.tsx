@@ -87,7 +87,7 @@ export const ProxyNode = memo(function ProxyNode({
         >
           {state === 'testing' ? (
             <span
-              className="spinner"
+              className="spinner is-ping"
               role="status"
               aria-label={t('home.abysse.testing')}
             />

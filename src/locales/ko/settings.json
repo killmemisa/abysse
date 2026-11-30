@@ -994,6 +994,10 @@
   },
   "orbita": {
     "summary": "변경 사항은 바로 저장됩니다.",
+    "simpleMode": {
+      "title": "Simple mode",
+      "hint": "Hides advanced settings: subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working."
+    },
     "tabsLabel": "설정 섹션",
     "tabs": {
       "general": "일반",

@@ -428,6 +428,7 @@ export function ModulesPanel({
             badge: badgeOf(row),
             name: moduleInfo(row, view.catalog).name,
             route: routeFace(row).route.title,
+            routeKind: routeFace(row).route.kind,
           })}
           onChange={(next, id) => onChange(next, id, view)}
         />

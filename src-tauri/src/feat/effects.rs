@@ -77,6 +77,7 @@ verge_registry! {
     abysse_planet_style => NoEffect;
     abysse_network_lookup_on_connect => NoEffect;
     abysse_custom_cursor => NoEffect;
+    abysse_simple_mode => NoEffect;
     abysse_style => NoEffect;
     abysse_ping => Tun;
     abysse_ping_expected_status => NoEffect;

@@ -38,6 +38,12 @@ test('routing modules through the production sidebar and the synthetic IPC bound
     await page.getByRole('menuitemradio', { name: label }).click()
   }
   async function pick(combobox, name) {
+    // The list closes when the page scrolls: the field is brought into view
+    // first, as a person scrolls before clicking.
+    await combobox.scrollIntoViewIfNeeded()
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    )
     await combobox.click()
     await page.getByRole('option', { name, exact: true }).click()
   }

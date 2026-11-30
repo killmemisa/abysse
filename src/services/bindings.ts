@@ -692,6 +692,11 @@ export type IVerge_Deserialize = {
   abysse_cosmic_enabled?: boolean | null
   abysse_cosmic_depth?: number | null
   abysse_custom_cursor?: boolean | null
+  /**
+   *  Hides the advanced places of the interface; what they set keeps working. A new installation
+   *  starts with it on (the template); a settings file from before it has none, read as off.
+   */
+  abysse_simple_mode?: boolean | null
   /**  The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`. */
   abysse_style?: string | null
   /**
@@ -852,6 +857,11 @@ export type IVerge_Serialize = {
   abysse_cosmic_enabled: boolean | null
   abysse_cosmic_depth: number | null
   abysse_custom_cursor: boolean | null
+  /**
+   *  Hides the advanced places of the interface; what they set keeps working. A new installation
+   *  starts with it on (the template); a settings file from before it has none, read as off.
+   */
+  abysse_simple_mode: boolean | null
   /**  The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`. */
   abysse_style: string | null
   /**

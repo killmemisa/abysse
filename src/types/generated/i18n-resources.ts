@@ -2212,6 +2212,10 @@ export interface TranslationResources {
           windowsCountry: string
           windowsHint: string
         }
+        simpleMode: {
+          hint: string
+          title: string
+        }
         summary: string
         tabs: {
           about: string

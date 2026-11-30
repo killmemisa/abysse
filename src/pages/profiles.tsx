@@ -42,6 +42,7 @@ import {
 } from '@/components/profile/profile-viewer'
 import { ConfigViewer } from '@/components/setting/mods/config-viewer'
 import { useProfiles } from '@/hooks/use-profiles'
+import { useSimpleMode } from '@/hooks/use-simple-mode'
 import {
   createProfile,
   deleteProfile,
@@ -98,6 +99,7 @@ const debugProfileSwitch = (action: string, profile: string) => {
 
 const ProfilePage = () => {
   const { t } = useTranslation()
+  const simple = useSimpleMode()
   const location = useLocation()
   const navigate = useNavigate()
   const { uid: moduleProfile, select: selectModuleProfile } = useModuleDrafts()
@@ -1113,23 +1115,25 @@ const ProfilePage = () => {
             )}
           </DragDropProvider>
 
-          <section
-            className="sub-ext glass"
-            aria-labelledby="profile-ext-title"
-          >
-            <div className="sub-ext-head">
-              <h3 id="profile-ext-title">
-                {t('profiles.page.orbita.extensions')}
-              </h3>
-              <small>{t('profiles.page.orbita.extensionsHint')}</small>
-            </div>
-            <ProfileMore id="Merge" onSave={handlers.extension} />
-            <ProfileMore
-              id="Script"
-              logInfo={chainLogs.Script}
-              onSave={handlers.extension}
-            />
-          </section>
+          {!simple && (
+            <section
+              className="sub-ext glass"
+              aria-labelledby="profile-ext-title"
+            >
+              <div className="sub-ext-head">
+                <h3 id="profile-ext-title">
+                  {t('profiles.page.orbita.extensions')}
+                </h3>
+                <small>{t('profiles.page.orbita.extensionsHint')}</small>
+              </div>
+              <ProfileMore id="Merge" onSave={handlers.extension} />
+              <ProfileMore
+                id="Script"
+                logInfo={chainLogs.Script}
+                onSave={handlers.extension}
+              />
+            </section>
+          )}
         </div>
 
         {batchConfirmUsed && (

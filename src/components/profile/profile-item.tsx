@@ -22,6 +22,7 @@ import { GroupsEditorViewer } from '@/components/profile/groups-editor-viewer'
 import { RulesEditorViewer } from '@/components/profile/rules-editor-viewer'
 import { useEditorDocument } from '@/hooks/use-editor-document'
 import { useRoutingModules } from '@/hooks/use-routing-modules'
+import { useSimpleMode } from '@/hooks/use-simple-mode'
 import { useVerge } from '@/hooks/use-verge'
 import {
   getNextUpdateTime,
@@ -148,6 +149,7 @@ const ProfileItemBase = (props: ProfileItemProps) => {
 
   const { t } = useTranslation()
   const { verge } = useVerge()
+  const simple = useSimpleMode()
   const now = useNow(30_000)
   const [menu, setMenu] = useState<OrbitaMenuAnchor | null>(null)
   const [failure, setFailure] = useState('')
@@ -545,28 +547,28 @@ const ProfileItemBase = (props: ProfileItemProps) => {
       disabled: !option?.rules,
       run: () => setRulesOpen(true),
     },
-    {
+    !simple && {
       id: 'proxies',
       icon: 'globe',
       label: t('profiles.components.orbitaCard.proxies'),
       disabled: !option?.proxies,
       run: () => setProxiesOpen(true),
     },
-    {
+    !simple && {
       id: 'groups',
       icon: 'grid',
       label: t('profiles.components.orbitaCard.groups'),
       disabled: !option?.groups,
       run: () => setGroupsOpen(true),
     },
-    {
+    !simple && {
       id: 'merge',
       icon: 'file',
       label: t('profiles.components.orbitaCard.merge'),
       disabled: !option?.merge,
       run: () => setMergeOpen(true),
     },
-    {
+    !simple && {
       id: 'script',
       icon: 'file',
       label: t('profiles.components.orbitaCard.script'),

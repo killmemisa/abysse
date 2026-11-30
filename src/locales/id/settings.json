@@ -994,6 +994,10 @@
   },
   "orbita": {
     "summary": "Perubahan langsung disimpan.",
+    "simpleMode": {
+      "title": "Simple mode",
+      "hint": "Hides advanced settings: subscription extensions, ports and DNS, tools and the service access check. Hidden settings keep working."
+    },
     "tabsLabel": "Bagian pengaturan",
     "tabs": {
       "general": "Umum",
