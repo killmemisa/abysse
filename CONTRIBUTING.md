@@ -19,7 +19,7 @@ issues.
 - code, comments and commit messages in English, commit subjects in Conventional Commits
   (`fix(sysproxy): …`);
 - minimal diffs that match the surrounding code;
-- one changelog line per user-visible change, following [template/Changelog.md](template/Changelog.md).
+- one line in `Changelog.md` per user-visible change, describing what the user sees.
 
 Before committing, run the checks of the part you changed:
 

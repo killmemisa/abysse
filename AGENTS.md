@@ -32,8 +32,8 @@ These rules apply to every change, whether human- or agent-authored.
 8. **Disclose AI automation.** When an agent creates or co-creates a pull request or issue,
    append a final body line with the model and effort used (e.g. `Assisted by: <model> High`).
    Effort may be omitted when the runtime does not report it.
-9. **Changelog.** Entries follow the rules in [`template/Changelog.md`](template/Changelog.md):
-   one line per user-visible change, no internals.
+9. **Changelog.** Add entries under the upcoming version in `Changelog.md`: one line per
+   user-visible change, describing what the user sees, not the internals.
 
 ## Issues and pull requests
 
