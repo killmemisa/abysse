@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "연결",
+    "orbita": {
+      "total": "합계",
+      "search": "호스트 또는 앱",
+      "pause": "업데이트 일시 중지",
+      "resume": "업데이트 다시 시작",
+      "app": "앱",
+      "speed": "속도",
+      "time": "시간",
+      "started": "시작됨",
+      "idle": "유휴",
+      "emptyTitle": "연결 없음",
+      "emptyHint": "앱이 Abysse를 통해 데이터를 보내기 시작하면 여기에 표시됩니다.",
+      "emptySearch": "찾을 수 없습니다. 검색어를 바꾸세요.",
+      "emptyClosed": "이번 세션에서 닫힌 연결이 여기에 표시됩니다.",
+      "thisComputer": "이 컴퓨터",
+      "rule": "규칙 {{rule}}",
+      "port": "포트 {{port}}",
+      "duration": "지속 시간",
+      "network": "네트워크",
+      "closePanel": "패널 닫기",
+      "frozen": "업데이트가 일시 중지되었습니다"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "호스트",
+      "dlSpeed": "다운로드 속도",
+      "ulSpeed": "업로드 속도",
+      "chains": "체인",
+      "rule": "규칙",
+      "process": "프로세스",
+      "time": "시간",
+      "source": "소스",
+      "destination": "목적지",
+      "destinationPort": "목적지 포트",
+      "type": "유형"
+    },
+    "order": {
+      "default": "기본",
+      "uploadSpeed": "업로드 속도",
+      "downloadSpeed": "다운로드 속도"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "연결 닫기",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "열",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

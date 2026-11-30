@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "Тоташулар",
+    "orbita": {
+      "total": "барысы",
+      "search": "Хост яки кушымта",
+      "pause": "Яңартуны туктатып тору",
+      "resume": "Яңартуны дәвам итү",
+      "app": "Кушымта",
+      "speed": "Тизлек",
+      "time": "Вакыт",
+      "started": "Башланды",
+      "idle": "эшсез",
+      "emptyTitle": "Тоташулар юк",
+      "emptyHint": "Кушымталар Abysse аша мәгълүмат җибәрә башлагач, алар монда күренә.",
+      "emptySearch": "Берни дә табылмады. Эзләүне үзгәртегез.",
+      "emptyClosed": "Бу сессиядә ябылган тоташулар монда күренә.",
+      "thisComputer": "Бу компьютер",
+      "rule": "Кагыйдә {{rule}}",
+      "port": "Порт {{port}}",
+      "duration": "Дәвамлылык",
+      "network": "Челтәр",
+      "closePanel": "Панельне ябу",
+      "frozen": "Яңартулар туктатылган"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "Хост",
+      "dlSpeed": "Йөкләү тизл.",
+      "ulSpeed": "Чыгару тизл.",
+      "chains": "Чылбырлар",
+      "rule": "Кагыйдә",
+      "process": "Процесс",
+      "time": "Тоташу вакыты",
+      "source": "Чыганак адресы",
+      "destination": "Максат IP-адресы",
+      "destinationPort": "Барасы порты",
+      "type": "Төр"
+    },
+    "order": {
+      "default": "Default",
+      "uploadSpeed": "Йөкләү (чыгару) тизлеге",
+      "downloadSpeed": "Йөкләү тизлеге"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "Тоташуны ябу",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "Баганалар",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

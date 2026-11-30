@@ -1,0 +1,789 @@
+/* Settings → Tools (proxy groups, rules, access to services, diagnostics) as
+   pages on the Orbita stage. Their wording and sections follow the mockup's
+   tool sheets (js/app.js TOOLS, styles.css .grp/.node/.rule-row/.kv/.f-list);
+   the material is the shared .glass. Scoped to .orbita like the other screens. */
+
+.orbita {
+  .page-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-tool > .page-head {
+    flex: none;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .page-tool > .page-head > div:first-child {
+    min-width: 0;
+  }
+
+  /* A column of panels scrolls as a whole. The gutter is reserved on both sides,
+     so with it the panels keep 30 px from the sidebar and from the window edge. */
+  .page-tool.is-scroll {
+    overflow-y: auto;
+    scrollbar-gutter: stable both-edges;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .page-tool.is-scroll > * {
+    flex: none;
+  }
+
+  .page-tool.is-scroll > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Back to Settings → Tools: the tools are a level below Settings. */
+  .tool-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    margin: -4px 0 6px -6px;
+    padding: 0 9px 0 4px;
+    border-radius: 7px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+    font-weight: 560;
+    text-decoration: none;
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+
+  .tool-back:hover {
+    color: var(--ink);
+    background: rgb(255 255 255 / 5%);
+  }
+
+  .tool-back .ic {
+    width: 15px;
+    height: 15px;
+    transform: scaleX(-1);
+  }
+
+  .page-tool .page-head .head-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .btn .ic.is-spinning {
+    animation: o-orb-spin 0.9s linear infinite;
+  }
+
+  /* ---------- a panel that holds one long list ---------- */
+  .tool-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    container-type: inline-size;
+  }
+
+  .tool-bar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 14px 14px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tool-bar .search {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .tool-bar .search input {
+    width: 100%;
+  }
+
+  .tool-bar-count {
+    flex: none;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .tool-panel > .tool-state {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .tool-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 40px 24px;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  .tool-state > .ic {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 4px;
+    color: var(--ink-3);
+  }
+
+  .tool-state > strong {
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .tool-state > span {
+    max-width: 52ch;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .tool-state > .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .tool-state .spinner {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 6px;
+  }
+
+  /* What follows a long list in the same scroll (providers, rule sets): the
+     mockup's .f-section over an .f-list, cut into list rows. */
+  .list-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 14px 0 8px 2px;
+  }
+
+  .list-section > span {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .list-section > span small {
+    display: block;
+    margin-top: 2px;
+    color: var(--warn);
+    font-size: 12px;
+    font-weight: 450;
+  }
+
+  .list-item.is-last {
+    padding-bottom: 6px;
+  }
+
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 58px;
+    padding: 0 12px;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line),
+      inset 0 1px 0 var(--line);
+  }
+
+  .list-item.is-first > .list-row {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .list-item.is-last > .list-row {
+    border-radius: 0 0 12px 12px;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line),
+      inset 0 1px 0 var(--line),
+      inset 0 -1px 0 var(--line);
+  }
+
+  .list-item.is-first.is-last > .list-row {
+    border-radius: 12px;
+  }
+
+  .list-row-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .list-row-copy strong,
+  .list-row-copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .list-row-copy strong {
+    font-size: 13px;
+    font-weight: 560;
+  }
+
+  .list-row-copy small {
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  /* The rules run edge to edge; what follows them keeps the panel's inset. */
+  .page-tool-rules :is(.list-section, .list-item) {
+    margin: 0 4px 0 14px;
+  }
+
+  .page-tool-rules .list-item.is-last {
+    padding-bottom: 14px;
+  }
+
+  .sgroup-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px 6px;
+  }
+
+  .sgroup-head .sgroup-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .sgroup-head .sgroup-title small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-weight: 450;
+  }
+
+  .sgroup > .tool-rows:first-child > .tool-row:first-child,
+  .sgroup-head + .tool-rows > .tool-row:first-child {
+    border-top: 0;
+  }
+
+  .tool-note {
+    flex: none;
+    align-items: center;
+    margin: 12px 14px 0;
+  }
+
+  .tool-note > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tool-note strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .page-tool a.btn {
+    text-decoration: none;
+  }
+
+  /* ---------- proxy groups: the mockup's .grp blocks, cut into list rows ---------- */
+  .grp-item {
+    position: relative;
+  }
+
+  .grp-item.is-last {
+    padding-bottom: 12px;
+  }
+
+  .grp-item > .grp-head {
+    height: 56px;
+    border-radius: 12px 12px 0 0;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line),
+      inset 0 1px 0 var(--line);
+  }
+
+  .grp-item.is-collapsed > .grp-head {
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .grp-head strong,
+  .grp-head small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .grp-head .icon-btn .ic {
+    width: 16px;
+    height: 16px;
+  }
+
+  .grp-fold .ic {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .grp-item.is-collapsed .grp-fold .ic {
+    transform: rotate(-90deg);
+  }
+
+  .grp-head .icon-btn[aria-pressed='true'] {
+    color: var(--accent-hi);
+    background: var(--a12);
+  }
+
+  /* In a narrow window the latency button keeps only its icon, so the group's note fits. */
+  @container (max-width: 760px) {
+    .grp-test {
+      width: 30px;
+      padding: 0;
+    }
+
+    .grp-test > span {
+      display: none;
+    }
+  }
+
+  .grp-item > .grp-nodes {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 6px;
+    height: 40px;
+    padding: 3px 8px;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line);
+  }
+
+  .grp-item.is-first > .grp-nodes {
+    height: 45px;
+    padding-top: 8px;
+  }
+
+  .grp-item.is-last > .grp-nodes {
+    height: 45px;
+    padding-bottom: 8px;
+    border-radius: 0 0 12px 12px;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line),
+      inset 0 -1px 0 var(--line);
+  }
+
+  .grp-item.is-first.is-last > .grp-nodes {
+    height: 50px;
+  }
+
+  .grp-item > .grp-empty {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 14px;
+    border-radius: 0 0 12px 12px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+    box-shadow:
+      inset 1px 0 0 var(--line),
+      inset -1px 0 0 var(--line),
+      inset 0 -1px 0 var(--line);
+  }
+
+  /* A node: choosing it is one button, its latency is another. */
+  .node {
+    position: relative;
+    height: 34px;
+    min-width: 0;
+    gap: 0;
+    padding: 0;
+  }
+
+  .node:hover {
+    background: rgb(255 255 255 / 5%);
+    color: var(--ink);
+  }
+
+  .node.is-on:hover {
+    background: var(--a12);
+  }
+
+  .node.is-locked:not(.is-on) {
+    color: var(--ink-3);
+  }
+
+  .node.is-locked:not(.is-on):hover {
+    background: rgb(255 255 255 / 2.5%);
+  }
+
+  .node-pick {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 4px 0 8px;
+    border-radius: 9px 0 0 9px;
+    color: inherit;
+    text-align: left;
+  }
+
+  .node-pick:disabled {
+    opacity: 1;
+  }
+
+  .node-pick:only-child {
+    padding-right: 8px;
+    border-radius: 9px;
+  }
+
+  .node-pick:focus-visible,
+  .node-ping:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .node-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .node .flag {
+    width: 21px;
+    height: 14px;
+    border-radius: 2px;
+  }
+
+  .node .flag-none {
+    display: grid;
+    place-items: center;
+    color: var(--ink-3);
+    background: rgb(255 255 255 / 4%);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .node .flag-none .ic {
+    width: 11px;
+    height: 11px;
+  }
+
+  .node-chip {
+    flex: none;
+    height: 16px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .node-ping {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 46px;
+    height: 100%;
+    padding: 0 8px 0 4px;
+    border-radius: 0 9px 9px 0;
+    transition: background 0.15s;
+  }
+
+  .node-ping:hover:not(:disabled) {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .node-ping:disabled {
+    opacity: 1;
+  }
+
+  .node .bars {
+    display: none;
+  }
+
+  .node .ping {
+    gap: 0;
+  }
+
+  .node .ping-num {
+    font-size: 11px;
+  }
+
+  .node .ping.is-idle b {
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .node .ping.is-fail b {
+    color: var(--bad);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .node .spinner {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* ---------- rules: the mockup's .rule-row ---------- */
+  .rule-item {
+    display: grid;
+    grid-template-columns: 38px minmax(96px, 150px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding: 0 12px 0 8px;
+    border-bottom: 1px solid rgb(236 226 255 / 4.5%);
+    color: var(--ink-2);
+    font-size: 12.5px;
+  }
+
+  .rule-item .rule-n {
+    color: var(--ink-3);
+  }
+
+  .rule-item .rule-type {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rule-item .rule-pay {
+    user-select: text;
+  }
+
+  .rule-item .rule-pay.is-rest {
+    color: var(--ink-3);
+    font-family: var(--font);
+  }
+
+  .rule-item .chip {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rule-item .chip.is-reject {
+    color: var(--bad);
+    background: var(--bad-a);
+  }
+
+  /* Panels whose rows split into two columns when there is room. */
+  .tool-cq {
+    container-type: inline-size;
+  }
+
+  /* ---------- lists of checks: services, sites ---------- */
+  .tool-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 58px;
+    padding: 10px 14px 10px 18px;
+    border-top: 1px solid var(--line);
+    background: transparent;
+  }
+
+  .tool-row .status-dot-sm {
+    flex: none;
+  }
+
+  .tool-row-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .tool-row-copy strong {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 560;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-row-copy small {
+    overflow: hidden;
+    color: var(--ink-3);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-row-copy small.is-ok {
+    color: var(--ok);
+  }
+
+  .tool-row-copy small.is-bad {
+    color: var(--bad);
+  }
+
+  .tool-row-copy small.is-warn {
+    color: var(--warn);
+  }
+
+  .tool-row-side {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .tool-row-side .icon-btn .ic {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tool-result {
+    min-width: 72px;
+    text-align: right;
+  }
+
+  .tool-result.is-ok {
+    color: var(--ink);
+    font-weight: 560;
+  }
+
+  .tool-result.is-bad {
+    color: var(--bad);
+  }
+
+  .tool-grip {
+    flex: none;
+    display: grid;
+    width: 24px;
+    height: 28px;
+    margin: 0 -8px 0 -12px;
+    border-radius: 7px;
+    color: var(--ink-3);
+    cursor: grab;
+    place-items: center;
+    touch-action: none;
+  }
+
+  .tool-grip .ic {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tool-row .row-tools {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .tool-row:hover .row-tools,
+  .tool-row:focus-within .row-tools {
+    opacity: 1;
+  }
+
+  .tool-rows > .tool-empty {
+    padding: 14px 18px 18px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+
+  @container (min-width: 820px) {
+    .tool-rows.is-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tool-rows.is-split > .tool-row:nth-child(2n) {
+      border-left: 1px solid var(--line);
+    }
+
+    .sgroup > .tool-rows.is-split:first-child > .tool-row:nth-child(2),
+    .sgroup-head + .tool-rows.is-split > .tool-row:nth-child(2) {
+      border-top: 0;
+    }
+  }
+
+  /* ---------- facts: the mockup's .kv, two pairs a line when it fits ---------- */
+  .tool-kv {
+    display: grid;
+    grid-template-columns: minmax(150px, max-content) minmax(0, 1fr);
+    gap: 9px 18px;
+    margin: 0;
+    padding: 6px 18px 16px;
+    font-size: 12.5px;
+  }
+
+  .tool-kv dt {
+    color: var(--ink-3);
+  }
+
+  .tool-kv dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .tool-kv dd small {
+    margin-left: 6px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  /* A value with buttons is one wrapping row: inline with negative margins the
+     second button slid over the first once the column got too narrow. */
+  .tool-kv dd:has(> .btn) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-block: -4px;
+  }
+
+  @container (min-width: 820px) {
+    .tool-kv {
+      grid-template-columns:
+        minmax(150px, max-content) minmax(0, 1fr)
+        minmax(150px, max-content) minmax(0, 1fr);
+      column-gap: 18px;
+    }
+
+    .tool-kv > dd:nth-of-type(odd) {
+      padding-right: 18px;
+    }
+  }
+
+  .tool-kv .is-warn {
+    color: var(--warn);
+  }
+
+  .tool-kv .is-ok {
+    color: var(--ok);
+  }
+}

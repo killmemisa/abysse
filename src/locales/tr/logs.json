@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Günlükler"
+  },
+  "actions": {
+    "showDescending": "Önce en yeni",
+    "showAscending": "Önce en eski"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "Çekirdek günlüğü. Kayıtlar yalnızca bu bilgisayarda kalır.",
+    "search": "Günlükte ara",
+    "copyVisible": "Gösterileni kopyala",
+    "newLines": "Yeni kayıtlar",
+    "journal": "Günlük",
+    "emptyTitle": "Günlük boş",
+    "emptyHint": "Çekirdek günlüğe yazmaya başlayınca kayıtlar görünür.",
+    "emptyPaused": "Akış duraklatıldı. Yeni kayıtları görmek için sürdürün.",
+    "emptySearch": "Hiçbir şey bulunamadı. Sorguyu veya düzeyi değiştirin.",
+    "levels": {
+      "all": "Tümü",
+      "info": "Bilgi",
+      "warn": "Uyarılar",
+      "err": "Hatalar",
+      "debug": "Hata ayıklama"
+    }
+  }
+}

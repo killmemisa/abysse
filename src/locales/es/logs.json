@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Registros"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "El registro del núcleo. Las entradas se quedan solo en este equipo.",
+    "search": "Buscar en el registro",
+    "copyVisible": "Copiar lo mostrado",
+    "newLines": "Entradas nuevas",
+    "journal": "Registro",
+    "emptyTitle": "El registro está vacío",
+    "emptyHint": "Las entradas aparecen cuando el núcleo empieza a escribir en el registro.",
+    "emptyPaused": "El flujo está en pausa. Reanúdalo para ver entradas nuevas.",
+    "emptySearch": "No se encontró nada. Cambia la búsqueda o el nivel.",
+    "levels": {
+      "all": "Todos",
+      "info": "Info",
+      "warn": "Advertencias",
+      "err": "Errores",
+      "debug": "Depuración"
+    }
+  }
+}

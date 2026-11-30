@@ -1,0 +1,12 @@
+Vendored from https://github.com/clash-verge-rev/clash-verge-service-ipc
+Tag: v2.7.6
+Commit: b2a7427d6681c8d3780ab83a73f4dc21da2f22d6
+Downloaded GitHub tag archive SHA256:
+63766c4c5c02654519edd4a1812f8cd802d1ea18e116e5614c9ce4602cc401f8
+License: GPL-3.0 (see LICENSE).
+
+Abysse changes: distinct service executable names, Windows service names,
+IPC pipes, core names, persistent data directory and coordination locks.
+The Rust crate name is retained for compatibility with the upstream client.
+Release and development services remain separate; the two Abysse channels
+share one core execution lock. No official Clash Verge service is managed.

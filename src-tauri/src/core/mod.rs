@@ -1,0 +1,32 @@
+pub mod auto_backup;
+pub mod autostart;
+pub mod backup;
+pub mod connection_clock;
+pub mod hotkey;
+pub(crate) mod interruption;
+pub mod lightweight;
+pub mod listener;
+pub mod logger;
+pub mod manager;
+#[cfg(target_os = "macos")]
+pub mod network_watch;
+pub mod notify;
+mod orphaned_proxy;
+pub(crate) mod owner_identity;
+pub mod proxy_control;
+pub mod proxy_view;
+pub mod proxy_metadata;
+pub mod runstate;
+pub(crate) mod runtime_bundle;
+pub mod service;
+pub mod sysopt;
+pub mod timer;
+pub mod tray;
+pub mod updater;
+pub mod validate;
+
+pub use self::{manager::CoreManager, timer::Timer, updater::AppUpdater};
+pub(crate) mod kill_switch;
+pub(crate) mod kill_switch_status;
+pub(crate) mod network_icon;
+pub use notify::{handle, notification};

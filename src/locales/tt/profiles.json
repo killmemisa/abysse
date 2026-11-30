@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Актив язылуның серверлары баш экранда күрсәтелә.",
+      "introEmpty": "Серверлар күренсен өчен язылу өстәгез.",
+      "updateAll": "Барысын яңарту",
+      "fromFile": "Файлдан",
+      "add": "Язылу өстәү",
+      "tools": "Башка гамәлләр",
+      "importPlaceholder": "Провайдерның язылу сылтамасын куегыз",
+      "importing": "Импортлана…",
+      "pasteFailed": "Алмашу буферын укып булмады. Сылтаманы Ctrl+V белән куегыз.",
+      "emptyTitle": "Әлегә язылулар юк",
+      "emptyHint": "Провайдер сылтамасын куегыз — серверлар баш экранда һәм планетада күренәчәк. Конфигурация файлы бармы? Аны «Файлдан» төймәсе белән өстәгез.",
+      "loading": "Язылулар йөкләнә…",
+      "readFailed": "Язылулар исемлеген алып булмады.",
+      "retry": "Кабатлау",
+      "list": "Башка язылулар",
+      "extensions": "Барлык язылулар өчен киңәйтүләр",
+      "extensionsHint": "Теләсә кайсы язылу өстеннән, аның үз киңәйтүләреннән соң кулланыла",
+      "merge": "Гомуми Merge",
+      "mergeHint": "Конфигурацияне тулыландыручы YAML: үз кагыйдәләрегез, DNS, портлар",
+      "script": "Гомуми Script",
+      "scriptHint": "Ядро эшли башлаганчы йомгаклау конфигурациясен үзгәртүче JavaScript",
+      "edit": "Үзгәртү",
+      "openFile": "Файлны ачу",
+      "extensionMore": "Башка гамәлләр: {{name}}",
+      "scriptLogError": "Скриптта хата — консольне ачыгыз",
+      "create": "Яңа профиль",
+      "createNote": "Исеме һәм йөкләү көйләүләре белән сылтама яки файл",
+      "batchNote": "Бетерү яки тәртипкә салу өчен берничәсен сайлау",
+      "runtimeNote": "Ядро эшли торган йомгаклау файлы",
+      "batchSelected": "Сайланган: {{count}}",
+      "batchHint": "Тәртипне үзгәртү өчен язылуларны тоткычыннан тартыгыз.",
+      "deleteSelection": "Сайланган язылулар бетерелсенме ({{count}})? Бу гамәлне кире кайтарып булмый."
+    },
+    "actions": {
+      "updateAll": "Барлык профильләрне яңарту",
+      "viewRuntimeConfig": "Кулланылган конфигурацияне карау",
+      "reactivate": "Профильләрне янәдән активлаштыру",
+      "import": "Импорт"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Delete Selected Profiles",
+        "selectAll": "Select All",
+        "deselectAll": "Deselect All",
+        "done": "Done"
+      },
+      "summary": {
+        "selected": "Selected",
+        "items": "items"
+      },
+      "title": "Batch Operations"
+    },
+    "importForm": {
+      "placeholder": "Профиль URL-ы",
+      "actions": {
+        "paste": "Кую",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Invalid profile URL. Please enter a URL starting with http:// or https://",
+        "onlyYaml": "Фәкать YAML-файллар гына хуплана",
+        "createFailed": "Профиль төзеп булмады",
+        "deleteFailed": "Профильне бетереп булмады",
+        "enhanceFailed": "Профильләрне яңадан эшкә җибәреп булмады",
+        "importFailed": "Профильне кертеп булмады",
+        "openFailed": "Профильне ачып булмады",
+        "readFailed": "Профильне укып булмады",
+        "reorderFailed": "Профильләр тәртибен үзгәртеп булмады",
+        "switchFailed": "Профильне алыштырып булмады",
+        "updateFailed": "Профильне яңартып булмады",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Import failed even with Clash proxy",
+        "importNeedsRefresh": "Profile imported but may need manual refresh",
+        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "profileSwitched": "Профиль алмаштырылды",
+        "profileReactivated": "Профиль яңадан активлаштырылды",
+        "switchBusy": "Profile switch is already in progress",
+        "batchDeleted": "Selected profiles deleted successfully",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Force refresh completed",
+        "discardedKeys": "Киңәйтмәләр Көйләүләр белән идарә ителә торган {{keys}} кырларын язды, шуңа күрә бу кыйммәтләр кире кагылды",
+        "emergencyRefreshFailed": "Emergency refresh failed: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Профиль мәгълүматы юк; көчләп яңарту өчен басыгыз"
+      }
+    },
+    "title": "Профильләр",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "Кулланыла",
+      "file": "Файл",
+      "expired": "Вакыты чыккан",
+      "use": "Куллану",
+      "switching": "Күчерелә…",
+      "update": "Яңарту",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Сылтаманы күчереп алу",
+      "copied": "Язылу сылтамасы күчерелде",
+      "copyFailed": "Сылтаманы күчереп булмады",
+      "edit": "Үзгәртү",
+      "editFor": "«{{name}}» үзгәртү",
+      "more": "Тагын",
+      "moreFor": "«{{name}}» белән башка гамәлләр",
+      "updateFor": "«{{name}}» яңарту",
+      "reload": "Файлны яңадан уку",
+      "modules": "Модульләр",
+      "modulesNote": "Хезмәтләр трафигын кая җибәрергә",
+      "qr": "QR-кодны күрсәтү",
+      "qrNote": "Язылуны телефонга өстәү өчен",
+      "home": "Провайдер сайты",
+      "rules": "Язылу кагыйдәләре",
+      "proxies": "Язылу серверлары",
+      "groups": "Язылу төркемнәре",
+      "merge": "Merge киңәйтүе",
+      "script": "Script киңәйтүе",
+      "editFile": "Профиль файлын үзгәртү",
+      "openFile": "Профиль файлын ачу",
+      "runtime": "Хәзерге конфигурация",
+      "reactivate": "Профильне яңадан башлау",
+      "reactivateNote": "Ачык тоташулар ябылачак",
+      "delete": "Язылуны бетерү",
+      "deleteMessage": "«{{name}}» бетерелсенме? Бу гамәлне кире кайтарып булмый.",
+      "select": "«{{name}}» сайлау",
+      "order": "«{{name}}» күчерү",
+      "fileSource": "Файл {{name}}",
+      "of": "/ {{total}}",
+      "remaining": "Калды {{amount}}",
+      "noLimit": "Чик күрсәтелмәгән",
+      "usedOf": "{{used}} / {{total}}",
+      "usedNoLimit": "{{used}}, чик күрсәтелмәгән",
+      "localNote": "Бу профиль сылтамадан йөкләнми: файлны яңартыгыз һәм «Файлны яңадан уку» төймәсенә басыгыз.",
+      "servers": "Серверлар",
+      "expires": "Гамәлдә булу вакыты",
+      "notProvided": "Күрсәтелмәгән",
+      "updated": "Яңартылды",
+      "autoUpdate": "Автояңарту",
+      "updateRoute": "Яңарту юлы",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "Мәгълүмат юк",
+      "autoLocal": "Кирәкми — файлдан профиль",
+      "autoOffSettings": "Көйләүләрдә сүндерелгән",
+      "autoOffProfile": "Бу язылу өчен сүндерелгән",
+      "autoNone": "Расписаниесез",
+      "everyHours": "Һәр {{hours}} сәгать саен",
+      "everyMinutes": "Һәр {{minutes}} минут саен",
+      "inTime": "{{time}} узгач",
+      "nextTime": "Киләсе — {{time}} узгач",
+      "missed": "соңгысы барып чыкмады",
+      "hours": "{{hours}} сәг",
+      "minutes": "{{minutes}} мин",
+      "hoursMinutes": "{{hours}} сәг {{minutes}} мин",
+      "hwidSent": "HTTPS аша җибәрелә",
+      "hwidWithheld": "Җибәрелми",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Click to import subscription"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Файл сайлау"
+    },
+    "menu": {
+      "home": "Home",
+      "select": "Сайлау",
+      "shareQrCode": "Share QR Code",
+      "editInfo": "Мәгълүматны үзгәртү",
+      "editFile": "Файлны үзгәртү",
+      "editRules": "Кагыйдәләрне үзгәртү",
+      "editProxies": "Проксины үзгәртү",
+      "editGroups": "Прокси төркемнәрен үзгәртү",
+      "extendConfig": "Merge-ны үзгәртергә",
+      "extendScript": "Script-ны үзгәртергә",
+      "openFile": "Файлны ачу",
+      "update": "Яңарту",
+      "updateViaProxy": "Update via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Global Extend Config",
+        "script": "Global Extend Script"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Click to show last update time",
+        "showNext": "Click to show next update"
+      },
+      "status": {
+        "lastUpdateFailed": "Last Update failed",
+        "nextUp": "Next Up",
+        "noSchedule": "No schedule",
+        "unknown": "Unknown",
+        "autoUpdateDisabled": "Auto update disabled"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Профиль булдыру",
+        "edit": "Профильне үзгәртү"
+      },
+      "fields": {
+        "type": "Төр",
+        "description": "Тасвирламалар",
+        "subscriptionUrl": "Подписка URL-ы",
+        "userAgent": "Кулланучы агенты",
+        "httpTimeout": "HTTP Request Timeout",
+        "updateInterval": "Яңарту интервалы",
+        "acceptInvalidCerts": "Дөрес булмаган сертификатларны кабул итү (Куркыныч)",
+        "allowAutoUpdate": "Allow Auto Update"
+      },
+      "types": {
+        "remote": "Ерактагы",
+        "local": "Җирле"
+      },
+      "errors": {
+        "typeRequired": "Профиль төрен сайлагыз",
+        "urlRequired": "Язылу сылтамасын кертегез",
+        "uidMissing": "Профиль билгесе юк",
+        "saveFailed": "Профильне саклап булмады"
+      },
+      "warnings": {
+        "frequentUpdate": "Кыска аралык ядрәне еш яңадан йөкли һәм актив тоташуларны өзә. {{minutes}} минут (24 сәгать) тәкъдим ителә."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Проксины үзгәртү",
+      "placeholders": {
+        "multiUri": "Берничә URI өчен яңа юл символын кулланыгыз (Base64 кодлавы ярдәм ителә)"
+      },
+      "actions": {
+        "prepend": "Проксины өскә өстәү",
+        "append": "Проксины аска өстәү"
+      }
+    },
+    "groupsEditor": {
+      "title": "Прокси төркемнәрен үзгәртү",
+      "errors": {
+        "nameRequired": "Төркем исеме кирәк",
+        "nameExists": "Әлеге төркем исеме бар инде"
+      },
+      "fields": {
+        "type": "Төркем төре",
+        "name": "Төркем исеме",
+        "icon": "Прокси төркеме иконкасы",
+        "proxies": "Прокси куллану",
+        "provider": "Провайдер куллану",
+        "healthCheckUrl": "Сәламәтлекне тикшерү URL-ы",
+        "expectedStatus": "Көтелгән статус коды",
+        "interval": "Интервал",
+        "maxFailedTimes": "Иң күп хаталы тикшерү саны",
+        "interfaceName": "Интерфейс исеме",
+        "routingMark": "Маршрут билгесе",
+        "filter": "Фильтр",
+        "excludeFilter": "Фильтр аша чыгару",
+        "excludeType": "Чыгару төре",
+        "includeAll": "Барлык прокси һәм провайдерларны кертү",
+        "includeAllProxies": "Барлык проксины кертү",
+        "includeAllProviders": "Барлык провайдерларны кертү"
+      },
+      "toggles": {
+        "lazy": "Сак режим (lazy)",
+        "disableUdp": "UDP'ны сүндерү",
+        "hidden": "Яшерен"
+      },
+      "actions": {
+        "prepend": "Төркемне өскә өстәү",
+        "append": "Төркемне аска өстәү"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Документны форматлау"
+      },
+      "messages": {
+        "readOnly": "Уку режимында үзгәртү мөмкин түгел"
+      },
+      "enhance": {
+        "globalMerge": "Кушымта көйләүләреннән соң барлык профильләргә кулланыла. Глобаль скрипт, профиль конфигурациясе һәм профиль скрипты нәтиҗәне әле үзгәртә ала.",
+        "globalScript": "Глобаль конфигурацияне берләштерү нәтиҗәсен кулланып, барлык профильләргә кулланыла. Профиль конфигурациясе һәм профиль скрипты нәтиҗәне әле үзгәртә ала.",
+        "profileMerge": "Глобаль конфигурация һәм глобаль скрипттан соң шушы профильгә генә кулланыла. Профиль скрипты нәтиҗәне әле үзгәртә ала.",
+        "profileScript": "Профиль конфигурациясен берләштерү нәтиҗәсен кулланып, шушы профильгә генә кулланыла. Бу — кушымта көйләүләрен яңадан куллану алдыннан соңгы киңәйтү адымы.",
+        "order": "Тәртип: Башлангыч профиль → Кушымта көйләүләре → <globalMerge>Глобаль киңәйтү конфигурациясе</globalMerge> → <globalScript>Глобаль киңәйтү скрипты</globalScript> → <profileMerge>Профиль киңәйтү конфигурациясе</profileMerge> → <profileScript>Профиль киңәйтү скрипты</profileScript> → Кушымта көйләүләрен яңадан куллану",
+        "settingsPriority": "Искәрмә: Кушымта көйләүләре идарә иткән кырлар соңгы конфигурациядә һәрвакыт шул көйләүләрнең кыйммәтләрен куллана. Бу кырларны киңәйтүләрдә үзгәртү тәэсир итми."
+      }
+    },
+    "confirmDelete": {
+      "title": "Бетерүне раслагыз",
+      "message": "Бу гамәлне кире кайтарып булмый"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Скрипт консоле"
+    },
+    "qrViewer": {
+      "title": "Subscription QR Code"
+    }
+  }
+}

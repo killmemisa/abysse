@@ -1,0 +1,337 @@
+/* The mockup's .sheet for every MUI dialog; the theme draws the glass.
+   The older studio dialog styles (setting-dialog.css, profile-dialog.css)
+   still size titles, buttons and fields up with selectors of up to three
+   classes; the sheet's sizes below carry four. */
+
+/* BaseDialog's head: the title and the close button, as in .sheet-head. */
+.orbita-sheet-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 16px 10px 20px;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .orbita-sheet-head
+  .MuiDialogTitle-root {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .orbita-sheet-head
+  .orbita-sheet-close {
+  flex: none;
+  margin-top: -5px;
+}
+
+/* A title with buttons of its own is as tall as they are: the close button
+   stands on the middle of that row, level with them. */
+.orbita-sheet-head:has(.MuiDialogTitle-root button) {
+  align-items: center;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .orbita-sheet-head:has(.MuiDialogTitle-root button)
+  .orbita-sheet-close {
+  margin-top: 0;
+}
+
+.orbita-sheet-close .ic {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper {
+  border-radius: 18px;
+  font-size: 13px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiDialogTitle-root {
+  padding: 18px 20px 10px;
+  font-size: 16px;
+  font-weight: 640;
+  line-height: 1.35;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiDialogTitle-root
+  .MuiTypography-h6 {
+  font-size: 16px;
+  font-weight: 640;
+  line-height: 1.35;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiDialogTitle-root
+  .MuiButton-root {
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiDialogContent-root {
+  padding: 4px 20px 8px;
+  font-size: 13px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiDialogActions-root {
+  gap: 8px;
+  padding: 12px 20px 18px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiButton-root {
+  min-height: 34px;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiIconButton-root {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+}
+
+/* Fields: the sheet's 34 px. */
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiInputBase-root {
+  min-height: 34px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiInputBase-input:not(textarea, .MuiAutocomplete-input) {
+  box-sizing: content-box;
+  min-height: 0;
+  height: 20px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  line-height: 20px;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAutocomplete-inputRoot.MuiInputBase-root {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiSelect-select.MuiInputBase-input {
+  height: auto;
+  min-height: 20px;
+  padding: 7px 32px 7px 12px;
+  font-size: 12.5px;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiInputAdornment-root
+  .MuiTypography-root {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiFormHelperText-root {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Rows read like the mockup's .f-switch. */
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiTypography-body1 {
+  font-size: 13px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiTypography-body2 {
+  font-size: 12px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiListItemText-primary {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiListItemText-secondary {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* The mockup's .segmented, over the stack switch's own solid plate. */
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiToggleButtonGroup-root {
+  padding: 3px;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiToggleButtonGroup-root
+  .MuiToggleButtonGroup-grouped {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 540;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiToggleButtonGroup-root
+  .MuiToggleButtonGroup-grouped.Mui-selected {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 4px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* A button group that picks one value (the DNS mode) reads as .segmented too. */
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiButtonGroup-root {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiButtonGroup-root
+  .MuiButtonGroup-grouped {
+  min-width: 0;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 540;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiButtonGroup-root
+  .MuiButtonGroup-grouped:hover {
+  color: var(--ink-2);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiButtonGroup-root
+  .MuiButtonGroup-grouped.MuiButton-contained {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 4px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* Notes inside a sheet: the mockup's .f-note instead of a solid plate. */
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .MuiAlert-root {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 197, 126, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(245, 197, 126, 0.25);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root
+  .MuiAlert-icon {
+  margin-right: 8px;
+  padding: 1px 0 0;
+  color: var(--warn);
+  font-size: 16px;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root
+  .MuiAlert-message {
+  padding: 0;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root:is(.MuiAlert-colorInfo, .MuiAlert-colorSuccess) {
+  background: var(--a08);
+  box-shadow: inset 0 0 0 1px var(--a26);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root:is(.MuiAlert-colorInfo, .MuiAlert-colorSuccess)
+  .MuiAlert-icon {
+  color: var(--accent-hi);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root.MuiAlert-colorError {
+  background: var(--bad-a);
+  box-shadow: inset 0 0 0 1px rgba(255, 133, 151, 0.3);
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .MuiAlert-root.MuiAlert-colorError
+  .MuiAlert-icon {
+  color: var(--bad);
+}

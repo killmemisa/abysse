@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "فحص المنطقة",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "الاشتراك",
+    "profileHint": "يمكن فحص الاشتراك النشط فقط: ليس لدى النواة سوى خوادمه.",
+    "node": "الخادم",
+    "nodeHint": "كل طلب في التشغيل الواحد يمر عبر هذا الخادم فقط، بما في ذلك تحليل الأسماء.",
+    "run": "فحص",
+    "cancel": "إلغاء",
+    "running": "جارٍ الفحص عبر الخادم المختار…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "الاشتراك الجاري لا يحتوي على خادم يمكن للفحص استخدامه."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "اجعل هذا الاشتراك نشطًا في شاشة الاشتراكات لفحص خوادمه.",
+    "coreUnavailable": "النواة لا تعمل. اتصل أولًا.",
+    "routeUnavailable": "التكوين الجاري ليس لديه مسار فحص بعد. أعد الاتصال أو أعد تشغيل النواة.",
+    "nodeUnavailable": "هذا الخادم غير متاح في الاشتراك الجاري.",
+    "routeNotConfirmed": "لم تؤكد النواة أن الفحص يمر عبر هذا الخادم.",
+    "profileChanged": "تغيّر الاشتراك أثناء الفحص.",
+    "routeChanged": "انتقل مسار الفحص إلى خادم آخر أثناء الفحص.",
+    "cancelled": "تم إلغاء الفحص.",
+    "alreadyRunning": "فحص آخر قيد التشغيل بالفعل."
+  },
+  "evidence": {
+    "connectionObserved": "تم تأكيد المسار: أدرجت النواة اتصالًا للفحص يخرج عبر هذا الخادم.",
+    "selectionOnly": "أكدت النواة هذا الخادم للفحص قبله وبعده؛ ولم يُلتقط أي اتصال مفتوح في قائمتها."
+  },
+  "result": {
+    "emptyTitle": "لم يتم فحص أي شيء بعد",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "تم الفحص: {{node}} · {{time}}",
+    "unconfirmed": "الصفوف غير منسوبة إلى الخادم: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

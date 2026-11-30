@@ -1,0 +1,56 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "identifier": "local.abysse.desktop",
+  "productName": "Abysse",
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "externalBin": [
+      "sidecar/abysse-mihomo",
+      "sidecar/abysse-mihomo-alpha",
+      "sidecar/abysse-service",
+      "sidecar/abysse-service-install",
+      "sidecar/abysse-service-uninstall"
+    ],
+    "resources": [
+      "resources/abysse-build.json",
+      "resources/LICENSE.txt",
+      "resources/Country.mmdb",
+      "resources/ASN.mmdb",
+      "resources/geoip.dat",
+      "resources/geosite.dat",
+      "resources/set_dns.sh",
+      "resources/unset_dns.sh"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns"
+    ],
+    "macOS": {
+      "frameworks": [],
+      "minimumSystemVersion": "26.0",
+      "signingIdentity": "-",
+      "entitlements": "packages/macos/entitlements.plist",
+      "dmg": {
+        "appPosition": {
+          "x": 180,
+          "y": 170
+        },
+        "applicationFolderPosition": {
+          "x": 480,
+          "y": 170
+        },
+        "windowSize": {
+          "height": 400,
+          "width": 660
+        },
+        "windowPosition": {
+          "x": 200,
+          "y": 180
+        }
+      },
+      "infoPlist": "packages/macos/info_merge.plist"
+    }
+  }
+}

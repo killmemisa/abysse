@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "Bağlantılar",
+    "orbita": {
+      "total": "toplam",
+      "search": "Ana makine veya uygulama",
+      "pause": "Güncellemeleri duraklat",
+      "resume": "Güncellemeleri sürdür",
+      "app": "Uygulama",
+      "speed": "Hız",
+      "time": "Süre",
+      "started": "Başlangıç",
+      "idle": "boşta",
+      "emptyTitle": "Bağlantı yok",
+      "emptyHint": "Uygulamalar Abysse üzerinden veri göndermeye başlayınca burada görünür.",
+      "emptySearch": "Hiçbir şey bulunamadı. Sorguyu değiştirin.",
+      "emptyClosed": "Bu oturumda kapanan bağlantılar burada görünür.",
+      "thisComputer": "Bu bilgisayar",
+      "rule": "Kural {{rule}}",
+      "port": "Bağlantı noktası {{port}}",
+      "duration": "Süre",
+      "network": "Ağ",
+      "closePanel": "Paneli kapat",
+      "frozen": "Güncellemeler duraklatıldı"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "Ana Bilgisayar",
+      "dlSpeed": "İndirme Hızı",
+      "ulSpeed": "Yükleme Hızı",
+      "chains": "Zincirler",
+      "rule": "Kural",
+      "process": "İşlem",
+      "time": "Zaman",
+      "source": "Kaynak",
+      "destination": "Hedef",
+      "destinationPort": "Hedef Port",
+      "type": "Tip"
+    },
+    "order": {
+      "default": "Varsayılan",
+      "uploadSpeed": "Yükleme Hızı",
+      "downloadSpeed": "İndirme Hızı"
+    },
+    "actions": {
+      "active": "Etkin",
+      "closed": "Kapatılan",
+      "closeConnection": "Bağlantıyı Kapat",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "Sütunlar",
+      "dragHandle": "Sürükleme tutamacı"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

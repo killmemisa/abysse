@@ -1,0 +1,1197 @@
+@import "./orbita-mockup.css";
+
+/* Orbita v2 in the app: the tokens the ported mockup rules read, and what the
+   app needs beyond the mockup. Everything is scoped to .orbita so the older
+   screens keep their own styles. */
+
+.orbita {
+  /* The accent follows the app theme like the shell does; without one it
+     falls back to the app's default look (300°, 100 %, 82 %). */
+  --hue: var(--theme-hue, 300);
+  --sat: 100%;
+  --light: var(--theme-light, 82%);
+  --accent: hsl(var(--hue) var(--sat) var(--light));
+  --accent-hi: hsl(var(--hue) 100% calc(var(--light) + 13%));
+  --accent-deep: hsl(
+    calc(var(--hue) - 14) calc(var(--sat) * 0.78) calc(var(--light) - 28%)
+  );
+  --accent-ink: hsl(var(--hue) 40% 12%);
+  --a04: hsl(var(--hue) var(--sat) var(--light) / 0.04);
+  --a08: hsl(var(--hue) var(--sat) var(--light) / 0.08);
+  --a12: hsl(var(--hue) var(--sat) var(--light) / 0.12);
+  --a18: hsl(var(--hue) var(--sat) var(--light) / 0.18);
+  --a26: hsl(var(--hue) var(--sat) var(--light) / 0.26);
+  --a40: hsl(var(--hue) var(--sat) var(--light) / 0.4);
+  --a60: hsl(var(--hue) var(--sat) var(--light) / 0.6);
+  --ink: #f3eefa;
+  --ink-2: #b0a8c0;
+  --ink-3: #8a83a0;
+  --ink-4: #4f4960;
+  /* The label of a button that is not filled: halfway to the primary text,
+     so a secondary action never reads as switched off. */
+  --ink-btn: color-mix(in srgb, var(--ink) 50%, var(--ink-2));
+  --ok: #7fe3b6;
+  --ok-a: rgba(127, 227, 182, 0.16);
+  --warn: #f5c57e;
+  --warn-a: rgba(245, 197, 126, 0.14);
+  --bad: #ff8597;
+  --bad-a: rgba(255, 133, 151, 0.14);
+  --line: rgba(236, 226, 255, 0.075);
+  --line-2: rgba(236, 226, 255, 0.13);
+  --surface: rgba(255, 255, 255, 0.028);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  /* The default glass: light panels over a
+     strong blur, soft rims, no refraction. The glass tuner in Settings puts
+     its own values on the root (appearance-glass.ts). */
+  --glass-k: var(--theme-glass-k, 0.3);
+  --glass-blur: var(--theme-glass-blur, 34px);
+  --spec: var(--theme-spec, 0.41);
+  --refract: var(--theme-refract, 0);
+  --dim: var(--theme-dim, 0.5);
+  --t: 0.82;
+  /* The app's sidebar is glass over the scene; the shell sets its width here
+     (abysse.css), and the stage begins beside it. */
+  --side-w: 0px;
+  --r-xl: 20px;
+  --r-lg: 15px;
+  --r-md: 12px;
+  --r-sm: 9px;
+  --font:
+    "Abysse Inter", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui,
+    sans-serif;
+  --mono: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  font: 450 13px / 1.5 var(--font);
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  color-scheme: dark;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---------- the app window in place of the stand's ---------- */
+  .window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #040408;
+    user-select: none;
+  }
+
+  .window.no-webgl .space-fallback {
+    display: block;
+  }
+
+  /* The subscriptions screen keeps its still frame only where the live scene cannot run. */
+  .window:not(.no-webgl) .orbita-profiles-stage {
+    background: transparent;
+  }
+
+  .window:not(.no-webgl) .orbita-profiles-stage[data-scene="on"]::before {
+    content: none;
+  }
+
+  /* ---------- additions the mockup did not need ---------- */
+  /* The pages dim the scene behind their panels, not behind the sidebar: its
+     matte glass shows the same space on every page. */
+  .scene-dim {
+    left: var(--side-w);
+  }
+
+  /* Flags of any country (public/flags, drawn by scripts/build-flags.mjs) fill the
+     frame; a hairline inside it keeps white and dark flags apart from the glass. */
+  .flag > img {
+    object-fit: cover;
+  }
+
+  .flag:not(.flag-add, .flag-none) {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .flag:not(.flag-add, .flag-none)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .flag.flag-lg {
+    width: 30px;
+    height: 20px;
+    border-radius: 3px;
+  }
+
+  .flag.flag-md {
+    width: 24px;
+    height: 16px;
+    border-radius: 3px;
+  }
+
+  .flag.flag-sm {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+  }
+
+  /* In a line of text: from the baseline to the capitals. */
+  .flag.flag-xs {
+    width: 15px;
+    height: 10px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+
+  .flag.flag-add:is(.flag-md, .flag-sm, .flag-xs) svg {
+    width: 80%;
+    height: 80%;
+  }
+
+  .chain-step strong .flag {
+    margin-right: 6px;
+  }
+
+  .status.is-interrupted {
+    color: var(--bad);
+  }
+
+  .status.is-interrupted .status-dot {
+    background: var(--bad);
+    box-shadow: 0 0 10px var(--bad);
+  }
+
+  .status.is-warning {
+    color: var(--warn);
+  }
+
+  .status.is-warning .status-dot {
+    background: var(--warn);
+    box-shadow: 0 0 10px var(--warn);
+  }
+
+  .status-note {
+    margin: 6px 0 0;
+    max-width: 300px;
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .picker-note {
+    margin: 0 4px 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-size: 12px;
+    background: var(--warn-a);
+  }
+
+  .picker .inline-error {
+    margin: 0 4px 10px;
+  }
+
+  .ping-fresh b {
+    animation: o-ping-pop 0.3s var(--ease-out);
+  }
+
+  .srow:disabled {
+    opacity: 1;
+  }
+
+  .srow:disabled .srow-name {
+    opacity: 0.5;
+  }
+  .is-spinning {
+    animation: o-orb-spin 0.9s linear infinite;
+  }
+
+  .seg-glow[data-still] {
+    transition: none;
+  }
+
+  .chip-warn {
+    color: var(--warn);
+    background: var(--warn-a);
+  }
+
+  .switch input:disabled {
+    cursor: default;
+  }
+
+  .switch input:disabled + span {
+    opacity: 0.45;
+  }
+
+  .select {
+    display: inline-flex;
+  }
+
+  .select select {
+    max-width: 100%;
+  }
+
+  .field-wide {
+    width: 260px;
+  }
+
+  .field.is-invalid {
+    box-shadow: inset 0 0 0 1px var(--bad);
+  }
+
+  .sgroup > .srow-set:first-child {
+    border-top: 0;
+  }
+
+  .srow-set-copy strong {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .srow-set .srow-set-copy .chip {
+    margin-left: 0;
+  }
+  .stat-tab {
+    padding: 2px 8px;
+    margin: -2px 0;
+    border-radius: 7px;
+    color: inherit;
+    font: inherit;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+
+  .stat-tab:hover {
+    color: var(--ink-2);
+  }
+
+  .stat-tab[aria-pressed='true'] {
+    background: var(--a12);
+    color: var(--ink);
+  }
+
+  .stat-frozen {
+    color: var(--warn, #ffd58a);
+  }
+
+  .crow:focus-visible {
+    outline: none;
+    background: var(--a08);
+    box-shadow: inset 0 0 0 1px var(--a40);
+  }
+
+  /* «Длительность» with its sort mark needs more than the mockup's 72px: a
+     right-aligned head overflowed onto «Скорость». */
+  .page-connections .trow {
+    grid-template-columns:
+      minmax(150px, 1.6fr) minmax(110px, 1fr) minmax(130px, 1.2fr)
+      92px 92px 96px 34px;
+  }
+
+  @container (max-width: 760px) {
+    .page-connections .trow {
+      grid-template-columns: minmax(140px, 1.6fr) minmax(100px, 1fr) 86px 86px 34px;
+    }
+  }
+
+  /* The rows scroll with a reserved scrollbar gutter; the head reserves the
+     same one, or every heading stood up to 10px right of its values. */
+  .page-connections .thead {
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .page-connections .th:focus-visible {
+    outline-offset: -2px;
+  }
+  /* With backdrop blur off the table would show through the mockup's translucent drawer. */
+  .drawer {
+    background: linear-gradient(180deg, rgb(31 25 46 / 97%), rgb(15 12 24 / 98%));
+  }
+  /* Core log entries carry no source column; the list scrolls inside the panel.
+     The time keeps one line: wrapped after the date it doubled every entry. */
+  .page-logs .line {
+    grid-template-columns: max-content 52px 1fr;
+  }
+
+  .page-logs .l-time {
+    white-space: nowrap;
+  }
+
+  .page-logs .console-body {
+    overflow: hidden;
+  }
+
+  .console > .empty {
+    height: 100%;
+  }
+  /* ---------- settings on the stage ---------- */
+  .page-settings .settings-body {
+    padding-bottom: 24px;
+  }
+
+  /* Text on glass needs 4.5:1; --ink-4 stays for decoration only. */
+  :is(.quota-foot, .l-time, .speed-cell.is-idle, .rule-n) {
+    color: var(--ink-3);
+  }
+
+  /* The stand's preset theme colors. */
+  .srow-set.is-wide .swatches {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    transition: box-shadow 0.2s;
+  }
+
+  .swatch:hover {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  }
+
+  .swatch.is-active {
+    box-shadow:
+      0 0 0 2px #0c0a12,
+      0 0 0 4px var(--c);
+  }
+
+  .segmented:not(:has(button.is-active)) .seg-glow {
+    opacity: 0;
+  }
+
+  .srow-set .srow-set-copy {
+    display: block;
+    text-align: left;
+  }
+
+  .srow-link.is-split {
+    padding: 0 18px 0 0;
+  }
+
+  .srow-link.is-split > .ic:last-child {
+    width: 16px;
+    height: 16px;
+    color: var(--ink-3);
+    flex: none;
+  }
+
+  .srow-link-main {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0 14px 18px;
+    text-align: left;
+    color: inherit;
+  }
+
+  .srow-link:disabled {
+    opacity: 0.6;
+  }
+
+  /* A focused row rings itself inside its card, and the card's first and last
+     rows take its corners, so the ring follows them instead of poking out. */
+  .sgroup > :is(.srow-set, .srow-link):focus-visible,
+  .sgroup > .srow-link > .srow-link-main:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .sgroup > :first-child {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+
+  .sgroup > :last-child {
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  .sgroup > :last-child > .srow-link-main {
+    border-bottom-left-radius: inherit;
+  }
+
+  .srow-set .row-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 62%;
+    color: var(--ink-2);
+    font-size: 12.5px;
+  }
+
+  .srow-set .row-actions:empty {
+    display: none;
+  }
+
+  .srow-set .row-actions .MuiTypography-root {
+    font-size: 12.5px;
+  }
+
+  .page-settings .MuiOutlinedInput-root {
+    min-height: 32px;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .page-settings .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+    border-color: var(--line);
+  }
+
+  .page-settings .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: var(--line-2);
+  }
+
+  .page-settings .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-width: 1px;
+    border-color: var(--a60);
+  }
+
+  .page-settings .MuiOutlinedInput-input {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .page-settings .MuiIconButton-root {
+    color: var(--ink-3);
+  }
+
+  .page-settings .MuiIconButton-root:hover {
+    color: var(--ink);
+  }
+
+  /* The file a row points at, under its hint. */
+  .srow-path {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* A row's icon buttons read as one group, closer than to the row's control. */
+  .srow-set .row-actions > .MuiIconButton-root + .MuiIconButton-root {
+    margin-left: -4px;
+  }
+
+  .page-settings .ks-panel {
+    margin: 0;
+  }
+  /* Blocks older sections put into a group besides rows. */
+  .page-settings .settings-body > .MuiBox-root {
+    margin-top: 0;
+  }
+
+  .page-settings .sgroup > .MuiListItem-root {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-settings .sgroup > .sgroup-title + .MuiListItem-root {
+    border-top: 0;
+  }
+
+  .page-settings .sgroup > :is(.MuiBox-root, .MuiStack-root, .MuiAlert-root) {
+    margin: 0 18px 14px;
+  }
+  .route-note {
+    margin: 10px 2px 0;
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .srow-set-copy small .is-warn {
+    color: var(--warn);
+  }
+
+  .srow-set .region-facts {
+    flex-basis: 100%;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 18px;
+  }
+
+  .srow-set .region-facts dd {
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .srow-set .select select {
+    max-width: 240px;
+  }
+  /* The journal search keeps its case, whole-word and expression switches. */
+  .page-logs .search .MuiTextField-root {
+    width: 250px;
+  }
+
+  .page-logs .search .MuiInputBase-root {
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .page-logs .search .MuiInputBase-input {
+    padding: 0;
+  }
+
+  .page-logs .search .MuiOutlinedInput-notchedOutline {
+    border: 0;
+  }
+
+  .page-logs .search .MuiSvgIcon-root {
+    color: var(--ink-3);
+  }
+  /* ---------- region check ---------- */
+  .page-region {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+  }
+
+  .page-region > .segmented {
+    align-self: flex-start;
+  }
+
+  .page-region .page-head {
+    margin-bottom: 4px;
+  }
+
+  .region-form {
+    flex: none;
+  }
+
+  .srow-set-copy small.is-warn {
+    color: var(--warn);
+  }
+
+  .region-table {
+    flex: none;
+    overflow: visible;
+  }
+
+  .region-table > .empty {
+    min-height: 220px;
+  }
+
+  .region-table .trow {
+    grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(180px, 1.5fr);
+  }
+
+  .region-table .tbody {
+    overflow: visible;
+  }
+
+  .region-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px 10px;
+  }
+
+  .region-group-head strong {
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .region-group-head small {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .region-count {
+    color: var(--ink-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .region-row {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgb(236 226 255 / 4%);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    align-items: start;
+  }
+
+  .region-row:last-child {
+    border-bottom: 0;
+  }
+
+  .region-row .cell {
+    white-space: normal;
+  }
+
+  .region-service {
+    color: var(--ink);
+    font-weight: 560;
+  }
+
+  .region-outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .region-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+  }
+
+  .region-country .flag {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+  }
+
+  .region-value {
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+
+  .region-detail {
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  .region-verdict-text {
+    color: var(--ink-3);
+  }
+
+  .region-outcome[data-verdict='available'] .region-verdict-text {
+    color: var(--ok);
+  }
+
+  .region-outcome[data-verdict='refusedByRegion'] .region-verdict-text {
+    color: var(--bad);
+  }
+
+  .region-outcome[data-verdict='blockedForAddress'] .region-verdict-text {
+    color: var(--warn);
+  }
+
+  .region-summary {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+
+  .region-headline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .region-headline > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .region-headline strong {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .region-headline small {
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .region-progress {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(236 226 255 / 8%);
+  }
+
+  .region-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .region-addresses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0;
+    font-size: 12.5px;
+  }
+
+  .region-addresses > div {
+    display: flex;
+    gap: 8px;
+  }
+
+  .region-addresses dt {
+    color: var(--ink-3);
+  }
+
+  .region-addresses dd {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--mono);
+  }
+
+  .region-addresses dd:not([data-verdict='established']) {
+    color: var(--ink-3);
+    font-family: inherit;
+  }
+
+  .is-unconfirmed .region-row,
+  .region-summary.is-unconfirmed .region-headline {
+    opacity: 0.55;
+  }
+
+  .region-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .region-foot strong {
+    color: var(--ink-2);
+    font-weight: 560;
+  }
+
+  .region-foot.is-warn span {
+    color: var(--warn);
+  }
+
+  /* ---------- globe labels with network cards ---------- */
+  /* The labels stand on the scene's canvas, which begins under the sidebar,
+     where the scene projects them from. */
+  .globe-labels {
+    left: calc(-1 * var(--side-w));
+  }
+
+  /* The anchor only moves. The glass in it fades by itself (use-globe sets
+     --glabel-alpha): a fading ancestor takes the scene away from the glass. */
+  .glabel-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .glabel-hover,
+  .glabel-anchor > .glabel,
+  .glabel-anchor > .ginfo {
+    opacity: var(--glabel-alpha, 0);
+    transition: opacity 0.35s;
+  }
+
+  .glabel-anchor[data-shown='true'] {
+    pointer-events: auto;
+  }
+
+  /* An open card stays above the other labels it passes over. */
+  .glabel-anchor.is-open {
+    z-index: 2;
+  }
+
+  .glabel-anchor > .glabel {
+    position: relative;
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+  }
+
+  .glabel-anchor > .glabel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .glabel-anchor > .glabel[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 1px var(--a40), 0 8px 20px -8px rgb(0 0 0 / 80%);
+  }
+
+  .ginfo {
+    position: absolute;
+    top: 30px;
+    left: -6px;
+    width: 316px;
+    padding: 12px 14px 10px;
+    border-radius: 14px;
+    background: rgb(14 11 23 / 84%);
+    box-shadow: inset 0 0 0 1px var(--line-2), 0 18px 40px -16px rgb(0 0 0 / 85%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    animation: ginfo-in 0.16s ease-out;
+  }
+
+  .glabel-anchor[data-side='left'] .ginfo {
+    right: 6px;
+    left: auto;
+  }
+
+  .glabel-anchor[data-edge='top'] .ginfo {
+    top: auto;
+    bottom: 30px;
+  }
+
+  .ginfo header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .ginfo header strong {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ginfo-button {
+    display: grid;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .ginfo-button:hover:not(:disabled) {
+    background: rgb(255 255 255 / 6%);
+    color: var(--ink);
+  }
+
+  .ginfo-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .ginfo-button .ic {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ginfo-button .ic.is-spinning {
+    animation: ginfo-spin 0.9s linear infinite;
+  }
+
+  .ginfo-rows {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    margin: 0;
+  }
+
+  .ginfo-rows dt {
+    color: var(--ink-3);
+  }
+
+  .ginfo-rows dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .ginfo-rows dd small {
+    margin-left: 6px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .ginfo-sub {
+    display: block;
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  .ginfo-place {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ginfo-place .flag {
+    width: 18px;
+    height: 12px;
+    margin-top: 2px;
+    border-radius: 2px;
+  }
+
+  .ginfo-ip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ginfo-ip > span {
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+
+  .ginfo-ip > span[data-revealed='false'] {
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+
+  .ginfo-ip .ginfo-button {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ginfo-note {
+    margin: 8px 0 0;
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  .ginfo-note:first-of-type {
+    margin-top: 0;
+  }
+
+  .ginfo-note.is-warn {
+    color: var(--warn);
+  }
+
+  .ginfo-foot {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 11px;
+  }
+
+  .reduce-motion .ginfo,
+  .reduce-motion .ginfo-button .ic.is-spinning {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ginfo,
+    .ginfo-button .ic.is-spinning {
+      animation: none;
+    }
+  }
+
+  /* ---------- service icons in Connections ---------- */
+  .svc-ico {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 5px;
+    object-fit: contain;
+  }
+
+  .svc-ico.is-large {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  /* A module tile with its service's picture: a neutral glass, so the brand's own colours read. */
+  .svc-mark.has-icon {
+    background: linear-gradient(160deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      inset 0 1px 0 rgb(255 255 255 / 10%);
+  }
+
+  .svc-mark > .svc-ico {
+    width: 62%;
+    height: 62%;
+    border-radius: 4px;
+  }
+
+  .cell.proc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cell.proc > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app-ico {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    place-items: center;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 5%);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-3);
+  }
+
+  .app-ico .ic {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* ---------- core updates (Settings → Ядро) ---------- */
+  .core-head .srow-set-copy strong .chip {
+    margin-left: 8px;
+    vertical-align: 1px;
+  }
+
+  .core-version {
+    color: var(--ink);
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .core-version.is-none {
+    color: var(--ink-3);
+    font-weight: 450;
+  }
+
+  /* A button whose label changes keeps the width of its longest one: the labels
+     share one grid cell and the idle one is hidden (so it is not read either). */
+  .btn-twin {
+    display: inline-grid;
+  }
+
+  .btn-twin > * {
+    grid-area: 1 / 1;
+    justify-self: center;
+  }
+
+  .btn-twin > .is-off {
+    visibility: hidden;
+  }
+
+  /* A status line (core, geodata): the dot leads its title, the rest of the
+     text keeps the title's column, the actions are centred on the text. */
+  .srow-status .srow-set-copy strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .srow-status .srow-set-copy > :not(strong) {
+    margin-left: 18px;
+  }
+
+  /* The update cards' buttons and the geodata interval select are as wide as
+     «Проверить обновления» in ru: their edges and info icons stand in one
+     column across both cards. */
+  .srow-set {
+    --srow-control-w: 192px;
+  }
+
+  .srow-set .btn.srow-control {
+    min-width: var(--srow-control-w);
+  }
+
+  .srow-set .MuiSelect-root.srow-control {
+    width: var(--srow-control-w);
+  }
+
+  .status-dot-sm.is-new {
+    background: var(--accent);
+    box-shadow: 0 0 8px -1px var(--accent);
+  }
+
+  /* An error's detail is for copying into a report. */
+  .core-detail {
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+
+  .core-progress {
+    position: relative;
+    display: block;
+    height: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(236 226 255 / 8%);
+  }
+
+  .core-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 34%;
+    border-radius: inherit;
+    background: var(--accent);
+    animation: core-run 1.4s ease-in-out infinite;
+  }
+
+  .reduce-motion .core-progress::after {
+    width: 100%;
+    opacity: 0.6;
+    animation: none;
+  }
+}
+
+@keyframes core-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes ginfo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ginfo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

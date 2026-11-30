@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Bölge denetimi",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "Abonelik",
+    "profileHint": "Yalnızca etkin abonelik denetlenebilir: çekirdekte yalnızca onun sunucuları var.",
+    "node": "Sunucu",
+    "nodeHint": "Bir çalıştırmanın her isteği yalnızca bu sunucudan geçer, ad çözümleme dahil.",
+    "run": "Denetle",
+    "cancel": "İptal",
+    "running": "Seçilen sunucu üzerinden denetleniyor…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "Çalışan abonelikte denetimin kullanabileceği sunucu yok."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "Sunucularını denetlemek için bu aboneliği Abonelikler ekranında etkin yapın.",
+    "coreUnavailable": "Çekirdek çalışmıyor. Önce bağlanın.",
+    "routeUnavailable": "Çalışan yapılandırmada henüz denetim rotası yok. Yeniden bağlanın veya çekirdeği yeniden başlatın.",
+    "nodeUnavailable": "Bu sunucu çalışan abonelikte kullanılamıyor.",
+    "routeNotConfirmed": "Çekirdek, denetimin bu sunucudan geçtiğini onaylamadı.",
+    "profileChanged": "denetim sırasında abonelik değişti.",
+    "routeChanged": "denetim sırasında denetim rotası başka bir sunucuya geçti.",
+    "cancelled": "denetim iptal edildi.",
+    "alreadyRunning": "Başka bir denetim zaten çalışıyor."
+  },
+  "evidence": {
+    "connectionObserved": "Rota onaylandı: çekirdek, denetimin bu sunucudan çıkan bir bağlantısını listeledi.",
+    "selectionOnly": "Çekirdek bu sunucuyu denetimden önce ve sonra onayladı; listesinde açık bağlantı yakalanmadı."
+  },
+  "result": {
+    "emptyTitle": "Henüz bir şey denetlenmedi",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "Denetlendi: {{node}} · {{time}}",
+    "unconfirmed": "Satırlar sunucuya atfedilmiyor: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

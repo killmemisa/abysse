@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Logs"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "The core journal. Entries stay on this computer only.",
+    "search": "Search the journal",
+    "copyVisible": "Copy what is shown",
+    "newLines": "New entries",
+    "journal": "Journal",
+    "emptyTitle": "The journal is empty",
+    "emptyHint": "Entries appear when the core starts writing to the journal",
+    "emptyPaused": "The stream is paused. Resume it to see new entries.",
+    "emptySearch": "Nothing found. Change the query or the level.",
+    "levels": {
+      "all": "All",
+      "info": "Info",
+      "warn": "Warnings",
+      "err": "Errors",
+      "debug": "Debug"
+    }
+  }
+}

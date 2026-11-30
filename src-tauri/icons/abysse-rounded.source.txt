@@ -1,0 +1,4 @@
+The earlier rounded-tile icon, kept as a source.
+Output: abysse-rounded.png, the previous rounded icon cropped and scaled uniformly so its rounded
+square fills the whole canvas with no margin; only the four rounded corners are transparent.
+Icon packaging: pnpm exec tauri icon src-tauri/icons/abysse-rounded.png --output target/abysse-rounded-icons

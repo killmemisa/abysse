@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Protokolle"
+  },
+  "actions": {
+    "showDescending": "Neueste zuerst",
+    "showAscending": "Älteste zuerst"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "Das Journal des Kerns. Einträge bleiben nur auf diesem Computer.",
+    "search": "Journal durchsuchen",
+    "copyVisible": "Angezeigtes kopieren",
+    "newLines": "Neue Einträge",
+    "journal": "Journal",
+    "emptyTitle": "Das Journal ist leer",
+    "emptyHint": "Einträge erscheinen, sobald der Kern ins Journal schreibt.",
+    "emptyPaused": "Der Stream ist pausiert. Setzen Sie ihn fort, um neue Einträge zu sehen.",
+    "emptySearch": "Nichts gefunden. Ändern Sie die Suche oder die Stufe.",
+    "levels": {
+      "all": "Alle",
+      "info": "Info",
+      "warn": "Warnungen",
+      "err": "Fehler",
+      "debug": "Debug"
+    }
+  }
+}

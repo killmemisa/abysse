@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "日誌"
+  },
+  "actions": {
+    "showDescending": "按時間倒序",
+    "showAscending": "按時間正序"
+  },
+  "columns": {
+    "time": "時間",
+    "level": "等級",
+    "message": "訊息"
+  },
+  "orbita": {
+    "summary": "核心記錄。項目只保留在這台電腦上。",
+    "search": "搜尋記錄",
+    "copyVisible": "複製顯示的內容",
+    "newLines": "新項目",
+    "journal": "記錄",
+    "emptyTitle": "記錄是空的",
+    "emptyHint": "核心開始寫入記錄後，項目會顯示在這裡",
+    "emptyPaused": "串流已暫停。繼續後可查看新項目。",
+    "emptySearch": "找不到任何內容。請變更查詢或層級。",
+    "levels": {
+      "all": "全部",
+      "info": "資訊",
+      "warn": "警告",
+      "err": "錯誤",
+      "debug": "偵錯"
+    }
+  }
+}

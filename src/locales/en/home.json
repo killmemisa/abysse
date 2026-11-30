@@ -1,0 +1,317 @@
+{
+  "page": {
+    "tooltips": {
+      "lightweightMode": "Lightweight Mode",
+      "manual": "Manual",
+      "settings": "Home Settings"
+    },
+    "cards": {
+      "trafficStats": "Traffic Stats",
+      "networkSettings": "Network Settings",
+      "proxyMode": "Proxy Mode"
+    },
+    "settings": {
+      "cards": {
+        "profile": "Profile Card",
+        "currentProxy": "Current Proxy Card",
+        "network": "Network Settings Card",
+        "proxyMode": "Proxy Mode Card",
+        "traffic": "Traffic Stats Card",
+        "tests": "Website Tests Card",
+        "ip": "IP Information Card",
+        "clashInfo": "Clash Info Cards",
+        "systemInfo": "System Info Cards"
+      },
+      "title": "Home Settings"
+    },
+    "title": "Home"
+  },
+  "components": {
+    "proxyTun": {
+      "status": {
+        "systemProxyEnabled": "System Proxy Enabled",
+        "systemProxyDisabled": "System Proxy Disabled",
+        "tunModeServiceRequired": "TUN Mode Service Required",
+        "tunModeEnabled": "TUN Mode Enabled",
+        "tunModeDisabled": "TUN Mode Disabled"
+      },
+      "tooltips": {
+        "systemProxy": "System Proxy Info",
+        "tunMode": "TUN Mode Intercept Info"
+      }
+    },
+    "clashInfo": {
+      "title": "Clash Info",
+      "fields": {
+        "coreVersion": "Core Version",
+        "systemProxyAddress": "System Proxy Address",
+        "mixedPort": "Mixed Port",
+        "uptime": "Uptime",
+        "rulesCount": "Rules Count"
+      }
+    },
+    "systemInfo": {
+      "title": "System Info",
+      "fields": {
+        "osInfo": "OS Info",
+        "autoLaunch": "Auto Launch",
+        "runningMode": "Running Mode",
+        "lastCheckUpdate": "Last Check Update",
+        "vergeVersion": "Abysse Version"
+      },
+      "actions": {
+        "settings": "Settings"
+      },
+      "badges": {
+        "notRunning": "Core Not Running",
+        "adminMode": "Administrator Mode",
+        "serviceMode": "Service Mode",
+        "sidecarMode": "User Mode",
+        "adminServiceMode": "Admin + Service Mode"
+      }
+    },
+    "ipInfo": {
+      "title": "IP Information",
+      "labels": {
+        "ip": "IP",
+        "asn": "ASN",
+        "isp": "ISP",
+        "org": "ORG",
+        "location": "Location",
+        "timezone": "Timezone",
+        "autoRefresh": "Auto refresh",
+        "unknown": "Unknown"
+      },
+      "errors": {
+        "load": "Failed to get IP info",
+        "loadWithDetails": "Failed to get IP info: {{message}}",
+        "noServices": "No IP detection services are available"
+      }
+    },
+    "currentProxy": {
+      "title": "Current Node",
+      "actions": {
+        "refreshDelay": "Delay check"
+      },
+      "labels": {
+        "globalMode": "Global Mode",
+        "directMode": "Direct Mode",
+        "group": "Group",
+        "proxy": "Proxy",
+        "noActiveNode": "No active proxy node"
+      },
+      "status": {
+        "testing": "Testing",
+        "untested": "Not tested",
+        "error": "Error",
+        "timeout": "Timeout",
+        "latencyHigh": "High latency",
+        "latencyMedium": "Moderate latency",
+        "latencyGood": "Good latency",
+        "latencyExcellent": "Excellent latency",
+        "uninitialized": "Not initialized",
+        "noProxyNode": "No proxy node"
+      }
+    },
+    "tests": {
+      "title": "Website Tests"
+    },
+    "traffic": {
+      "metrics": {
+        "uploadSpeed": "Upload Speed",
+        "downloadSpeed": "Download Speed",
+        "activeConnections": "Active Connections",
+        "memoryUsage": "Core Usage"
+      },
+      "legends": {
+        "upload": "Upload",
+        "download": "Download"
+      },
+      "patterns": {
+        "minutes": "{{time}} Minutes"
+      },
+      "unknownTime": "Unknown time",
+      "chartStyles": {
+        "smooth": "Smooth",
+        "linear": "Linear"
+      },
+      "diagnostics": "Points: {{points}} | Compressed: {{compressed}} | FPS: {{fps}}"
+    },
+    "clashMode": {
+      "errors": {
+        "communication": "Core communication error, please restart your computer and try again"
+      },
+      "labels": {
+        "rule": "Rule",
+        "global": "Global",
+        "direct": "Direct"
+      },
+      "descriptions": {
+        "rule": "Automatically choose proxies according to the rule set.",
+        "global": "Forward all network requests through the selected proxy.",
+        "direct": "Bypass the proxy and connect to the internet directly."
+      }
+    }
+  },
+  "abysse": {
+    "loading": "Checking connection…",
+    "connecting": "Connecting…",
+    "disconnecting": "Disconnecting…",
+    "connected": "Connected",
+    "disconnected": "Not connected",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "server": "Server",
+    "chooseServer": "Choose a server",
+    "getStarted": "Start with a subscription",
+    "addSubscription": "Add a subscription",
+    "byDelay": "By latency",
+    "defaultOrder": "Default order",
+    "testDelay": "Latency",
+    "searchServer": "Country or server",
+    "directMode": "Direct mode is enabled. Change the mode in advanced settings.",
+    "ms": "ms",
+    "testing": "Measuring latency",
+    "noMeasurement": "No measurement — the server may still work",
+    "noServers": "No servers found",
+    "tagline": "PRIVATE CONNECTION",
+    "connectionSection": "Connection",
+    "appSection": "Application",
+    "diagnostics": "Diagnostics",
+    "advanced": "Advanced",
+    "minimize": "Minimize",
+    "maximize": "Maximize / restore",
+    "connectionError": "Could not change the connection. Details are available in the application logs.",
+    "selectionError": "Could not finish switching servers. Check the selection and try again.",
+    "delayError": "Could not complete the latency test. Details are available in the logs.",
+    "serversError": "Could not load servers. Check the core in Diagnostics.",
+    "trafficStats": "Traffic statistics",
+    "download": "Download",
+    "upload": "Upload",
+    "perSecond": "/s",
+    "totalTraffic": "Total",
+    "subscriptionTraffic": "Subscription traffic",
+    "unknownLimit": "Limit not provided",
+    "subscriptionHint": "Paste the subscription link from your provider. Abysse will add its servers here.",
+    "subscriptionActivationError": "The subscription is saved, but could not be activated. Retry activation or check it in Subscriptions.",
+    "subscriptionPasteError": "Could not read the clipboard. Paste the link using Ctrl+V.",
+    "subscriptionRetryActivation": "Retry activation",
+    "servers": "Servers",
+    "interrupted": "VPN connection interrupted",
+    "slowConnect": "Connecting is taking longer than usual",
+    "of": "of",
+    "validUntil": "Valid until {{date}}",
+    "protection": {
+      "applied": "Kill switch is on: the service confirmed that direct connections are blocked.",
+      "off": "Kill switch is off: without the core, apps reach the internet directly.",
+      "unknown": "Protection status is being checked."
+    },
+    "modeNote": {
+      "global": "Everything goes through the server. Subscription rules and modules do not apply now.",
+      "direct": "Direct. Traffic bypasses the servers even while the VPN is connected.",
+      "change": "Change"
+    },
+    "globe": {
+      "you": "You",
+      "againConnect": "once more to connect",
+      "againSwitch": "once more to switch",
+      "againPick": "once more to choose",
+      "already": "already connected",
+      "servers": "Servers: {{count}}",
+      "liveDeclared": "Connections: {{count}} · the exit country is declared by the subscription",
+      "liveMeasured": "Connections: {{count}} · the exit country was measured by IP",
+      "unknownExit": "Connections through nodes with an unknown country: {{count}}"
+    },
+    "pickerHints": {
+      "pick": "choose",
+      "connect": "connect",
+      "close": "close"
+    },
+    "network": {
+      "you": "Your address",
+      "youNote": "Asked directly, past the VPN",
+      "serverNote": "Exit address, asked through this server",
+      "isp": "Provider",
+      "organization": "Organization",
+      "location": "Location",
+      "timezone": "Time zone",
+      "ip": "IP address",
+      "showIp": "Show the IP address",
+      "hideIp": "Hide the IP address",
+      "refresh": "Refresh",
+      "loading": "Looking up…",
+      "declared": "The server's name declares another country: {{country}}",
+      "failures": {
+        "notActiveProfile": "The server is not in the running subscription.",
+        "coreUnavailable": "The core does not answer.",
+        "routeUnavailable": "The check route is not ready yet. Reconnect.",
+        "nodeUnavailable": "The core cannot use this server now.",
+        "routeNotConfirmed": "The core did not confirm the route through this server.",
+        "busy": "A region check is running; asking again shortly.",
+        "noAnswer": "No geolocation service answered."
+      },
+      "never": "Not looked up yet: it is looked up once, after a subscription is added. Press refresh to look it up now.",
+      "refreshFailed": "Could not refresh. {{reason}} The earlier answer is shown."
+    },
+    "deep": {
+      "title": "Deep check: download 1 MB through each listed server in turn",
+      "running": "checking…",
+      "passed": "1 MB in {{seconds}} s",
+      "stalled": "cut at {{size}} KB",
+      "stalledHint": "The server answered, but the transfer stopped at {{size}} KB of 1 MB, the way Russian DPI cuts connections. Its delay can look fine, but it won't work.",
+      "noAnswer": "no answer",
+      "busy": "busy",
+      "unavailable": "not checked"
+    },
+    "check": {
+      "noSubscription": {
+        "title": "No subscription: traffic goes direct",
+        "note": "The VPN is on, but there is no server to send traffic through. Add a subscription or disconnect."
+      },
+      "noServer": {
+        "title": "No server selected: traffic goes direct",
+        "note": "Choose a server below or disconnect"
+      },
+      "offline": {
+        "title": "No network",
+        "note": "This computer is not connected to a network: check the cable or Wi-Fi. The VPN comes back by itself once the network returns."
+      },
+      "timeout": {
+        "title": "The server isn't responding",
+        "note": "No answer in 8 seconds: the server is down or blocked. Abysse keeps checking; you can choose another server."
+      },
+      "rejected": {
+        "title": "The server refused the connection",
+        "note": "The server didn't accept the subscription's keys. Update the subscription or choose another server."
+      },
+      "failed": {
+        "title": "Can't connect to the server",
+        "note": "The connection to the server keeps breaking off. Choose another server; details are in Logs."
+      }
+    },
+    "proxyOnly": "The system proxy doesn't carry every program through the VPN: games, calls and other UDP go direct"
+  },
+  "serviceOnboarding": {
+    "welcome": "Welcome to Abysse",
+    "heading": "Service setup",
+    "description": "TUN mode and blocking the internet without VPN need the Abysse system service. With it, the app does not have to run as an administrator.",
+    "permission": "The system will ask for administrator approval",
+    "restart": "Abysse restarts on the service",
+    "manual": "Then TUN mode turns on automatically",
+    "install": "Install service",
+    "retry": "Try again",
+    "checkTitle": "Service check",
+    "checking": "Checking service…",
+    "installing": "Installing service…",
+    "starting": "Starting the core…",
+    "connecting": "Enabling TUN…",
+    "restarting": "Restarting Abysse…",
+    "failed": "Setup could not finish. You can try again.",
+    "stateUnavailable": "Could not check the service. Try checking again.",
+    "serviceNotReady": "The service is not ready yet. Abysse will only restart after verification succeeds.",
+    "coreNotReady": "The service is ready, but the core has not started yet. Try checking again; no app restart is needed.",
+    "tunNotReady": "The service is installed, but TUN could not be enabled. Try again.",
+    "restartIncomplete": "The service is ready, but the restart did not finish. Try again, or quit Abysse from the tray and reopen it.",
+    "permissionDeclined": "The administrator approval was declined, so the service isn't set up. Try again and confirm the request."
+  }
+}

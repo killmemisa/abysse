@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "로그"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "코어 로그. 항목은 이 컴퓨터에만 보관됩니다.",
+    "search": "로그 검색",
+    "copyVisible": "표시된 내용 복사",
+    "newLines": "새 항목",
+    "journal": "로그",
+    "emptyTitle": "로그가 비어 있습니다",
+    "emptyHint": "코어가 로그에 기록하기 시작하면 항목이 표시됩니다.",
+    "emptyPaused": "스트림이 일시 중지되었습니다. 새 항목을 보려면 다시 시작하세요.",
+    "emptySearch": "찾을 수 없습니다. 검색어나 수준을 바꾸세요.",
+    "levels": {
+      "all": "전체",
+      "info": "정보",
+      "warn": "경고",
+      "err": "오류",
+      "debug": "디버그"
+    }
+  }
+}

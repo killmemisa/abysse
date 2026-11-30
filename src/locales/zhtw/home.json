@@ -1,0 +1,317 @@
+{
+  "page": {
+    "tooltips": {
+      "lightweightMode": "輕量模式",
+      "manual": "使用手冊",
+      "settings": "首頁設定"
+    },
+    "cards": {
+      "trafficStats": "流量統計",
+      "networkSettings": "網路設定",
+      "proxyMode": "代理模式"
+    },
+    "settings": {
+      "cards": {
+        "profile": "訂閱卡",
+        "currentProxy": "目前代理卡",
+        "network": "網路設定卡",
+        "proxyMode": "代理模式卡",
+        "traffic": "流量統計卡",
+        "tests": "網站測試卡",
+        "ip": "IP資訊卡",
+        "clashInfo": "Clash 資訊卡",
+        "systemInfo": "系統資訊卡"
+      },
+      "title": "首頁設定"
+    },
+    "title": "首頁"
+  },
+  "components": {
+    "proxyTun": {
+      "status": {
+        "systemProxyEnabled": "系統代理已啟用，您的應用程式將透過代理存取網路",
+        "systemProxyDisabled": "系統代理已關閉，建議大多數使用者開啟此選項",
+        "tunModeServiceRequired": "虛擬網路介面卡模式需要服務模式，請先安裝服務",
+        "tunModeEnabled": "虛擬網路介面卡模式已啟用，應用程式將透過虛擬網路介面卡存取網路",
+        "tunModeDisabled": "虛擬網路介面卡模式已關閉，適用於特殊應用程式"
+      },
+      "tooltips": {
+        "systemProxy": "修改作業系統的代理設定，如果開啟失敗，可手動修改作業系統的代理設定",
+        "tunMode": "虛擬網路介面卡模式可以接管所有應用程式流量，適用於不遵循系統代理設定的特殊應用程式"
+      }
+    },
+    "clashInfo": {
+      "title": "Clash 資訊",
+      "fields": {
+        "coreVersion": "內核版本",
+        "systemProxyAddress": "系統代理位址",
+        "mixedPort": "混合代理連接埠",
+        "uptime": "執行時間",
+        "rulesCount": "規則數量"
+      }
+    },
+    "systemInfo": {
+      "title": "系統資訊",
+      "fields": {
+        "osInfo": "作業系統資訊",
+        "autoLaunch": "開機自啟",
+        "runningMode": "執行模式",
+        "lastCheckUpdate": "最後檢查更新",
+        "vergeVersion": "Abysse 版本"
+      },
+      "actions": {
+        "settings": "設定"
+      },
+      "badges": {
+        "notRunning": "核心未執行",
+        "adminMode": "管理員模式",
+        "serviceMode": "服務模式",
+        "sidecarMode": "使用者模式",
+        "adminServiceMode": "系統管理員 + 服務模式"
+      }
+    },
+    "ipInfo": {
+      "title": "IP資訊",
+      "labels": {
+        "ip": "IP",
+        "asn": "自治系統",
+        "isp": "網際網路服務供應商",
+        "org": "組織",
+        "location": "位置",
+        "timezone": "時區",
+        "autoRefresh": "自動重整",
+        "unknown": "未知"
+      },
+      "errors": {
+        "load": "取得 IP 資訊失敗",
+        "loadWithDetails": "取得 IP 資訊失敗：{{message}}",
+        "noServices": "目前沒有可用的 IP 偵測服務"
+      }
+    },
+    "currentProxy": {
+      "title": "目前節點",
+      "actions": {
+        "refreshDelay": "延遲測試"
+      },
+      "labels": {
+        "globalMode": "全域模式",
+        "directMode": "直連模式",
+        "group": "代理組",
+        "proxy": "節點",
+        "noActiveNode": "暫無作用中的代理節點"
+      },
+      "status": {
+        "testing": "測試中",
+        "untested": "未測試",
+        "error": "錯誤",
+        "timeout": "逾時",
+        "latencyHigh": "延遲較高",
+        "latencyMedium": "延遲中等",
+        "latencyGood": "延遲良好",
+        "latencyExcellent": "延遲極佳",
+        "uninitialized": "未初始化",
+        "noProxyNode": "無代理節點"
+      }
+    },
+    "tests": {
+      "title": "網站測試"
+    },
+    "traffic": {
+      "metrics": {
+        "uploadSpeed": "上傳速度",
+        "downloadSpeed": "下載速度",
+        "activeConnections": "作用中連線",
+        "memoryUsage": "內核佔用"
+      },
+      "legends": {
+        "upload": "上傳",
+        "download": "下載"
+      },
+      "patterns": {
+        "minutes": "{{time}} 分"
+      },
+      "unknownTime": "未知時間",
+      "chartStyles": {
+        "smooth": "平滑",
+        "linear": "線性"
+      },
+      "diagnostics": "資料點：{{points}} | 壓縮後：{{compressed}} | 影格率：{{fps}}"
+    },
+    "clashMode": {
+      "errors": {
+        "communication": "內核通信錯誤，請重新啟動電腦再試"
+      },
+      "labels": {
+        "rule": "規則",
+        "global": "全域",
+        "direct": "直連"
+      },
+      "descriptions": {
+        "rule": "依照規則自動選擇代理。",
+        "global": "將所有網路請求轉送至所選代理。",
+        "direct": "略過代理，直接連線至網際網路。"
+      }
+    }
+  },
+  "abysse": {
+    "loading": "正在檢查連線…",
+    "connecting": "正在連線…",
+    "disconnecting": "正在中斷連線…",
+    "connected": "已連線",
+    "disconnected": "未連線",
+    "connect": "連線",
+    "disconnect": "中斷連線",
+    "server": "伺服器",
+    "chooseServer": "選擇伺服器",
+    "getStarted": "從訂閱開始",
+    "addSubscription": "新增訂閱",
+    "byDelay": "依延遲",
+    "defaultOrder": "預設順序",
+    "testDelay": "延遲",
+    "searchServer": "國家或伺服器",
+    "directMode": "已開啟直連模式。可在進階設定中變更模式。",
+    "ms": "ms",
+    "testing": "正在測量延遲",
+    "noMeasurement": "尚無測量結果——伺服器可能仍然可用",
+    "noServers": "找不到伺服器",
+    "tagline": "私密連線",
+    "connectionSection": "連線",
+    "appSection": "應用程式",
+    "diagnostics": "診斷",
+    "advanced": "進階",
+    "minimize": "最小化",
+    "maximize": "最大化 / 還原",
+    "connectionError": "無法切換連線。詳細資訊請查看應用程式日誌。",
+    "selectionError": "無法完成伺服器切換。請檢查所選伺服器後重試。",
+    "delayError": "無法完成延遲測試。詳細資訊請查看日誌。",
+    "serversError": "無法載入伺服器。請在「診斷」中檢查核心。",
+    "trafficStats": "流量統計",
+    "download": "下載",
+    "upload": "上傳",
+    "perSecond": "/s",
+    "totalTraffic": "總計",
+    "subscriptionTraffic": "訂閱流量",
+    "unknownLimit": "未提供流量上限",
+    "subscriptionHint": "貼上服務商提供的訂閱連結，Abysse 會在這裡新增其伺服器。",
+    "subscriptionActivationError": "訂閱已儲存，但無法啟用。請重試啟用，或在「訂閱」中檢查。",
+    "subscriptionPasteError": "無法讀取剪貼簿。請按 Ctrl+V 貼上連結。",
+    "subscriptionRetryActivation": "重試啟用",
+    "servers": "伺服器",
+    "interrupted": "VPN 連線已中斷",
+    "slowConnect": "連線時間比平常更久",
+    "of": "/",
+    "validUntil": "有效期限至 {{date}}",
+    "protection": {
+      "applied": "Kill switch 已開啟：服務已確認直接連線被封鎖。",
+      "off": "Kill switch 已關閉：沒有核心時，應用程式會直接存取網際網路。",
+      "unknown": "正在檢查保護狀態。"
+    },
+    "modeNote": {
+      "global": "所有流量都經過伺服器。訂閱規則和模組目前不適用。",
+      "direct": "直接連線。即使 VPN 已連線，流量也會繞過伺服器。",
+      "change": "變更"
+    },
+    "globe": {
+      "you": "你",
+      "againConnect": "再點一次以連線",
+      "againSwitch": "再點一次以切換",
+      "againPick": "再點一次以選擇",
+      "already": "已連線",
+      "servers": "伺服器：{{count}}",
+      "liveDeclared": "連線數：{{count}} · 出口國家由訂閱宣告",
+      "liveMeasured": "連線數：{{count}} · 出口國家依 IP 測得",
+      "unknownExit": "經由國家未知節點的連線數：{{count}}"
+    },
+    "pickerHints": {
+      "pick": "選擇",
+      "connect": "連線",
+      "close": "關閉"
+    },
+    "network": {
+      "you": "你的位址",
+      "youNote": "直接查詢，不經過 VPN",
+      "serverNote": "出口位址，經此伺服器查詢",
+      "isp": "電信業者",
+      "organization": "組織",
+      "location": "位置",
+      "timezone": "時區",
+      "ip": "IP 位址",
+      "showIp": "顯示 IP 位址",
+      "hideIp": "隱藏 IP 位址",
+      "refresh": "重新整理",
+      "loading": "正在查詢…",
+      "declared": "伺服器名稱標示的是另一個國家：{{country}}",
+      "failures": {
+        "notActiveProfile": "該伺服器不屬於正在執行的訂閱。",
+        "coreUnavailable": "核心沒有回應。",
+        "routeUnavailable": "檢查路由尚未就緒，請重新連線。",
+        "nodeUnavailable": "核心目前無法使用這台伺服器。",
+        "routeNotConfirmed": "核心未確認經過這台伺服器的路由。",
+        "busy": "正在進行區域檢查，稍後再查詢。",
+        "noAnswer": "地理位置服務均未回應。"
+      },
+      "never": "尚未查詢：新增訂閱後會查詢一次。點選重新整理可立即查詢。",
+      "refreshFailed": "重新整理失敗。{{reason}}顯示的是先前的結果。"
+    },
+    "deep": {
+      "title": "深度檢測：依序透過清單中的每台伺服器下載 1 MB",
+      "running": "檢測中…",
+      "passed": "{{seconds}} 秒下載 1 MB",
+      "stalled": "在 {{size}} KB 處中斷",
+      "stalledHint": "伺服器有回應，但傳輸在 1 MB 中的 {{size}} KB 處停止——這是俄羅斯 DPI 的阻斷方式。它的延遲可能看起來正常，但無法使用。",
+      "noAnswer": "無回應",
+      "busy": "忙碌",
+      "unavailable": "未檢測"
+    },
+    "check": {
+      "noSubscription": {
+        "title": "沒有訂閱：流量直連",
+        "note": "VPN 已開啟，但沒有可用的伺服器轉送流量。請新增訂閱或中斷連線。"
+      },
+      "noServer": {
+        "title": "未選擇伺服器：流量直連",
+        "note": "請在下方選擇伺服器，或中斷連線"
+      },
+      "offline": {
+        "title": "沒有網路",
+        "note": "此電腦未連線到網路：請檢查網路線或 Wi-Fi。網路恢復後，VPN 會自動恢復。"
+      },
+      "timeout": {
+        "title": "伺服器無回應",
+        "note": "8 秒內沒有回應：伺服器已關閉或被封鎖。Abysse 會繼續檢查，你也可以選擇其他伺服器。"
+      },
+      "rejected": {
+        "title": "伺服器拒絕了連線",
+        "note": "伺服器不接受訂閱中的金鑰。請更新訂閱或選擇其他伺服器。"
+      },
+      "failed": {
+        "title": "無法連線到伺服器",
+        "note": "與伺服器的連線不斷中斷。請選擇其他伺服器；詳情見「日誌」。"
+      }
+    },
+    "proxyOnly": "系統代理不會讓所有程式都走 VPN：遊戲、通話和其他 UDP 流量將直連"
+  },
+  "serviceOnboarding": {
+    "welcome": "歡迎使用 Abysse",
+    "heading": "服務安裝",
+    "description": "TUN 模式和「沒有 VPN 時封鎖網路」都需要 Abysse 系統服務。有了它，無需以系統管理員身分執行應用程式。",
+    "permission": "系統會要求管理員授權",
+    "restart": "Abysse 隨後透過服務重新啟動",
+    "manual": "然後 TUN 模式會自動開啟",
+    "install": "安裝服務",
+    "retry": "重試",
+    "checkTitle": "服務檢查",
+    "checking": "正在檢查服務…",
+    "installing": "正在安裝服務…",
+    "starting": "正在啟動核心…",
+    "connecting": "正在開啟 TUN…",
+    "restarting": "正在重新啟動 Abysse…",
+    "failed": "設定未能完成，可以重試。",
+    "stateUnavailable": "無法檢查服務狀態，請重新檢查。",
+    "serviceNotReady": "服務尚未就緒。檢查通過之前，Abysse 不會重新啟動。",
+    "coreNotReady": "服務已就緒，但核心尚未啟動。請重新檢查，無需重新啟動應用程式。",
+    "tunNotReady": "服務已安裝，但未能開啟 TUN，請重試。",
+    "restartIncomplete": "服務已就緒，但重新啟動未完成。請重試，或從系統匣完全結束 Abysse 後重新開啟。",
+    "permissionDeclined": "管理員授權要求已遭拒絕，服務尚未設定。請按「重試」並確認該要求。"
+  }
+}

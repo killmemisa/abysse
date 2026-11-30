@@ -1,0 +1,349 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Servers from the active subscription appear on the home screen",
+      "introEmpty": "Add a subscription to get servers",
+      "updateAll": "Update all",
+      "fromFile": "From file",
+      "add": "Add subscription",
+      "tools": "More actions",
+      "importPlaceholder": "Paste the subscription link from your provider",
+      "importing": "Importing…",
+      "pasteFailed": "Could not read the clipboard. Paste the link with Ctrl+V.",
+      "emptyTitle": "No subscriptions yet",
+      "emptyHint": "Paste a link from your provider: its servers will appear on the home screen and on the planet. Have a configuration file? Add it with “From file”.",
+      "loading": "Loading subscriptions…",
+      "readFailed": "Could not load the subscription list.",
+      "retry": "Retry",
+      "list": "Other subscriptions",
+      "extensions": "Extensions for all subscriptions",
+      "extensionsHint": "Applied on top of any subscription, after its own",
+      "merge": "Global Merge",
+      "mergeHint": "YAML that extends the configuration: your own rules, DNS, ports",
+      "script": "Global Script",
+      "scriptHint": "JavaScript that changes the final configuration before the core starts",
+      "edit": "Edit",
+      "openFile": "Open file",
+      "extensionMore": "More actions: {{name}}",
+      "scriptLogError": "The script failed — open the console",
+      "create": "New profile",
+      "createNote": "A link or a file, with a name and download settings",
+      "batchNote": "Select several to delete or reorder",
+      "runtimeNote": "The final file the core runs with",
+      "batchSelected": "Selected: {{count}}",
+      "batchHint": "Drag subscriptions by the handle to change their order",
+      "deleteSelection": "Delete the selected subscriptions ({{count}})? This cannot be undone."
+    },
+    "actions": {
+      "updateAll": "Update All Profiles",
+      "viewRuntimeConfig": "View Runtime Config",
+      "reactivate": "Reactivate Profiles",
+      "import": "Import"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Delete Selected Profiles",
+        "selectAll": "Select All",
+        "deselectAll": "Deselect All",
+        "done": "Done"
+      },
+      "summary": {
+        "selected": "Selected",
+        "items": "items"
+      },
+      "title": "Batch Operations"
+    },
+    "importForm": {
+      "placeholder": "Profile URL",
+      "actions": {
+        "paste": "Paste",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "invalidUrl": "Invalid profile URL. Please enter a URL starting with http:// or https://",
+        "onlyYaml": "Only YAML Files Supported",
+        "createFailed": "Failed to create profile",
+        "deleteFailed": "Failed to delete profile",
+        "enhanceFailed": "Failed to reactivate profiles",
+        "importFailed": "Failed to import profile",
+        "openFailed": "Failed to open profile",
+        "readFailed": "Failed to read profile",
+        "reorderFailed": "Failed to reorder profiles",
+        "switchFailed": "Failed to switch profile",
+        "updateFailed": "Failed to update profile",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Import failed even with Clash proxy",
+        "importNeedsRefresh": "Profile imported but may need manual refresh",
+        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "profileSwitched": "Profile Switched",
+        "profileReactivated": "Profile Reactivated",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}",
+        "switchBusy": "Profile switch is already in progress",
+        "batchDeleted": "Selected profiles deleted successfully"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Force refresh completed",
+        "discardedKeys": "Extensions wrote {{keys}}, which Settings manages, so those values were discarded",
+        "emergencyRefreshFailed": "Emergency refresh failed: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Profile data is unavailable; click to force a refresh"
+      }
+    },
+    "title": "Profiles",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "In use",
+      "file": "File",
+      "expired": "Expired",
+      "use": "Use",
+      "switching": "Switching…",
+      "update": "Update",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Copy link",
+      "copied": "Subscription link copied",
+      "copyFailed": "Could not copy the link",
+      "edit": "Edit",
+      "editFor": "Edit “{{name}}”",
+      "more": "More",
+      "moreFor": "More actions for “{{name}}”",
+      "updateFor": "Update “{{name}}”",
+      "reload": "Reload file",
+      "modules": "Modules",
+      "modulesNote": "Where each service’s traffic goes",
+      "qr": "Show QR code",
+      "qrNote": "To add the subscription on a phone",
+      "home": "Provider website",
+      "support": "Support",
+      "rules": "Subscription rules",
+      "proxies": "Subscription servers",
+      "groups": "Subscription groups",
+      "merge": "Merge extension",
+      "script": "Script extension",
+      "editFile": "Edit profile file",
+      "openFile": "Open profile file",
+      "runtime": "Current configuration",
+      "reactivate": "Restart profile",
+      "reactivateNote": "Open connections will be closed",
+      "delete": "Delete subscription",
+      "deleteMessage": "Delete “{{name}}”? This cannot be undone.",
+      "select": "Select “{{name}}”",
+      "order": "Move “{{name}}”",
+      "fileSource": "File {{name}}",
+      "of": "of {{total}}",
+      "remaining": "{{amount}} left",
+      "noLimit": "No limit specified",
+      "usedOf": "{{used}} of {{total}}",
+      "usedNoLimit": "{{used}}, no limit specified",
+      "localNote": "This profile is not downloaded from a link: update the file and press “Reload file”",
+      "servers": "Servers",
+      "expires": "Valid until",
+      "notProvided": "Not specified",
+      "updated": "Updated",
+      "autoUpdate": "Auto-update",
+      "updateRoute": "Update route",
+      "rowSource": "{{source}} — updated {{ago}}",
+      "rowUpdated": "Updated {{ago}}",
+      "unknown": "No data",
+      "autoLocal": "Not needed — local file",
+      "autoOffSettings": "Off in settings",
+      "autoOffProfile": "Off for this subscription",
+      "autoNone": "No schedule",
+      "everyHours": "Every {{hours}} h",
+      "everyMinutes": "Every {{minutes}} min",
+      "inTime": "in {{time}}",
+      "nextTime": "Next in {{time}}",
+      "missed": "last one failed",
+      "hours": "{{hours}} h",
+      "minutes": "{{minutes}} min",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hwidSent": "Sent over HTTPS",
+      "hwidWithheld": "Not sent",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Click to import subscription"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Choose File"
+    },
+    "menu": {
+      "home": "Home",
+      "select": "Select",
+      "shareQrCode": "Share QR Code",
+      "editInfo": "Edit Info",
+      "editFile": "Edit File",
+      "editRules": "Edit Rules",
+      "editProxies": "Edit Proxies",
+      "editGroups": "Edit Proxy Groups",
+      "extendConfig": "Extend Config",
+      "extendScript": "Extend Script",
+      "openFile": "Open File",
+      "update": "Update",
+      "updateViaProxy": "Update via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Global Extend Config",
+        "script": "Global Extend Script"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Click to show last update time",
+        "showNext": "Click to show next update"
+      },
+      "status": {
+        "lastUpdateFailed": "Last Update failed",
+        "nextUp": "Next Up",
+        "noSchedule": "No schedule",
+        "unknown": "Unknown",
+        "autoUpdateDisabled": "Auto update disabled"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Create Profile",
+        "edit": "Edit Profile"
+      },
+      "fields": {
+        "type": "Type",
+        "description": "Descriptions",
+        "subscriptionUrl": "Subscription URL",
+        "userAgent": "User Agent",
+        "httpTimeout": "HTTP Request Timeout",
+        "updateInterval": "Update Interval",
+        "acceptInvalidCerts": "Allows Invalid Certificates (Danger)",
+        "allowAutoUpdate": "Allow Auto Update"
+      },
+      "types": {
+        "remote": "Remote",
+        "local": "Local"
+      },
+      "errors": {
+        "typeRequired": "Select a profile type",
+        "urlRequired": "Enter a subscription URL",
+        "uidMissing": "The profile identifier is missing",
+        "saveFailed": "Failed to save profile"
+      },
+      "warnings": {
+        "frequentUpdate": "A short interval reloads the core that often and drops existing connections. {{minutes}} minutes (24 hours) is recommended."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Edit Proxies",
+      "placeholders": {
+        "multiUri": "Use newlines for multiple uri(Base64 encoding supported)"
+      },
+      "actions": {
+        "prepend": "Prepend Proxy",
+        "append": "Append Proxy"
+      }
+    },
+    "groupsEditor": {
+      "title": "Edit Proxy Groups",
+      "errors": {
+        "nameRequired": "Group Name Required",
+        "nameExists": "Group Name Already Exists"
+      },
+      "fields": {
+        "type": "Group Type",
+        "name": "Group Name",
+        "icon": "Proxy Group Icon",
+        "proxies": "Use Proxies",
+        "provider": "Use Provider",
+        "healthCheckUrl": "Health Check Url",
+        "expectedStatus": "Expected Status",
+        "interval": "Interval",
+        "maxFailedTimes": "Max Failed Times",
+        "interfaceName": "Interface Name",
+        "routingMark": "Routing Mark",
+        "filter": "Filter",
+        "excludeFilter": "Exclude Filter",
+        "excludeType": "Exclude Type",
+        "includeAll": "Include All Proxies and Providers",
+        "includeAllProxies": "Include All Proxies",
+        "includeAllProviders": "Include All Providers"
+      },
+      "toggles": {
+        "lazy": "Lazy",
+        "disableUdp": "Disable UDP",
+        "hidden": "Hidden"
+      },
+      "actions": {
+        "prepend": "Prepend Group",
+        "append": "Append Group"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Format document"
+      },
+      "messages": {
+        "readOnly": "Cannot edit in read-only editor"
+      },
+      "enhance": {
+        "globalMerge": "Applies to all profiles, after app settings. The global script, profile config and profile script can still change the result.",
+        "globalScript": "Applies to all profiles, using the result of the global config merge. The profile config and profile script can still change the result.",
+        "profileMerge": "Applies only to this profile, after the global config and global script. The profile script can still change the result.",
+        "profileScript": "Applies only to this profile, using the result of the profile config merge. This is the last extension step before app settings are reapplied.",
+        "order": "Order: Original profile → App settings → <globalMerge>Global extend config</globalMerge> → <globalScript>Global extend script</globalScript> → <profileMerge>Profile extend config</profileMerge> → <profileScript>Profile extend script</profileScript> → App settings reapplied",
+        "settingsPriority": "Note: Fields managed by app settings always use those settings in the final config. Changing these fields in extensions has no effect."
+      }
+    },
+    "confirmDelete": {
+      "title": "Confirm deletion",
+      "message": "This operation is not reversible"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Script Console"
+    },
+    "qrViewer": {
+      "title": "Subscription QR Code"
+    }
+  }
+}

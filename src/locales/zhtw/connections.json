@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "連線",
+    "orbita": {
+      "total": "總計",
+      "search": "主機或應用程式",
+      "pause": "暫停更新",
+      "resume": "繼續更新",
+      "app": "應用程式",
+      "speed": "速度",
+      "time": "持續時間",
+      "started": "開始時間",
+      "idle": "無流量",
+      "emptyTitle": "沒有連線",
+      "emptyHint": "應用程式開始透過 Abysse 傳送資料後會顯示在這裡",
+      "emptySearch": "找不到任何內容。請變更查詢。",
+      "emptyClosed": "本次工作階段中關閉的連線會顯示在這裡",
+      "thisComputer": "這台電腦",
+      "rule": "規則 {{rule}}",
+      "port": "連接埠 {{port}}",
+      "duration": "持續時間",
+      "network": "網路",
+      "closePanel": "關閉面板",
+      "frozen": "更新已暫停"
+    },
+    "abysse": {
+      "sort": "連線排序",
+      "destination": "位址 / 應用程式",
+      "route": "路由",
+      "download": "下載",
+      "upload": "上傳"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "主機",
+      "dlSpeed": "下載速度",
+      "ulSpeed": "上傳速度",
+      "chains": "鏈路",
+      "rule": "規則",
+      "process": "處理程序",
+      "time": "連線時間",
+      "source": "來源位址",
+      "destination": "目標位址",
+      "destinationPort": "目標連接埠",
+      "type": "類型"
+    },
+    "order": {
+      "default": "預設",
+      "uploadSpeed": "上傳速度",
+      "downloadSpeed": "下載速度"
+    },
+    "actions": {
+      "active": "活躍",
+      "closed": "已關閉",
+      "closeConnection": "關閉連線",
+      "copyHost": "複製主機",
+      "details": "連線詳情"
+    },
+    "columnManager": {
+      "title": "欄位設定",
+      "dragHandle": "拖曳以移動"
+    },
+    "interactionHint": "點選以複製主機 · 按右鍵查看詳情"
+  }
+}

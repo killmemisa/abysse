@@ -1,0 +1,938 @@
+/* «Подписки» in the Orbita v2 look. Material, controls and spacing follow the
+   accepted «Модули» page (src/components/routing-modules/modules.css), the
+   subscription layout follows #page-profiles of the mockup. */
+
+.abysse-page:has(> .orbita-profiles-stage) {
+  inset-block-start: 0;
+}
+
+.orbita-profiles-stage {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  background: #040408;
+}
+
+/* A static frame of the «Подписки» shot (planet at the bottom centre),
+   rendered by the mockup engine with accent hue 284. */
+.orbita-profiles-stage[data-scene="on"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(5, 4, 10, 0.5), rgba(5, 4, 10, 0.42)),
+    linear-gradient(to right, rgba(4, 4, 8, 0.4), transparent 36%),
+    url("./orbita-profiles.webp") center bottom / cover no-repeat,
+    #040408;
+  filter: hue-rotate(calc((var(--theme-hue, 284) - 284) * 1deg));
+}
+
+.orbita-profiles {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 60px 20px 28px;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  font:
+    450 13px / 1.5 "Abysse Inter",
+    "Segoe UI",
+    sans-serif;
+  font-feature-settings: "cv11", "ss03";
+  color: var(--ink);
+  color-scheme: dark;
+
+  /* The accent follows the app theme like the shell does; without one it
+     falls back to the default stand look (288°, 100 %, 82 %). */
+  --hue: var(--theme-hue, 288);
+  --sat: 100%;
+  --light: var(--theme-light, 82%);
+  --accent: hsl(var(--hue) var(--sat) var(--light));
+  --accent-hi: hsl(var(--hue) 100% calc(var(--light) + 13%));
+  --accent-deep: hsl(
+    calc(var(--hue) - 14) calc(var(--sat) * 0.78) calc(var(--light) - 28%)
+  );
+  --accent-ink: hsl(var(--hue) 40% 12%);
+  --a12: hsl(var(--hue) var(--sat) var(--light) / 0.12);
+  --a26: hsl(var(--hue) var(--sat) var(--light) / 0.26);
+  --a60: hsl(var(--hue) var(--sat) var(--light) / 0.6);
+  --ink: #f3eefa;
+  --ink-2: #b0a8c0;
+  --ink-3: #8a83a0;
+  /* Quiet buttons and icon buttons: --ink-2 reads as dimmed next to the filled ones. */
+  --ink-btn: color-mix(in srgb, var(--ink) 50%, var(--ink-2));
+  --ok: #7fe3b6;
+  --ok-a: rgba(127, 227, 182, 0.16);
+  --warn: #f5c57e;
+  --bad: #ff8597;
+  --bad-a: rgba(255, 133, 151, 0.14);
+  --line: rgba(236, 226, 255, 0.075);
+  --line-2: rgba(236, 226, 255, 0.13);
+  --surface: rgba(255, 255, 255, 0.028);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  /* The default glass, as on every Orbita screen; the glass tuner in Settings
+     puts its own values on the root (appearance-glass.ts). */
+  --glass-k: var(--theme-glass-k, 0.3);
+  --glass-blur: var(--theme-glass-blur, 34px);
+  --spec: var(--theme-spec, 0.41);
+  --r-xl: 20px;
+  --r-lg: 15px;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  input {
+    user-select: text;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .ic {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  .is-spinning {
+    animation: orbita-profiles-spin 0.9s linear infinite;
+  }
+
+  .glass {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(34, 28, 50, calc(0.5 * var(--glass-k))),
+      rgba(13, 11, 21, calc(0.58 * var(--glass-k)))
+    );
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.65)
+      brightness(1.04);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.65) brightness(1.04);
+    border: 1px solid transparent;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, calc(0.09 * var(--spec))),
+      inset 0 22px 40px -30px rgba(255, 255, 255, calc(0.12 * var(--spec))),
+      inset 0 -30px 50px -40px
+      hsl(var(--hue) var(--sat) var(--light) / calc(0.3 * var(--spec))),
+      0 30px 70px -30px rgba(0, 0, 0, 0.7);
+  }
+
+  /* The rim. Nothing else may use a glass element's ::after. */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, calc(0.32 * var(--spec))) 0%,
+      rgba(255, 255, 255, calc(0.07 * var(--spec))) 20%,
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 255, 255, 0.02) 62%,
+      hsl(var(--hue) var(--sat) var(--light) / calc(0.28 * var(--spec))) 90%,
+      rgba(255, 255, 255, calc(0.12 * var(--spec))) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .icon-btn .ic {
+    width: 17px;
+    height: 17px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+
+  .page-head h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 680;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    font-variation-settings: "opsz" 32;
+  }
+
+  .page-head p {
+    margin: 6px 0 0;
+    color: var(--ink-3);
+    font-size: 13px;
+    max-width: 54ch;
+  }
+
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+  }
+
+  .chip-ok {
+    color: var(--ok);
+    background: var(--ok-a);
+  }
+
+  .chip-bad {
+    color: var(--bad);
+    background: var(--bad-a);
+  }
+
+  .chip-file {
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .chip-pin {
+    padding: 0 3px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .chip-pin .ic {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+  }
+
+  /* link import */
+  .import {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--r-lg);
+    margin-bottom: 14px;
+    animation: orbita-profiles-in 0.5s var(--ease-out);
+  }
+
+  .import-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-3);
+    transition:
+      box-shadow 0.2s,
+      background 0.2s,
+      color 0.2s;
+  }
+
+  /* The wrapper lights its own edge; the input inside draws no outline. */
+  .import-field:focus-within {
+    color: var(--ink-2);
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow:
+      inset 0 0 0 1px var(--a60),
+      inset 0 1px 0 rgba(255, 255, 255, calc(0.06 * var(--spec)));
+  }
+
+  .import-field .ic {
+    width: 16px;
+    height: 16px;
+  }
+
+  .import-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .import-field input:focus-visible {
+    outline: none;
+  }
+
+  .import-field input::placeholder {
+    color: var(--ink-3);
+  }
+
+  .import.is-invalid .import-field {
+    box-shadow: inset 0 0 0 1px var(--bad);
+    animation: orbita-profiles-shake 0.4s;
+  }
+
+  /* notices above the list */
+  .subs-alert,
+  .subs-batch,
+  .subs-loading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 14px;
+    padding: 12px 14px 12px 16px;
+    border-radius: var(--r-lg);
+  }
+
+  .subs-alert {
+    color: var(--ink);
+  }
+
+  .subs-alert > .ic {
+    width: 17px;
+    height: 17px;
+    color: var(--warn);
+  }
+
+  .subs-alert > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .subs-loading {
+    color: var(--ink-3);
+  }
+
+  .subs-batch strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .subs-batch small {
+    flex: 1 1 220px;
+    min-width: 0;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .subs-batch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* subscriptions */
+  .subs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .subs-empty {
+    padding: 56px 24px;
+    text-align: center;
+    border-radius: var(--r-xl);
+  }
+
+  .subs-empty > .ic {
+    width: 34px;
+    height: 34px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .subs-empty strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .subs-empty p {
+    margin: 0 auto 16px;
+    color: var(--ink-3);
+    max-width: 44ch;
+  }
+
+  .sub-hero {
+    padding: 20px 22px;
+    border-radius: var(--r-xl);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 24px;
+  }
+
+  .sub-identity {
+    min-width: 0;
+  }
+
+  .sub-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .sub-title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-url,
+  .sub-desc {
+    color: var(--ink-3);
+    font-size: 12px;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-actions {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sub-meter {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+  }
+
+  .sub-meter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+
+  .sub-meter-row strong {
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sub-meter-row strong small {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+
+  .sub-meter-row span {
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .quota-track {
+    position: relative;
+    height: 4px;
+    margin: 8px 0 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+  }
+
+  .quota-track span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--v) * 100%);
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+    transition: width 1.2s var(--ease-out);
+  }
+
+  .sub-meter .quota-track {
+    height: 6px;
+    margin: 10px 0 0;
+  }
+
+  .sub-note {
+    grid-column: 1 / -1;
+    margin: 14px 0 0;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .sub-facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact {
+    min-width: 0;
+  }
+
+  .fact dt {
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  .fact dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-list,
+  .sub-ext {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+  }
+
+  .sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    transition: background 0.2s;
+  }
+
+  .sub-row:first-child,
+  .sub-ext-head + .sub-row {
+    border-top: 0;
+  }
+
+  .sub-row:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .sub-row.is-picked {
+    background: var(--a12);
+  }
+
+  .sub-pick {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+  }
+
+  .sub-pick input {
+    width: 16px;
+    height: 16px;
+    margin: 0 4px 0 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .sub-grip {
+    width: 26px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sub-row-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    color: var(--ink-3);
+    flex: none;
+  }
+
+  .sub-row-icon .ic {
+    width: 17px;
+    height: 17px;
+  }
+
+  .sub-row-icon.is-code {
+    font: 600 11px / 1 var(--mono);
+    color: var(--accent-hi);
+    background: var(--a12);
+  }
+
+  .sub-row-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sub-row-main strong {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 580;
+  }
+
+  .sub-row-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-row-main small {
+    display: block;
+    color: var(--ink-3);
+    font-size: 12px;
+    margin-top: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-row-meter {
+    width: 140px;
+    flex: none;
+  }
+
+  .sub-row-meter small {
+    color: var(--ink-3);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sub-row-meter .quota-track {
+    margin: 6px 0 0;
+  }
+
+  .sub-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+  }
+
+  .sub-error {
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 8px 0 0;
+    color: var(--bad);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-error .ic {
+    width: 15px;
+    height: 15px;
+    margin-top: 1px;
+  }
+
+  .sub-ext-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding: 14px 16px 2px;
+  }
+
+  .sub-ext-head h3 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sub-ext-head small {
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  @media (max-width: 1080px) {
+    .page-head {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .head-actions {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .sub-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .sub-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sub-row-meter {
+      width: 110px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: 52px 16px 28px;
+    scrollbar-gutter: auto;
+
+    .import {
+      flex-wrap: wrap;
+    }
+
+    .import-field {
+      flex-basis: 100%;
+    }
+
+    .sub-hero {
+      padding: 16px;
+    }
+
+    .sub-row {
+      gap: 8px 12px;
+    }
+
+    .sub-row-meter {
+      order: 3;
+      width: calc(100% - 46px);
+      margin-left: 46px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+
+    .is-spinning {
+      animation: none;
+    }
+  }
+}
+
+/* Menus render in a portal, outside .orbita-profiles. */
+.MuiPaper-root.orbita-pop {
+  --ink: #f3eefa;
+  --ink-2: #b0a8c0;
+  --ink-3: #8a83a0;
+  --bad: #ff8597;
+  --line: rgba(236, 226, 255, 0.075);
+
+  position: relative;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow: visible;
+  border-radius: 16px;
+  color: var(--ink);
+  font:
+    450 13px / 1.5 "Abysse Inter",
+    "Segoe UI",
+    sans-serif;
+  font-feature-settings: "cv11", "ss03";
+  background: linear-gradient(
+    180deg,
+    rgba(31, 26, 46, 0.93),
+    rgba(15, 12, 23, 0.95)
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 30px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+.MuiPaper-root.orbita-pop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.07) 20%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(255, 255, 255, 0.02) 62%,
+    hsl(var(--theme-hue, 288) 100% var(--theme-light, 82%) / 0.28) 90%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.orbita-pop .MuiList-root {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 0;
+}
+
+.orbita-pop .orbita-pop-head {
+  position: static;
+  padding: 6px 8px 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.orbita-pop .MuiMenuItem-root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font: inherit;
+  white-space: normal;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.orbita-pop .MuiMenuItem-root:hover,
+.orbita-pop .MuiMenuItem-root.Mui-focusVisible {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.orbita-pop .MuiMenuItem-root.is-danger {
+  color: var(--bad);
+}
+
+.orbita-pop .MuiMenuItem-root.Mui-disabled {
+  opacity: 0.45;
+}
+
+.orbita-pop-ic {
+  width: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.orbita-pop-ic .ic {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orbita-pop-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.orbita-pop-copy strong {
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Notes may carry a warning (a direct request reveals the address), so they
+   wrap instead of being cut off. */
+.orbita-pop-copy small {
+  color: var(--ink-3);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.orbita-pop .orbita-pop-sep {
+  height: 1px;
+  margin: 5px 6px;
+  border: 0;
+  background: var(--line);
+}
+
+@keyframes orbita-profiles-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbita-profiles-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes orbita-profiles-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}

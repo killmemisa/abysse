@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Log"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "Jurnal inti. Entri hanya tersimpan di komputer ini.",
+    "search": "Cari di jurnal",
+    "copyVisible": "Salin yang ditampilkan",
+    "newLines": "Entri baru",
+    "journal": "Jurnal",
+    "emptyTitle": "Jurnal kosong",
+    "emptyHint": "Entri muncul saat inti mulai menulis ke jurnal.",
+    "emptyPaused": "Aliran dijeda. Lanjutkan untuk melihat entri baru.",
+    "emptySearch": "Tidak ditemukan. Ubah kueri atau level.",
+    "levels": {
+      "all": "Semua",
+      "info": "Info",
+      "warn": "Peringatan",
+      "err": "Kesalahan",
+      "debug": "Debug"
+    }
+  }
+}

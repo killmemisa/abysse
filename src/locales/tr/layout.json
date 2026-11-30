@@ -1,0 +1,106 @@
+{
+  "components": {
+    "navigation": {
+      "windowControls": "Pencere denetimleri",
+      "restoreWindow": "Pencere boyutunu geri yükle",
+      "tabs": {
+        "home": "Ana Sayfa",
+        "proxies": "Vekil'ler",
+        "profiles": "Profiller",
+        "modules": "Modüller",
+        "connections": "Bağlantılar",
+        "rules": "Kurallar",
+        "logs": "Günlükler",
+        "unlock": "Test",
+        "settings": "Ayarlar",
+        "region": "Bölge denetimi"
+      },
+      "menu": {
+        "reorderMode": "Menü sıralama modu",
+        "restoreDefaultOrder": "Varsayılan sırayı geri yükle",
+        "unlock": "Menü sırasının kilidini aç",
+        "lock": "Menü sırasını kilitle",
+        "collapseNavBar": "Gezinme çubuğunu daralt",
+        "expandNavBar": "Gezinme çubuğunu genişlet"
+      }
+    },
+    "serviceMigration": {
+      "locationRefusedMessage": "Hizmetin kurulum yolu veya dizin izinleri güvenlik denetiminden geçemediği için çekirdek başlatılamıyor. Dosyaları ve izinleri geri yüklemek için hizmeti yeniden kurup tekrar deneyin. Windows yönetici onayı isteyebilir.",
+      "notAutoStartedMessage": "Abysse hizmetinin başlangıç türü El ile veya Devre dışı olarak değiştirildi (genellikle optimizasyon araçları tarafından), bu nedenle artık Windows ile başlamıyor; bu oturum Sidecar kullanıyor. Otomatik başlatmayı geri yüklemek için hizmeti yeniden kurun. Windows yönetici onayı isteyebilir.",
+      "title": "Hizmet güncellemesi gerekli",
+      "message": "Abysse hizmet sürümü, bu uygulamanın gerektirdiği sürümle eşleşmiyor. Mevcut hizmeti kaldırıp gerekli sürümü yüklemek için hizmeti yeniden kurun ya da bu oturumda Sidecar ile devam edin.",
+      "checkingMessage": "Sistem hizmetinin durumu ve geçerli çalışma modu denetleniyor. Lütfen bekleyin…",
+      "unavailableMessage": "Gerekli Abysse hizmeti kullanılamıyor. Hizmeti kurun veya onarın ya da bu oturumda Sidecar ile devam edin.",
+      "reinstall": "Hizmeti yeniden kur",
+      "repair": "Hizmeti onar",
+      "continueSidecar": "Sidecar ile devam et",
+      "success": "Abysse hizmeti başarıyla güncellendi",
+      "errors": {
+        "actionFailed": "Hizmet işlemi başarısız oldu",
+        "stateRefreshFailed": "Hizmet durumu yenilenemedi",
+        "restartFailed": "Çekirdek yeniden başlatılamadı",
+        "revalidationFailed": "Çalışma durumu yenilenemedi",
+        "sidecarFailed": "Sidecar ile devam edilemedi"
+      }
+    },
+    "sysproxyPrivilege": {
+      "title": "Sistem proxy'si ayarlanamadı",
+      "message": "macOS bu değişikliği yetersiz yetki nedeniyle reddetti. Abysse hizmeti kurulduktan sonra proxy ayarlarını hizmet yönetici olarak uygular ve bu uyarı bir daha görünmez.",
+      "serviceReadyMessage": "Abysse hizmeti hazır, ancak çekirdek hâlâ sidecar olarak çalıştığından sistem proxy'si ayarlanamadı. Hizmet moduna geçmek sorunu yeniden kurulum gerekmeden çözer.",
+      "alternative": "Alternatif olarak Sistem Ayarları → Gizlilik ve Güvenlik → Gelişmiş bölümünde sistem genelindeki ayarlar için yönetici parolası isteyen seçeneği kapatın.",
+      "later": "Daha sonra",
+      "installing": "Sistem hizmeti kuruluyor. Yönetici parolası istenebilir.",
+      "restarting": "Hizmet kuruldu. Çekirdek onun üzerinden yeniden başlatılıyor…",
+      "applying": "Sistem proxy değişikliğiniz uygulanıyor…",
+      "tunTitle": "TUN modu sistem hizmetine ihtiyaç duyar",
+      "tunMessage": "TUN modunun ağ trafiğini üstlenebilmesi için Abysse sistem hizmeti gerekir. Kurulum tamamlandığında TUN modu sizin için açılacaktır."
+    },
+    "appUpdate": {
+      "card": {
+        "available": "Version {{version}} is available",
+        "availableHint": "What's new and update",
+        "failed": "Did not work, see details",
+        "downloading": "Downloading {{version}}",
+        "percent": "{{percent}}%",
+        "starting": "Starting",
+        "ready": "Update ready",
+        "readyHint": "Install {{version}}",
+        "installing": "Installing {{version}}",
+        "installingHint": "Abysse will restart"
+      },
+      "dialog": {
+        "title": "Version {{version}} is available",
+        "readyTitle": "Version {{version}} is ready to install",
+        "meta": "You have {{current}} · released {{date}}",
+        "metaNoDate": "You have {{current}}",
+        "notes": "What's new",
+        "noNotes": "The release has no description of changes",
+        "update": "Update",
+        "later": "Later",
+        "stopDownload": "Stop download",
+        "downloading": "Download progress",
+        "progress": "{{received}} of {{total}} downloaded",
+        "progressUnknown": "{{received}} downloaded",
+        "install": "Restart and install",
+        "installHintWindows": "Abysse closes, the installer updates it and starts it again. Windows may ask for permission",
+        "installHintMac": "Abysse replaces itself with the new version and restarts. macOS may ask for your password"
+      },
+      "failure": {
+        "notConfigured": "Updates are not set up in this build",
+        "vpnRequired": "The kill switch lets traffic out only through the VPN, and the VPN is not running. Connect and try again",
+        "unreachable": "The update server did not answer. Check the connection and try again",
+        "check": "Could not read the information about the new version",
+        "download": "Could not download the update",
+        "signature": "The update file failed the signature check and will not be installed",
+        "coreStop": "The core did not stop, so Abysse did not restart. Try again",
+        "install": "Could not install the update"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "restartCoreStopFailed": "Çekirdek güvenli biçimde durdurulamadı, bu nedenle yeniden başlatma iptal edildi",
+      "quitCoreStopFailed": "Çekirdek güvenli biçimde durdurulamadı, bu nedenle çıkış iptal edildi"
+    }
+  }
+}

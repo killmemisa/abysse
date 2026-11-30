@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "اتصالات",
+    "orbita": {
+      "total": "مجموع",
+      "search": "میزبان یا برنامه",
+      "pause": "توقف به‌روزرسانی",
+      "resume": "ادامه به‌روزرسانی",
+      "app": "برنامه",
+      "speed": "سرعت",
+      "time": "زمان",
+      "started": "شروع",
+      "idle": "بی‌کار",
+      "emptyTitle": "اتصالی وجود ندارد",
+      "emptyHint": "وقتی برنامه‌ها شروع به ارسال داده از طریق Abysse کنند اینجا نمایش داده می‌شوند.",
+      "emptySearch": "چیزی پیدا نشد. جستجو را تغییر دهید.",
+      "emptyClosed": "اتصال‌هایی که در این نشست بسته شده‌اند اینجا نمایش داده می‌شوند.",
+      "thisComputer": "این رایانه",
+      "rule": "قانون {{rule}}",
+      "port": "درگاه {{port}}",
+      "duration": "مدت",
+      "network": "شبکه",
+      "closePanel": "بستن پنل",
+      "frozen": "به‌روزرسانی متوقف شده است"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "میزبان",
+      "dlSpeed": "سرعت دانلود",
+      "ulSpeed": "سرعت بارگذاری",
+      "chains": "زنجیره‌ها",
+      "rule": "قانون",
+      "process": "فرآیند",
+      "time": "زمان",
+      "source": "منبع",
+      "destination": "آدرس IP مقصد",
+      "destinationPort": "بندر هدف",
+      "type": "نوع"
+    },
+    "order": {
+      "default": "Default",
+      "uploadSpeed": "سرعت بارگذاری",
+      "downloadSpeed": "سرعت دانلود"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "بستن اتصال",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "ستون‌ها",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "區域檢查",
+    "summary": "流量經所選伺服器出去時，網站和服務看到的資訊。一般路由、模組和防護保持不變。"
+  },
+  "form": {
+    "profile": "訂閱",
+    "profileHint": "只能檢查使用中的訂閱：核心只有它的伺服器",
+    "node": "伺服器",
+    "nodeHint": "一次檢查的所有要求只經過這台伺服器，包括名稱解析",
+    "run": "檢查",
+    "cancel": "取消",
+    "running": "正在透過所選伺服器檢查…",
+    "ready": "檢查 ipregion 腳本中的全部服務（{{count}} 項）",
+    "noNodes": "執行中的訂閱沒有檢查可以使用的伺服器"
+  },
+  "columns": {
+    "service": "服務",
+    "result": "結果",
+    "details": "詳細資料",
+    "noV6": "IPv6 — 無位址"
+  },
+  "groups": {
+    "geoIp": "GeoIP 資料庫",
+    "platforms": "平台",
+    "cdn": "CDN",
+    "availability": "可用性",
+    "ai": "AI 服務"
+  },
+  "groupHints": {
+    "geoIp": "地理定位資料庫為出口位址判定的國家",
+    "platforms": "各服務自行為該位址判定的國家",
+    "cdn": "內容傳遞網路從哪裡為該位址提供服務：這是節點所在地，不是出口國家",
+    "availability": "各服務對該位址是否可用",
+    "ai": "AI 服務是否支援該位址所在的地區"
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "已確定",
+    "available": "可用",
+    "refusedByRegion": "該地區無法使用",
+    "blockedForAddress": "封鎖該位址",
+    "noAnswer": "無回應",
+    "unknown": "無法確定",
+    "pending": "檢查中…",
+    "skipped": "未檢查"
+  },
+  "reasons": {
+    "timeout": "逾時",
+    "connection": "無法建立連線",
+    "tls": "TLS 錯誤",
+    "forbidden": "拒絕存取",
+    "rateLimited": "請求過多",
+    "serverError": "服務端錯誤",
+    "unexpected": "無法辨識的回應",
+    "dailyLimit": "示範版今日次數已用完",
+    "noToken": "示範版未提供金鑰",
+    "captcha": "需要驗證碼",
+    "videoAds": "影片中有廣告",
+    "noIpv6": "伺服器沒有 IPv6",
+    "noAddress": "出口位址未知"
+  },
+  "notes": {
+    "byCountry": "國家：{{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "請在「訂閱」畫面將此訂閱設為使用中，以檢查其伺服器。",
+    "coreUnavailable": "核心未執行。請先連線。",
+    "routeUnavailable": "執行中的設定還沒有檢查路由。請重新連線或重新啟動核心。",
+    "nodeUnavailable": "此伺服器在執行中的訂閱中無法使用。",
+    "routeNotConfirmed": "核心未確認檢查經過此伺服器。",
+    "profileChanged": "檢查期間訂閱已變更。",
+    "routeChanged": "檢查期間檢查路由轉移到了另一台伺服器。",
+    "cancelled": "檢查已取消。",
+    "alreadyRunning": "另一項檢查已在執行。"
+  },
+  "evidence": {
+    "connectionObserved": "路由已確認：核心列出了檢查的一條經由此伺服器出口的連線",
+    "selectionOnly": "核心在檢查前後都確認了此伺服器；其清單中未擷取到開啟的連線"
+  },
+  "result": {
+    "emptyTitle": "尚未檢查",
+    "emptyHint": "選擇伺服器並點選「檢查」。開啟此頁面不會傳送任何請求。",
+    "seen": "網站看到的是：{{country}}",
+    "agreeing": "GeoIP 資料庫與平台的 {{total}} 個結果中有 {{agreeing}} 個一致",
+    "progress": "已檢查 {{done}} / {{total}}",
+    "noVerdict": "未得出結論",
+    "noCountry": "沒有來源給出國家",
+    "checked": "已檢查：{{node}} · {{time}}",
+    "unconfirmed": "這些列未歸屬到伺服器：{{reason}}"
+  },
+  "tabs": {
+    "label": "檢查內容",
+    "region": "地區",
+    "services": "服務存取"
+  },
+  "services": {
+    "title": "服務",
+    "hint": "逐一檢查，結果會保留到下次檢查"
+  }
+}

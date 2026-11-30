@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "日志"
+  },
+  "actions": {
+    "showDescending": "按时间倒序",
+    "showAscending": "按时间正序"
+  },
+  "columns": {
+    "time": "时间",
+    "level": "级别",
+    "message": "消息"
+  },
+  "orbita": {
+    "summary": "内核日志。条目仅保留在这台电脑上。",
+    "search": "搜索日志",
+    "copyVisible": "复制显示的内容",
+    "newLines": "新条目",
+    "journal": "日志",
+    "emptyTitle": "日志为空",
+    "emptyHint": "内核开始写入日志后，条目会显示在这里",
+    "emptyPaused": "数据流已暂停。恢复后可查看新条目。",
+    "emptySearch": "未找到任何内容。请更改查询或级别。",
+    "levels": {
+      "all": "全部",
+      "info": "信息",
+      "warn": "警告",
+      "err": "错误",
+      "debug": "调试"
+    }
+  }
+}

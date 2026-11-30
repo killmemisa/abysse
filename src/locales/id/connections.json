@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "Koneksi",
+    "orbita": {
+      "total": "total",
+      "search": "Host atau aplikasi",
+      "pause": "Jeda pembaruan",
+      "resume": "Lanjutkan pembaruan",
+      "app": "Aplikasi",
+      "speed": "Kecepatan",
+      "time": "Waktu",
+      "started": "Dimulai",
+      "idle": "diam",
+      "emptyTitle": "Tidak ada koneksi",
+      "emptyHint": "Muncul saat aplikasi mulai mengirim data melalui Abysse.",
+      "emptySearch": "Tidak ditemukan. Ubah kueri.",
+      "emptyClosed": "Koneksi yang ditutup selama sesi ini muncul di sini.",
+      "thisComputer": "Komputer ini",
+      "rule": "Aturan {{rule}}",
+      "port": "Port {{port}}",
+      "duration": "Durasi",
+      "network": "Jaringan",
+      "closePanel": "Tutup panel",
+      "frozen": "Pembaruan dijeda"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "Host",
+      "dlSpeed": "Kecepatan Unduh",
+      "ulSpeed": "Kecepatan Unggah",
+      "chains": "Rantai",
+      "rule": "Aturan",
+      "process": "Proses",
+      "time": "Waktu",
+      "source": "Sumber",
+      "destination": "IP Tujuan",
+      "destinationPort": "Port Tujuan",
+      "type": "Jenis"
+    },
+    "order": {
+      "default": "Default",
+      "uploadSpeed": "Kecepatan Unggah",
+      "downloadSpeed": "Kecepatan Unduh"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "Tutup Koneksi",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "Kolom",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

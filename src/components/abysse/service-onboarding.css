@@ -1,0 +1,247 @@
+/* The first-run service screen, where the home column will stand beside the planet.
+   Selectors carry .orbita: orbita.css loads later and its .btn and button rules would win. */
+.orbita .abysse-service-setup {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 64px clamp(24px, 5vw, 80px) 32px;
+}
+
+/* No animation of its own: the workspace reveal fades the glass itself. */
+.orbita .abysse-service-card {
+  width: min(432px, 100%);
+  flex-shrink: 0;
+  margin-block: auto;
+  padding: 24px 26px 26px;
+  border-radius: var(--r-xl);
+}
+
+.orbita .abysse-service-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The planet art is drawn at hue 272; it turns with the theme like the sidebar's. */
+.orbita .abysse-service-logo {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px;
+  background: #1c1528;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 28px -14px var(--a60);
+}
+
+.orbita .abysse-service-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: lighten;
+  filter: hue-rotate(calc((var(--theme-hue, 272) - 272) * 1deg));
+}
+
+.orbita .abysse-service-eyebrow {
+  margin: 0 0 3px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.orbita .abysse-service-card h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 32;
+}
+
+.orbita .abysse-service-description {
+  margin: 18px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* The steps reuse the connection drawer's .chain; only their states are styled here. */
+.orbita .abysse-service-steps {
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+/* A step that wraps keeps its dot on the first line. */
+.orbita .abysse-service-steps .chain-step {
+  align-items: flex-start;
+}
+
+.orbita .abysse-service-steps .chain-step > span:last-child {
+  min-width: 0;
+  padding-top: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.orbita .abysse-service-steps .chain-dot {
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
+}
+
+.orbita .abysse-service-steps .chain-step[data-step="current"] .chain-dot {
+  background: var(--a26);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.orbita
+  .abysse-service-steps
+  .chain-step[data-step="current"]
+  > span:last-child,
+.orbita
+  .abysse-service-steps
+  .chain-step[data-step="failed"]
+  > span:last-child {
+  color: var(--ink);
+}
+
+.orbita .abysse-service-steps .chain-step[data-step="done"]::before {
+  background: var(--a60);
+}
+
+.orbita
+  .abysse-service-steps
+  .chain-step:is(
+    [data-step="current"],
+    [data-step="pending"],
+    [data-step="failed"]
+  )::before {
+  background: var(--line-2);
+}
+
+.orbita .abysse-service-steps .chain-step[data-step="pending"] .chain-dot {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink-3);
+}
+
+.orbita
+  .abysse-service-steps
+  .chain-step[data-step="pending"]
+  > span:last-child {
+  color: var(--ink-3);
+}
+
+.orbita .abysse-service-steps .chain-step[data-step="failed"] .chain-dot {
+  background: var(--bad-a);
+  box-shadow: inset 0 0 0 1px rgba(255, 133, 151, 0.45);
+  color: var(--bad);
+}
+
+.orbita .abysse-service-error {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 11px 13px;
+  border-radius: var(--r-md);
+  background: var(--bad-a);
+  box-shadow: inset 0 0 0 1px rgba(255, 133, 151, 0.22);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: abysse-service-fade calc(0.45s * var(--t)) var(--ease-out);
+}
+
+.orbita .abysse-service-error > .ic {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--bad);
+}
+
+.orbita .abysse-service-error > div {
+  min-width: 0;
+}
+
+.orbita .abysse-service-error p {
+  margin: 0;
+}
+
+.orbita .abysse-service-error small {
+  display: block;
+  max-height: 72px;
+  overflow: auto;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.orbita .abysse-service-setup .abysse-service-action {
+  width: 100%;
+  height: 40px;
+  margin-top: 20px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* The shell's inset 1 px ring would vanish on the accent fill. */
+.orbita .abysse-service-setup .abysse-service-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Busy, the button is only aria-disabled (it keeps focus), so it must not look pressable. */
+.orbita .abysse-service-setup .abysse-service-action.is-busy {
+  cursor: default;
+}
+
+.orbita .abysse-service-setup .abysse-service-action.is-busy:hover {
+  color: var(--ink-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.orbita .abysse-service-setup .abysse-service-action.is-busy:active {
+  transform: none;
+}
+
+/* A narrow window brings the planet closer: the card keeps clear of its limb. */
+@media (max-width: 1000px) {
+  .orbita .abysse-service-setup {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .orbita .abysse-service-card {
+    width: min(400px, 100%);
+    padding: 22px 22px 24px;
+  }
+}
+
+@media (max-height: 700px) {
+  .orbita .abysse-service-setup {
+    padding-top: 52px;
+    padding-bottom: 20px;
+  }
+
+  .orbita .abysse-service-description {
+    margin-top: 14px;
+  }
+}
+
+@keyframes abysse-service-fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": "1.1.1",
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "active": true,
+    "longDescription": "Abysse, based on Clash Verge Rev 2.5.9",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/Assets.car"
+    ],
+    "resources": [
+      "resources"
+    ],
+    "publisher": "Abysse",
+    "externalBin": [
+      "sidecar/abysse-mihomo",
+      "sidecar/abysse-mihomo-alpha"
+    ],
+    "copyright": "GNU General Public License v3.0",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "category": "DeveloperTool",
+    "shortDescription": "Abysse",
+    "createUpdaterArtifacts": false
+  },
+  "build": {
+    "beforeBuildCommand": "pnpm run web:build",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "pnpm run web:dev",
+    "devUrl": "http://localhost:3000/",
+    "removeUnusedCommands": true
+  },
+  "productName": "Abysse",
+  "identifier": "local.abysse.desktop",
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "abysse"
+        ]
+      }
+    },
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEyMkVFRDYzMTNCQUE5NEQKUldSTnFib1RZKzB1RXByaWZaenJJbDJtaEgwR2EvV1RXSnhZUjNxY2ZXK1JoczlwYlkwWVYxQ0EK",
+      "endpoints": [
+        "https://github.com/killmemisa/abysse/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "app": {
+    "security": {
+      "capabilities": [
+        "desktop-capability",
+        "migrated"
+      ],
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [
+            "$DATA/local.abysse.desktop/icons/**",
+            "$DATA/local.abysse.desktop.alpha/icons/**",
+            "$DATA/local.abysse.desktop.dev/icons/**"
+          ],
+          "requireLiteralLeadingDot": false
+        }
+      },
+      "csp": null
+    }
+  }
+}

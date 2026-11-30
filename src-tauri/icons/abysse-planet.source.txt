@@ -1,0 +1,9 @@
+The ringed planet on its tile, as the app itself shows it (sidebar, alert card, onboarding).
+Source: the original Abysse planet icon (1254 x 1254).
+Master: abysse-planet.png (1024 x 1024), the source's tile mapped edge to edge; only the rounded
+corners are transparent.
+The in-app logos keep this tile: src/assets/image/abysse-app.png (a copy of this master),
+src/assets/image/orbita-brand.png, and logo-72.png drawn inside the installer window
+(packages/windows/setup-ui/assets, the 128x128.png that tauri icon made from this master).
+The app icon set (icon.ico, setup-ui.ico, the PNG sizes, icon.icns) no longer comes from this master:
+it is made from abysse-planet-transparent.png, see abysse-planet-transparent.source.txt.

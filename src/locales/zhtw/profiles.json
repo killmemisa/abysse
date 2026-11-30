@@ -1,0 +1,349 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "目前訂閱的伺服器會顯示在主畫面上",
+      "introEmpty": "新增訂閱後即可看到伺服器",
+      "updateAll": "全部更新",
+      "fromFile": "從檔案",
+      "add": "新增訂閱",
+      "tools": "更多操作",
+      "importPlaceholder": "貼上服務商提供的訂閱連結",
+      "importing": "正在匯入…",
+      "pasteFailed": "無法讀取剪貼簿。請按 Ctrl+V 貼上連結。",
+      "emptyTitle": "尚無訂閱",
+      "emptyHint": "貼上服務商提供的連結，伺服器會出現在主畫面和星球上。若有設定檔，請用「從檔案」新增。",
+      "loading": "正在載入訂閱…",
+      "readFailed": "無法取得訂閱清單。",
+      "retry": "重試",
+      "list": "其他訂閱",
+      "extensions": "適用於所有訂閱的擴充",
+      "extensionsHint": "在各訂閱自身的擴充之後套用",
+      "merge": "全域 Merge",
+      "mergeHint": "補充設定的 YAML：自訂規則、DNS、連接埠",
+      "script": "全域 Script",
+      "scriptHint": "在核心啟動前修改最終設定的 JavaScript",
+      "edit": "編輯",
+      "openFile": "開啟檔案",
+      "extensionMore": "更多操作：{{name}}",
+      "scriptLogError": "指令碼發生錯誤，請開啟主控台",
+      "create": "新增設定檔",
+      "createNote": "含名稱與下載設定的連結或檔案",
+      "batchNote": "選取多個以刪除或排序",
+      "runtimeNote": "核心實際使用的最終檔案",
+      "batchSelected": "已選取：{{count}}",
+      "batchHint": "拖曳把手即可調整訂閱順序",
+      "deleteSelection": "刪除所選訂閱（{{count}}）？此操作無法復原。"
+    },
+    "actions": {
+      "updateAll": "更新所有訂閱",
+      "viewRuntimeConfig": "查看執行時訂閱",
+      "reactivate": "重新啟用訂閱",
+      "import": "匯入"
+    },
+    "batch": {
+      "actions": {
+        "delete": "刪除選取訂閱",
+        "selectAll": "全選",
+        "deselectAll": "取消選取",
+        "done": "完成"
+      },
+      "summary": {
+        "selected": "已選取",
+        "items": "項目"
+      },
+      "title": "批次操作"
+    },
+    "importForm": {
+      "placeholder": "訂閱檔網址",
+      "actions": {
+        "paste": "貼上",
+        "add": "新增",
+        "local": "本機設定檔"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "無效的訂閱網址，請輸入以 http:// 或 https:// 開頭的位址",
+        "onlyYaml": "僅支援 YAML 檔案",
+        "createFailed": "建立訂閱失敗",
+        "deleteFailed": "刪除訂閱失敗",
+        "enhanceFailed": "重新啟用訂閱失敗",
+        "importFailed": "匯入訂閱失敗",
+        "openFailed": "開啟訂閱失敗",
+        "readFailed": "讀取訂閱失敗",
+        "reorderFailed": "調整訂閱順序失敗",
+        "switchFailed": "切換訂閱失敗",
+        "updateFailed": "更新訂閱失敗",
+        "invalidFormat": "伺服器傳回了不支援的訂閱格式，需要 Clash/Mihomo 設定檔。請檢查訂閱網址和 User-Agent。",
+        "hwidLimit": "訂閱伺服器提示裝置數量已達上限。請在帳戶中移除舊裝置，或聯絡訂閱服務商。目前的訂閱已保留。",
+        "hwidRequired": "訂閱伺服器要求 HWID。請在系統設定中開啟「向訂閱傳送 HWID」後重試。HWID 只透過 HTTPS 傳送：如果訂閱網址以 http:// 開頭，請改為 https://。如果仍然無效，請聯絡訂閱服務商。",
+        "hwidUnavailable": "無法讀取用於 HWID 的系統裝置識別碼。請重試；如果訂閱不需要 HWID，可以將其關閉。",
+        "unreachable": "訂閱伺服器無論透過 VPN 還是直接連線都沒有回應：連結或供應商的伺服器目前無法使用。",
+        "unreachableVpn": "訂閱伺服器透過 VPN 沒有回應：連結或供應商的伺服器目前無法使用。沒有在 VPN 之外傳送任何內容。",
+        "unreachableDirect": "訂閱伺服器直接連線時沒有回應：連結或供應商的伺服器目前無法使用。"
+      },
+      "notifications": {
+        "importFail": "使用 Clash 代理匯入訂閱也失敗",
+        "importNeedsRefresh": "訂閱已匯入，但可能需要手動重新整理",
+        "importSuccess": "訂閱已成功匯入，如未顯示請重新啟動應用程式",
+        "profileSwitched": "訂閱已切換",
+        "profileReactivated": "訂閱已啟用",
+        "switchBusy": "正在切換配置，請稍後重試",
+        "batchDeleted": "選取的訂閱已成功刪除",
+        "profileUpdated": "訂閱「{{name}}」已更新",
+        "profilesUpdated": "已更新訂閱：{{count}}",
+        "updatesFailed": "已更新：{{succeeded}}。失敗：{{failed}}。{{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "資料已強制重新整理",
+        "discardedKeys": "擴充設定或腳本寫入了由應用程式設定接管的欄位 {{keys}}，這些值已被捨棄",
+        "emergencyRefreshFailed": "緊急重新整理失敗：{{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "訂閱資料異常，點擊強制重新整理"
+      }
+    },
+    "title": "訂閱",
+    "abysse": {
+      "intro": "你的訂閱和本機設定檔都在這裡",
+      "list": "我的訂閱",
+      "emptyTitle": "新增第一個訂閱",
+      "emptyHint": "在上方貼上連結，或匯入本機檔案",
+      "extensions": "設定擴充",
+      "active": "使用中",
+      "local": "本機檔案",
+      "actions": "訂閱操作"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "使用中",
+      "file": "檔案",
+      "expired": "已過期",
+      "use": "使用",
+      "switching": "正在切換…",
+      "update": "更新",
+      "directNote": "僅一次，不經過 VPN",
+      "copyLink": "複製連結",
+      "copied": "已複製訂閱連結",
+      "copyFailed": "無法複製連結",
+      "edit": "編輯",
+      "editFor": "編輯「{{name}}」",
+      "more": "更多",
+      "moreFor": "「{{name}}」的更多操作",
+      "updateFor": "更新「{{name}}」",
+      "reload": "重新讀取檔案",
+      "modules": "模組",
+      "modulesNote": "各服務流量的去向",
+      "qr": "顯示 QR 碼",
+      "qrNote": "用於在手機上新增訂閱",
+      "home": "服務商網站",
+      "support": "客服",
+      "rules": "訂閱規則",
+      "proxies": "訂閱伺服器",
+      "groups": "訂閱群組",
+      "merge": "Merge 擴充",
+      "script": "Script 擴充",
+      "editFile": "編輯設定檔",
+      "openFile": "開啟設定檔",
+      "runtime": "目前設定",
+      "reactivate": "重新啟動設定檔",
+      "reactivateNote": "已開啟的連線將會關閉",
+      "delete": "刪除訂閱",
+      "deleteMessage": "刪除「{{name}}」？此操作無法復原。",
+      "select": "選取「{{name}}」",
+      "order": "移動「{{name}}」",
+      "fileSource": "檔案 {{name}}",
+      "of": "/ {{total}}",
+      "remaining": "剩餘 {{amount}}",
+      "noLimit": "未提供流量上限",
+      "usedOf": "{{used}} / {{total}}",
+      "usedNoLimit": "{{used}}，未提供上限",
+      "localNote": "此設定檔不透過連結下載：請更新檔案後點選「重新讀取檔案」",
+      "servers": "伺服器",
+      "expires": "有效期限",
+      "notProvided": "未提供",
+      "updated": "更新於",
+      "autoUpdate": "自動更新",
+      "updateRoute": "更新途徑",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "暫無資料",
+      "autoLocal": "不需要（本機檔案）",
+      "autoOffSettings": "已在設定中關閉",
+      "autoOffProfile": "此訂閱已關閉",
+      "autoNone": "無排程",
+      "everyHours": "每 {{hours}} 小時",
+      "everyMinutes": "每 {{minutes}} 分鐘",
+      "inTime": "{{time}}後",
+      "nextTime": "下次在 {{time}}後",
+      "missed": "上次失敗",
+      "hours": "{{hours}} 小時",
+      "minutes": "{{minutes}} 分鐘",
+      "hoursMinutes": "{{hours}} 小時 {{minutes}} 分鐘",
+      "hwidSent": "透過 HTTPS 傳送",
+      "hwidWithheld": "不傳送",
+      "updatedPastVpn": "上次訂閱未經過 VPN 更新：透過 VPN 沒有成功",
+      "rowPastVpn": "未經過 VPN：透過 VPN 沒有成功",
+      "pin": "置頂",
+      "unpin": "取消置頂",
+      "pinNote": "置頂的訂閱排在清單最前",
+      "pinned": "已置頂"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "點擊匯入訂閱"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "選擇檔案"
+    },
+    "menu": {
+      "home": "首 頁",
+      "select": "使用",
+      "shareQrCode": "分享 QR 碼",
+      "editInfo": "編輯資訊",
+      "editFile": "編輯檔案",
+      "editRules": "編輯規則",
+      "editProxies": "編輯節點",
+      "editGroups": "編輯代理組",
+      "extendConfig": "擴充覆寫設定",
+      "extendScript": "擴充指令碼",
+      "openFile": "開啟檔案",
+      "update": "更新",
+      "updateViaProxy": "更新（代理）"
+    },
+    "more": {
+      "global": {
+        "merge": "全域擴充覆寫設定",
+        "script": "全域擴充腳本"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "點選以查看上次更新時間",
+        "showNext": "點選以查看下次更新時間"
+      },
+      "status": {
+        "lastUpdateFailed": "上次更新失敗",
+        "nextUp": "下次更新",
+        "noSchedule": "沒有排程",
+        "unknown": "未知",
+        "autoUpdateDisabled": "自動更新已停用"
+      }
+    },
+    "editor": {
+      "restore": "還原"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "新增設定檔",
+        "edit": "編輯設定檔"
+      },
+      "fields": {
+        "type": "類型",
+        "description": "描述",
+        "subscriptionUrl": "訂閱網址",
+        "userAgent": "使用者代理",
+        "httpTimeout": "HTTP 請求逾時",
+        "updateInterval": "更新間隔",
+        "acceptInvalidCerts": "允許無效憑證（危險）",
+        "allowAutoUpdate": "允許自動更新"
+      },
+      "types": {
+        "remote": "遠端",
+        "local": "本機"
+      },
+      "errors": {
+        "typeRequired": "請選擇訂閱類型",
+        "urlRequired": "請輸入訂閱連結",
+        "uidMissing": "缺少訂閱識別碼",
+        "saveFailed": "儲存訂閱失敗"
+      },
+      "warnings": {
+        "frequentUpdate": "間隔過短會頻繁觸發核心重新載入並中斷現有連線，建議使用預設值 {{minutes}} 分鐘（24 小時）"
+      }
+    },
+    "proxiesEditor": {
+      "title": "編輯節點",
+      "placeholders": {
+        "multiUri": "多條網址，請使用換行分隔（支援 Base64 編碼）"
+      },
+      "actions": {
+        "prepend": "新增前置代理節點",
+        "append": "新增後置代理節點"
+      }
+    },
+    "groupsEditor": {
+      "title": "編輯代理組",
+      "errors": {
+        "nameRequired": "代理組名稱為必填",
+        "nameExists": "代理組名稱已存在"
+      },
+      "fields": {
+        "type": "代理組類型",
+        "name": "代理組名稱",
+        "icon": "代理組圖示",
+        "proxies": "使用代理",
+        "provider": "使用代理集合",
+        "healthCheckUrl": "健康檢查網址",
+        "expectedStatus": "預期狀態碼",
+        "interval": "檢查間隔",
+        "maxFailedTimes": "最大失敗次數",
+        "interfaceName": "輸出介面",
+        "routingMark": "路由標記",
+        "filter": "篩選節點",
+        "excludeFilter": "排除節點",
+        "excludeType": "排除節點類型",
+        "includeAll": "包含所有輸出代理、代理集合",
+        "includeAllProxies": "包含所有輸出代理",
+        "includeAllProviders": "包含所有代理集合"
+      },
+      "toggles": {
+        "lazy": "延遲載入",
+        "disableUdp": "停用 UDP",
+        "hidden": "隱藏代理組"
+      },
+      "actions": {
+        "prepend": "新增前置代理組",
+        "append": "新增後置代理組"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "格式化文件"
+      },
+      "messages": {
+        "readOnly": "無法在唯讀模式下編輯"
+      },
+      "enhance": {
+        "globalMerge": "對所有訂閱生效，在應用程式設定之後合併；後續的全域腳本、訂閱擴充設定和訂閱腳本仍可修改結果。",
+        "globalScript": "對所有訂閱生效，接收全域擴充設定合併後的結果；後續的訂閱擴充設定和訂閱腳本仍可修改結果。",
+        "profileMerge": "僅對目前訂閱生效，在全域擴充設定和全域腳本之後合併；後續的訂閱腳本仍可修改結果。",
+        "profileScript": "僅對目前訂閱生效，接收訂閱擴充設定合併後的結果，是應用程式設定回寫前的最後一個擴充步驟。",
+        "order": "執行順序：訂閱原文 → 應用程式設定 → <globalMerge>全域擴充設定</globalMerge> → <globalScript>全域擴充腳本</globalScript> → <profileMerge>訂閱擴充設定</profileMerge> → <profileScript>訂閱擴充腳本</profileScript> → 應用程式設定回寫",
+        "settingsPriority": "注意：由應用程式設定接管的欄位最終以應用程式設定為準，在擴充設定或腳本中修改這些欄位不會生效。"
+      }
+    },
+    "confirmDelete": {
+      "title": "確認刪除",
+      "message": "此操作無法復原"
+    },
+    "confirmImport": {
+      "title": "匯入訂閱？",
+      "message": "在 Abysse 之外開啟的連結要求新增此訂閱。只有在信任連結來源時才匯入。"
+    },
+    "logViewer": {
+      "title": "指令碼控制台輸出"
+    },
+    "qrViewer": {
+      "title": "訂閱 QR 碼"
+    }
+  }
+}

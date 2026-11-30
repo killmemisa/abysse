@@ -1,0 +1,19 @@
+.orbita.lp-panel {
+  margin: 0;
+
+  .lp-symbol {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--a12);
+    color: var(--accent);
+    flex: none;
+  }
+
+  .lp-credentials {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    overflow-wrap: anywhere;
+  }
+}

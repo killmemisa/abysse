@@ -1,0 +1,77 @@
+/* The update sheet: the offered version, what changed, the download, the installation. */
+.MuiDialog-root.app-update-dialog .MuiDialog-container .MuiDialog-paper {
+  width: min(460px, calc(100vw - 48px));
+}
+
+.app-update-dialog .app-update-meta {
+  margin: 0 0 12px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.app-update-dialog .app-update-notes {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.app-update-dialog .app-update-notes p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.app-update-dialog .app-update-notes .app-update-empty {
+  color: var(--ink-3);
+}
+
+.app-update-dialog .app-update-progress {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.app-update-dialog .app-update-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-2);
+}
+
+.app-update-dialog .app-update-track > span {
+  display: block;
+  width: calc(var(--v, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+
+.app-update-dialog .app-update-progress small {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-update-dialog .app-update-hint {
+  margin: 14px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-update-dialog .app-update-failure {
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--bad);
+  background: var(--bad-a);
+  font-size: 12.5px;
+  line-height: 1.45;
+}

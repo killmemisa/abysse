@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "ログ"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "コアのログ。エントリーはこのコンピューターにのみ保存されます。",
+    "search": "ログを検索",
+    "copyVisible": "表示中の内容をコピー",
+    "newLines": "新しいエントリー",
+    "journal": "ログ",
+    "emptyTitle": "ログは空です",
+    "emptyHint": "コアがログへの書き込みを始めると、エントリーが表示されます。",
+    "emptyPaused": "ストリームは一時停止中です。再開すると新しいエントリーが表示されます。",
+    "emptySearch": "見つかりませんでした。検索条件またはレベルを変更してください。",
+    "levels": {
+      "all": "すべて",
+      "info": "情報",
+      "warn": "警告",
+      "err": "エラー",
+      "debug": "デバッグ"
+    }
+  }
+}

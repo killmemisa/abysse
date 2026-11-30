@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Os servidores da assinatura ativa aparecem na tela inicial.",
+      "introEmpty": "Adicione uma assinatura para ver servidores.",
+      "updateAll": "Atualizar todas",
+      "fromFile": "De arquivo",
+      "add": "Adicionar assinatura",
+      "tools": "Mais ações",
+      "importPlaceholder": "Cole o link da assinatura do seu provedor",
+      "importing": "Importando…",
+      "pasteFailed": "Não foi possível ler a área de transferência. Cole o link com Ctrl+V.",
+      "emptyTitle": "Nenhuma assinatura ainda",
+      "emptyHint": "Cole um link do seu provedor: os servidores aparecerão na tela inicial e no planeta. Tem um arquivo de configuração? Adicione-o com “De arquivo”.",
+      "loading": "Carregando assinaturas…",
+      "readFailed": "Não foi possível obter a lista de assinaturas.",
+      "retry": "Tentar novamente",
+      "list": "Outras assinaturas",
+      "extensions": "Extensões para todas as assinaturas",
+      "extensionsHint": "Aplicadas sobre qualquer assinatura, depois das próprias",
+      "merge": "Merge global",
+      "mergeHint": "YAML que complementa a configuração: regras próprias, DNS, portas",
+      "script": "Script global",
+      "scriptHint": "JavaScript que altera a configuração final antes de iniciar o núcleo",
+      "edit": "Editar",
+      "openFile": "Abrir arquivo",
+      "extensionMore": "Mais ações: {{name}}",
+      "scriptLogError": "O script falhou — abra o console",
+      "create": "Novo perfil",
+      "createNote": "Link ou arquivo, com nome e opções de download",
+      "batchNote": "Selecionar várias para excluir ou reordenar",
+      "runtimeNote": "O arquivo final com que o núcleo funciona",
+      "batchSelected": "Selecionadas: {{count}}",
+      "batchHint": "Arraste as assinaturas pela alça para mudar a ordem.",
+      "deleteSelection": "Excluir as assinaturas selecionadas ({{count}})? Esta ação não pode ser desfeita."
+    },
+    "actions": {
+      "updateAll": "Atualizar todos os perfis",
+      "viewRuntimeConfig": "Ver configuração em execução",
+      "reactivate": "Reativar perfis",
+      "import": "Importar"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Excluir perfis selecionados",
+        "selectAll": "Selecionar tudo",
+        "deselectAll": "Desmarcar tudo",
+        "done": "Concluído"
+      },
+      "summary": {
+        "selected": "Selecionados",
+        "items": "itens"
+      },
+      "title": "Operações em lote"
+    },
+    "importForm": {
+      "placeholder": "URL do perfil",
+      "actions": {
+        "paste": "Colar",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "URL de perfil inválida. Insira uma URL começando com http:// ou https://",
+        "onlyYaml": "Somente arquivos YAML são suportados",
+        "createFailed": "Falha ao criar o perfil",
+        "deleteFailed": "Falha ao excluir o perfil",
+        "enhanceFailed": "Falha ao reativar os perfis",
+        "importFailed": "Falha ao importar o perfil",
+        "openFailed": "Falha ao abrir o perfil",
+        "readFailed": "Falha ao ler o perfil",
+        "reorderFailed": "Falha ao reordenar os perfis",
+        "switchFailed": "Falha ao trocar de perfil",
+        "updateFailed": "Falha ao atualizar o perfil",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Falha na importação mesmo com o proxy Clash",
+        "importNeedsRefresh": "Perfil importado, mas pode precisar de atualização manual",
+        "importSuccess": "Perfil importado com sucesso, reinicie se não aparecer",
+        "profileSwitched": "Perfil trocado",
+        "profileReactivated": "Perfil reativado",
+        "switchBusy": "A troca de perfil já está em andamento",
+        "batchDeleted": "Perfis selecionados excluídos com sucesso",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Atualização forçada concluída",
+        "discardedKeys": "As extensões gravaram {{keys}}, que são gerenciados pelas Configurações, então esses valores foram descartados",
+        "emergencyRefreshFailed": "Falha na atualização de emergência: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Os dados do perfil estão indisponíveis; clique para forçar a atualização"
+      }
+    },
+    "title": "Perfis",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "Em uso",
+      "file": "Arquivo",
+      "expired": "Expirada",
+      "use": "Usar",
+      "switching": "Alternando…",
+      "update": "Atualizar",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Copiar link",
+      "copied": "Link da assinatura copiado",
+      "copyFailed": "Não foi possível copiar o link",
+      "edit": "Editar",
+      "editFor": "Editar “{{name}}”",
+      "more": "Mais",
+      "moreFor": "Mais ações para “{{name}}”",
+      "updateFor": "Atualizar “{{name}}”",
+      "reload": "Recarregar arquivo",
+      "modules": "Módulos",
+      "modulesNote": "Para onde vai o tráfego de cada serviço",
+      "qr": "Mostrar código QR",
+      "qrNote": "Para adicionar a assinatura no celular",
+      "home": "Site do provedor",
+      "rules": "Regras da assinatura",
+      "proxies": "Servidores da assinatura",
+      "groups": "Grupos da assinatura",
+      "merge": "Extensão Merge",
+      "script": "Extensão Script",
+      "editFile": "Editar arquivo do perfil",
+      "openFile": "Abrir arquivo do perfil",
+      "runtime": "Configuração atual",
+      "reactivate": "Reiniciar perfil",
+      "reactivateNote": "As conexões abertas serão fechadas",
+      "delete": "Excluir assinatura",
+      "deleteMessage": "Excluir “{{name}}”? Esta ação não pode ser desfeita.",
+      "select": "Selecionar “{{name}}”",
+      "order": "Mover “{{name}}”",
+      "fileSource": "Arquivo {{name}}",
+      "of": "de {{total}}",
+      "remaining": "Restam {{amount}}",
+      "noLimit": "Sem limite informado",
+      "usedOf": "{{used}} de {{total}}",
+      "usedNoLimit": "{{used}}, sem limite informado",
+      "localNote": "Este perfil não é baixado por link: atualize o arquivo e clique em “Recarregar arquivo”.",
+      "servers": "Servidores",
+      "expires": "Válida até",
+      "notProvided": "Não informado",
+      "updated": "Atualizada",
+      "autoUpdate": "Atualização automática",
+      "updateRoute": "Rota de atualização",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "Sem dados",
+      "autoLocal": "Não é necessária — arquivo local",
+      "autoOffSettings": "Desativada nas configurações",
+      "autoOffProfile": "Desativada para esta assinatura",
+      "autoNone": "Sem agendamento",
+      "everyHours": "A cada {{hours}} h",
+      "everyMinutes": "A cada {{minutes}} min",
+      "inTime": "em {{time}}",
+      "nextTime": "Próxima em {{time}}",
+      "missed": "a última falhou",
+      "hours": "{{hours}} h",
+      "minutes": "{{minutes}} min",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hwidSent": "Enviado por HTTPS",
+      "hwidWithheld": "Não enviado",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Clique para importar a assinatura"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Escolher arquivo"
+    },
+    "menu": {
+      "home": "Início",
+      "select": "Selecionar",
+      "shareQrCode": "Compartilhar QR Code",
+      "editInfo": "Editar informações",
+      "editFile": "Editar arquivo",
+      "editRules": "Editar regras",
+      "editProxies": "Editar proxies",
+      "editGroups": "Editar grupos de proxy",
+      "extendConfig": "Configuração de extensão",
+      "extendScript": "Script de extensão",
+      "openFile": "Abrir arquivo",
+      "update": "Atualizar",
+      "updateViaProxy": "Atualizar via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Extensão global",
+        "script": "Script de extensão global"
+      },
+      "chips": {
+        "merge": "Mesclar",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Clique para mostrar a última atualização",
+        "showNext": "Clique para mostrar a próxima atualização"
+      },
+      "status": {
+        "lastUpdateFailed": "Falha na última atualização",
+        "nextUp": "Próxima",
+        "noSchedule": "Sem agendamento",
+        "unknown": "Desconhecido",
+        "autoUpdateDisabled": "Atualização automática desativada"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Criar perfil",
+        "edit": "Editar perfil"
+      },
+      "fields": {
+        "type": "Tipo",
+        "description": "Descrição",
+        "subscriptionUrl": "URL da assinatura",
+        "userAgent": "User Agent",
+        "httpTimeout": "Tempo limite HTTP",
+        "updateInterval": "Intervalo de atualização",
+        "acceptInvalidCerts": "Permitir certificados inválidos (perigoso)",
+        "allowAutoUpdate": "Permitir atualização automática"
+      },
+      "types": {
+        "remote": "Remoto",
+        "local": "Local"
+      },
+      "errors": {
+        "typeRequired": "Selecione um tipo de perfil",
+        "urlRequired": "Insira a URL da assinatura",
+        "uidMissing": "O identificador do perfil está ausente",
+        "saveFailed": "Falha ao salvar o perfil"
+      },
+      "warnings": {
+        "frequentUpdate": "Um intervalo curto recarrega o núcleo com essa frequência e derruba as conexões existentes. Recomendados: {{minutes}} minutos (24 horas)."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Editar proxies",
+      "placeholders": {
+        "multiUri": "Use quebras de linha para várias URIs (Base64 suportado)"
+      },
+      "actions": {
+        "prepend": "Adicionar proxy no início",
+        "append": "Adicionar proxy no fim"
+      }
+    },
+    "groupsEditor": {
+      "title": "Editar grupos de proxy",
+      "errors": {
+        "nameRequired": "Nome do grupo obrigatório",
+        "nameExists": "O nome do grupo já existe"
+      },
+      "fields": {
+        "type": "Tipo de grupo",
+        "name": "Nome do grupo",
+        "icon": "Ícone do grupo de proxy",
+        "proxies": "Usar proxies",
+        "provider": "Usar provedor",
+        "healthCheckUrl": "URL de verificação de saúde",
+        "expectedStatus": "Status esperado",
+        "interval": "Intervalo",
+        "maxFailedTimes": "Máximo de falhas",
+        "interfaceName": "Nome da interface",
+        "routingMark": "Marca de roteamento",
+        "filter": "Filtro",
+        "excludeFilter": "Filtro de exclusão",
+        "excludeType": "Tipo de exclusão",
+        "includeAll": "Incluir todos os proxies e provedores",
+        "includeAllProxies": "Incluir todos os proxies",
+        "includeAllProviders": "Incluir todos os provedores"
+      },
+      "toggles": {
+        "lazy": "Lazy",
+        "disableUdp": "Desativar UDP",
+        "hidden": "Oculto"
+      },
+      "actions": {
+        "prepend": "Adicionar grupo no início",
+        "append": "Adicionar grupo no fim"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Formatar documento"
+      },
+      "messages": {
+        "readOnly": "Não é possível editar em um editor somente leitura"
+      },
+      "enhance": {
+        "globalMerge": "Aplica-se a todos os perfis, após as configurações do app. O script global, a configuração do perfil e o script do perfil ainda podem alterar o resultado.",
+        "globalScript": "Aplica-se a todos os perfis, usando o resultado da mesclagem da configuração global. A configuração do perfil e o script do perfil ainda podem alterar o resultado.",
+        "profileMerge": "Aplica-se somente a este perfil, após a configuração global e o script global. O script do perfil ainda pode alterar o resultado.",
+        "profileScript": "Aplica-se somente a este perfil, usando o resultado da mesclagem da configuração do perfil. Esta é a última etapa de extensão antes de as configurações do app serem reaplicadas.",
+        "order": "Ordem: Perfil original → Configurações do app → <globalMerge>Configuração de extensão global</globalMerge> → <globalScript>Script de extensão global</globalScript> → <profileMerge>Configuração de extensão do perfil</profileMerge> → <profileScript>Script de extensão do perfil</profileScript> → Configurações do app reaplicadas",
+        "settingsPriority": "Nota: os campos gerenciados pelas configurações do app sempre usam essas configurações na configuração final. Alterar esses campos nas extensões não tem efeito."
+      }
+    },
+    "confirmDelete": {
+      "title": "Confirmar exclusão",
+      "message": "Esta operação não é reversível"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Console de scripts"
+    },
+    "qrViewer": {
+      "title": "QR Code da assinatura"
+    }
+  }
+}

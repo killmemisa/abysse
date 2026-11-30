@@ -1,0 +1,56 @@
+name: Ошибка / Bug report
+description: Что-то работает не так / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Пишите по-русски или по-английски. Не вставляйте ссылку подписки, HWID, адреса серверов и ключи: это личные данные.
+        Write in Russian or English. Do not paste your subscription link, HWID, server addresses or keys: they are private.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Abysse / Abysse version
+      description: Внизу боковой панели / At the bottom of the sidebar
+      placeholder: 1.0.20
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Система / System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS 26+ (Apple Silicon)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Как подключались / How you connected
+      options:
+        - TUN
+        - Системный прокси / System proxy
+        - Не знаю / Not sure
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось / What happened
+      description: Что вы делали, чего ждали и что увидели / What you did, what you expected and what you saw
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить / Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: log
+    attributes:
+      label: Журнал / Log
+      description: Страница «Логи». Уберите из текста адреса и ключи / The Logs page. Remove addresses and keys first
+      render: text

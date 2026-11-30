@@ -1,0 +1,25 @@
+The app icon: the ringed planet without its tile, so the taskbar, desktop, Alt+Tab and the installer
+show the planet on their own background. The in-app logos keep the tile (see abysse-planet.source.txt).
+Source: the original Abysse planet icon (1254 x 1254).
+Master: abysse-planet-transparent.png (1024 x 1024 RGBA), cut out of the tile:
+- Sphere: the outer edge of the rim light (steepest fall along rays from the centre) gives a circle,
+  centre (625.3, 611.1), radius 430.0 source px. The drawn silhouette strays up to 4.7 px from it, so
+  the mask follows the per-angle edge (smoothed, interpolated where the ring hides it, and softened
+  there to 8 px where it shows through the ring's translucent bands). Everything inside stays opaque
+  as drawn, the front ring included.
+- Tile background: the tile colour field filled harmonically (Laplace) from tile pixels far from the
+  planet and the band along the tile edge.
+- Outside the sphere, glow and ring are light added to that field: colour to alpha against it,
+  a = max over R, G, B of (C - B) / (1 - B), colour F = B + (C - B) / a, so the ring and the rim glow keep
+  their colour and soft edges and no tile colour is left in partly transparent pixels. Faint glow is
+  smoothed (source grain), faded out 20-80 source px from the sphere and the bright ring, and alpha
+  below 0.02 dropped.
+- Scaled by 0.884 so the planet with its ring spans 93% of the canvas, resampled in premultiplied space
+  (Lanczos3); fully transparent pixels carry the nearest glow colour, so a straight-alpha resize leaves
+  no dark fringe.
+Icon packaging: node node_modules/@tauri-apps/cli/tauri.js icon src-tauri/icons/abysse-planet-transparent.png
+--output <dir>, then the Windows and macOS files copied here (icon.ico, icon.png, 32x32.png, 64x64.png,
+128x128.png, 128x128@2x.png, Square*Logo.png, StoreLogo.png, icon.icns); setup-ui.ico of the installer
+window is a copy of icon.ico. The tray icons (tray-*) are separate and unchanged.
+Assets.car and clash-verge.icon (macOS 26 icon catalog) still carry an older icon: they need Xcode's
+actool to regenerate.

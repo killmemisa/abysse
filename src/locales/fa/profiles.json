@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "سرورهای اشتراک فعال در صفحهٔ اصلی نمایش داده می‌شوند.",
+      "introEmpty": "برای نمایش سرورها یک اشتراک اضافه کنید.",
+      "updateAll": "به‌روزرسانی همه",
+      "fromFile": "از فایل",
+      "add": "افزودن اشتراک",
+      "tools": "کارهای دیگر",
+      "importPlaceholder": "پیوند اشتراک را از ارائه‌دهنده جای‌گذاری کنید",
+      "importing": "در حال وارد کردن…",
+      "pasteFailed": "خواندن کلیپ‌بورد ممکن نشد. پیوند را با Ctrl+V جای‌گذاری کنید.",
+      "emptyTitle": "هنوز اشتراکی ندارید",
+      "emptyHint": "پیوندی از ارائه‌دهندهٔ خود جای‌گذاری کنید: سرورها در صفحهٔ اصلی و روی سیاره نمایش داده می‌شوند. فایل پیکربندی دارید؟ آن را با دکمهٔ «از فایل» اضافه کنید.",
+      "loading": "در حال بارگیری اشتراک‌ها…",
+      "readFailed": "دریافت فهرست اشتراک‌ها ممکن نشد.",
+      "retry": "تلاش دوباره",
+      "list": "اشتراک‌های دیگر",
+      "extensions": "افزونه‌ها برای همهٔ اشتراک‌ها",
+      "extensionsHint": "روی هر اشتراک، پس از افزونه‌های خود آن اعمال می‌شوند",
+      "merge": "Merge سراسری",
+      "mergeHint": "YAML برای تکمیل پیکربندی: قوانین خودتان، DNS، درگاه‌ها",
+      "script": "Script سراسری",
+      "scriptHint": "JavaScript برای تغییر پیکربندی نهایی پیش از اجرای هسته",
+      "edit": "ویرایش",
+      "openFile": "باز کردن فایل",
+      "extensionMore": "کارهای دیگر: {{name}}",
+      "scriptLogError": "اسکریپت با خطا روبه‌رو شد — کنسول را باز کنید",
+      "create": "نمایهٔ جدید",
+      "createNote": "پیوند یا فایل، با نام و تنظیمات بارگیری",
+      "batchNote": "چند مورد را برای حذف یا مرتب‌سازی انتخاب کنید",
+      "runtimeNote": "فایل نهایی که هسته با آن کار می‌کند",
+      "batchSelected": "انتخاب‌شده: {{count}}",
+      "batchHint": "برای تغییر ترتیب، اشتراک‌ها را از دستگیره بکشید.",
+      "deleteSelection": "اشتراک‌های انتخاب‌شده ({{count}}) حذف شوند؟ این کار برگشت‌پذیر نیست."
+    },
+    "actions": {
+      "updateAll": "به‌روزرسانی همه پروفایل‌ها",
+      "viewRuntimeConfig": "مشاهده پیکربندی زمان اجرا",
+      "reactivate": "فعال‌سازی مجدد پروفایل‌ها",
+      "import": "وارد کردن"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Delete Selected Profiles",
+        "selectAll": "Select All",
+        "deselectAll": "Deselect All",
+        "done": "Done"
+      },
+      "summary": {
+        "selected": "Selected",
+        "items": "items"
+      },
+      "title": "Batch Operations"
+    },
+    "importForm": {
+      "placeholder": "آدرس پروفایل",
+      "actions": {
+        "paste": "چسباندن",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Invalid profile URL. Please enter a URL starting with http:// or https://",
+        "onlyYaml": "فقط فایل‌های YAML پشتیبانی می‌شوند",
+        "createFailed": "ایجاد پروفایل ناموفق بود",
+        "deleteFailed": "حذف پروفایل ناموفق بود",
+        "enhanceFailed": "فعال‌سازی مجدد پروفایل‌ها ناموفق بود",
+        "importFailed": "وارد کردن پروفایل ناموفق بود",
+        "openFailed": "باز کردن پروفایل ناموفق بود",
+        "readFailed": "خواندن پروفایل ناموفق بود",
+        "reorderFailed": "تغییر ترتیب پروفایل‌ها ناموفق بود",
+        "switchFailed": "تعویض پروفایل ناموفق بود",
+        "updateFailed": "به‌روزرسانی پروفایل ناموفق بود",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Import failed even with Clash proxy",
+        "importNeedsRefresh": "Profile imported but may need manual refresh",
+        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "profileSwitched": "پروفایل تغییر یافت",
+        "profileReactivated": "پروفایل مجدداً فعال شد",
+        "switchBusy": "Profile switch is already in progress",
+        "batchDeleted": "Selected profiles deleted successfully",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Force refresh completed",
+        "discardedKeys": "افزونه‌ها فیلدهای {{keys}} را نوشتند که توسط تنظیمات مدیریت می‌شوند، بنابراین این مقادیر نادیده گرفته شدند",
+        "emergencyRefreshFailed": "Emergency refresh failed: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "داده‌های پروفایل در دسترس نیست؛ برای به‌روزرسانی اجباری کلیک کنید"
+      }
+    },
+    "title": "پروفایل‌ها",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "در حال استفاده",
+      "file": "فایل",
+      "expired": "منقضی‌شده",
+      "use": "استفاده",
+      "switching": "در حال تغییر…",
+      "update": "به‌روزرسانی",
+      "directNote": "Once, without the VPN",
+      "copyLink": "کپی پیوند",
+      "copied": "پیوند اشتراک کپی شد",
+      "copyFailed": "کپی پیوند ممکن نشد",
+      "edit": "ویرایش",
+      "editFor": "ویرایش «{{name}}»",
+      "more": "بیشتر",
+      "moreFor": "کارهای دیگر برای «{{name}}»",
+      "updateFor": "به‌روزرسانی «{{name}}»",
+      "reload": "خواندن دوبارهٔ فایل",
+      "modules": "ماژول‌ها",
+      "modulesNote": "ترافیک هر سرویس به کجا برود",
+      "qr": "نمایش کد QR",
+      "qrNote": "برای افزودن اشتراک در تلفن",
+      "home": "وب‌سایت ارائه‌دهنده",
+      "rules": "قوانین اشتراک",
+      "proxies": "سرورهای اشتراک",
+      "groups": "گروه‌های اشتراک",
+      "merge": "افزونهٔ Merge",
+      "script": "افزونهٔ Script",
+      "editFile": "ویرایش فایل نمایه",
+      "openFile": "باز کردن فایل نمایه",
+      "runtime": "پیکربندی فعلی",
+      "reactivate": "راه‌اندازی دوبارهٔ نمایه",
+      "reactivateNote": "اتصال‌های باز بسته می‌شوند",
+      "delete": "حذف اشتراک",
+      "deleteMessage": "«{{name}}» حذف شود؟ این کار برگشت‌پذیر نیست.",
+      "select": "انتخاب «{{name}}»",
+      "order": "جابه‌جایی «{{name}}»",
+      "fileSource": "فایل {{name}}",
+      "of": "از {{total}}",
+      "remaining": "باقی‌مانده {{amount}}",
+      "noLimit": "سقفی مشخص نشده",
+      "usedOf": "{{used}} از {{total}}",
+      "usedNoLimit": "{{used}}، سقفی مشخص نشده",
+      "localNote": "این نمایه از پیوند بارگیری نمی‌شود: فایل را به‌روز کنید و «خواندن دوبارهٔ فایل» را بزنید.",
+      "servers": "سرورها",
+      "expires": "معتبر تا",
+      "notProvided": "مشخص نشده",
+      "updated": "آخرین به‌روزرسانی",
+      "autoUpdate": "به‌روزرسانی خودکار",
+      "updateRoute": "مسیر به‌روزرسانی",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "داده‌ای نیست",
+      "autoLocal": "لازم نیست — فایل محلی",
+      "autoOffSettings": "در تنظیمات خاموش است",
+      "autoOffProfile": "برای این اشتراک خاموش است",
+      "autoNone": "بدون زمان‌بندی",
+      "everyHours": "هر {{hours}} ساعت",
+      "everyMinutes": "هر {{minutes}} دقیقه",
+      "inTime": "{{time}} دیگر",
+      "nextTime": "بعدی: {{time}} دیگر",
+      "missed": "آخرین بار ناموفق",
+      "hours": "{{hours}} ساعت",
+      "minutes": "{{minutes}} دقیقه",
+      "hoursMinutes": "{{hours}} ساعت و {{minutes}} دقیقه",
+      "hwidSent": "از طریق HTTPS ارسال می‌شود",
+      "hwidWithheld": "ارسال نمی‌شود",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Click to import subscription"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "انتخاب فایل"
+    },
+    "menu": {
+      "home": "Home",
+      "select": "انتخاب",
+      "shareQrCode": "Share QR Code",
+      "editInfo": "ویرایش اطلاعات",
+      "editFile": "ویرایش فایل",
+      "editRules": "ویرایش قوانین",
+      "editProxies": "ویرایش پروکسی‌ها",
+      "editGroups": "ویرایش گروه‌های پروکسی",
+      "extendConfig": "توسعه پیکربندی",
+      "extendScript": "ادغام اسکریپت",
+      "openFile": "باز کردن فایل",
+      "update": "به‌روزرسانی",
+      "updateViaProxy": "Update via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Global Extend Config",
+        "script": "Global Extend Script"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Click to show last update time",
+        "showNext": "Click to show next update"
+      },
+      "status": {
+        "lastUpdateFailed": "Last Update failed",
+        "nextUp": "Next Up",
+        "noSchedule": "No schedule",
+        "unknown": "Unknown",
+        "autoUpdateDisabled": "Auto update disabled"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "ایجاد پروفایل",
+        "edit": "ویرایش پروفایل"
+      },
+      "fields": {
+        "type": "نوع",
+        "description": "توضیحات",
+        "subscriptionUrl": "آدرس اشتراک",
+        "userAgent": "عامل کاربر",
+        "httpTimeout": "HTTP Request Timeout",
+        "updateInterval": "فاصله زمانی به‌روزرسانی",
+        "acceptInvalidCerts": "پذیرش گواهی‌نامه‌های نامعتبر (خطرناک)",
+        "allowAutoUpdate": "Allow Auto Update"
+      },
+      "types": {
+        "remote": "از راه دور",
+        "local": "محلی"
+      },
+      "errors": {
+        "typeRequired": "نوع پروفایل را انتخاب کنید",
+        "urlRequired": "نشانی اشتراک را وارد کنید",
+        "uidMissing": "شناسه پروفایل موجود نیست",
+        "saveFailed": "ذخیره پروفایل ناموفق بود"
+      },
+      "warnings": {
+        "frequentUpdate": "بازهٔ کوتاه باعث بارگذاری مکرر هسته و قطع اتصال‌های فعال می‌شود. {{minutes}} دقیقه (۲۴ ساعت) توصیه می‌شود."
+      }
+    },
+    "proxiesEditor": {
+      "title": "ویرایش پروکسی‌ها",
+      "placeholders": {
+        "multiUri": "استفاده از خطوط جدید برای چندین آدرس (پشتیبانی از رمزگذاری Base64)"
+      },
+      "actions": {
+        "prepend": "پیش‌افزودن پراکسی",
+        "append": "پس‌افزودن پراکسی"
+      }
+    },
+    "groupsEditor": {
+      "title": "ویرایش گروه‌های پروکسی",
+      "errors": {
+        "nameRequired": "نام گروه مورد نیاز است",
+        "nameExists": "نام گروه قبلا وجود دارد"
+      },
+      "fields": {
+        "type": "نوع گروه",
+        "name": "نام گروه",
+        "icon": "آیکون گروه پراکسی",
+        "proxies": "استفاده از پروکسی‌ها",
+        "provider": "استفاده از ارائه‌دهنده",
+        "healthCheckUrl": "آدرس بررسی سلامت",
+        "expectedStatus": "وضعیت مورد انتظار",
+        "interval": "فاصله زمانی",
+        "maxFailedTimes": "حداکثر تعداد شکست‌ها",
+        "interfaceName": "نام رابط",
+        "routingMark": "علامت مسیریابی",
+        "filter": "فیلتر",
+        "excludeFilter": "فیلتر استثناء",
+        "excludeType": "نوع استثناء",
+        "includeAll": "شامل همه پروکسی‌ها و ارائه‌دهنده‌ها",
+        "includeAllProxies": "شامل همه پروکسی‌ها",
+        "includeAllProviders": "شامل همه ارائه‌دهنده‌ها"
+      },
+      "toggles": {
+        "lazy": "تنبل",
+        "disableUdp": "غیرفعال کردن UDP",
+        "hidden": "مخفی"
+      },
+      "actions": {
+        "prepend": "اضافه کردن گروه به ابتدا",
+        "append": "اضافه کردن گروه به انتها"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "فرمت‌بندی سند"
+      },
+      "messages": {
+        "readOnly": "نمی‌توان در ویرایشگر فقط خواندنی ویرایش کرد"
+      },
+      "enhance": {
+        "globalMerge": "پس از تنظیمات برنامه روی همهٔ پروفایل‌ها اعمال می‌شود. اسکریپت سراسری، پیکربندی پروفایل و اسکریپت پروفایل همچنان می‌توانند نتیجه را تغییر دهند.",
+        "globalScript": "با استفاده از نتیجهٔ ادغام پیکربندی سراسری روی همهٔ پروفایل‌ها اعمال می‌شود. پیکربندی و اسکریپت پروفایل همچنان می‌توانند نتیجه را تغییر دهند.",
+        "profileMerge": "پس از پیکربندی و اسکریپت سراسری فقط روی این پروفایل اعمال می‌شود. اسکریپت پروفایل همچنان می‌تواند نتیجه را تغییر دهد.",
+        "profileScript": "با استفاده از نتیجهٔ ادغام پیکربندی پروفایل فقط روی این پروفایل اعمال می‌شود. این آخرین مرحلهٔ افزونه پیش از اعمال مجدد تنظیمات برنامه است.",
+        "order": "ترتیب: پروفایل اصلی ← تنظیمات برنامه ← <globalMerge>پیکربندی افزونهٔ سراسری</globalMerge> ← <globalScript>اسکریپت افزونهٔ سراسری</globalScript> ← <profileMerge>پیکربندی افزونهٔ پروفایل</profileMerge> ← <profileScript>اسکریپت افزونهٔ پروفایل</profileScript> ← اعمال مجدد تنظیمات برنامه",
+        "settingsPriority": "توجه: فیلدهایی که تنظیمات برنامه مدیریت می‌کند، در پیکربندی نهایی همیشه از مقادیر همان تنظیمات استفاده می‌کنند. تغییر این فیلدها در افزونه‌ها اثری بر پیکربندی نهایی ندارد."
+      }
+    },
+    "confirmDelete": {
+      "title": "تأیید حذف",
+      "message": "این عملیات قابل برگشت نیست"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "کنسول اسکریپت"
+    },
+    "qrViewer": {
+      "title": "Subscription QR Code"
+    }
+  }
+}

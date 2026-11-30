@@ -1,0 +1,164 @@
+{
+  "backHint": "返回「設定 → 工具」",
+  "checking": "正在檢查…",
+  "progress": "{{done}} / {{total}}",
+  "updating": "正在更新…",
+  "updated": "{{time}}更新",
+  "neverUpdated": "尚未更新",
+  "nothingFound": "找不到結果",
+  "count": {
+    "servers": {
+      "other": "{{count}} 台伺服器"
+    },
+    "rules": {
+      "other": "{{count}} 條規則"
+    }
+  },
+  "groups": {
+    "summary": "訂閱「{{name}}」。在「手動選擇」群組中由你選擇伺服器，其他群組由 Abysse 依延遲選擇。",
+    "summaryNoProfile": "在「手動選擇」群組中由你選擇伺服器，其他群組由 Abysse 依延遲選擇",
+    "types": {
+      "Selector": "手動選擇",
+      "URLTest": "最快",
+      "Fallback": "容錯移轉",
+      "LoadBalance": "負載平衡",
+      "Relay": "鏈式"
+    },
+    "now": "目前 {{name}}",
+    "pinnedNow": "已固定 {{name}}",
+    "test": "檢查延遲",
+    "retryIn": "{{seconds}} 秒後可重試",
+    "collapse": "收合此群組",
+    "expand": "展開此群組",
+    "choose": "使用此伺服器",
+    "pin": "固定此伺服器，取代自動選擇",
+    "unpin": "取消固定，讓 Abysse 重新選擇",
+    "pinned": "已固定",
+    "locked": "此群組的伺服器由 Abysse 選擇",
+    "testNode": "檢查此伺服器的延遲",
+    "nothingFoundHint": "各群組中沒有名稱包含「{{query}}」的伺服器",
+    "groupEmpty": "此群組沒有伺服器",
+    "providers": {
+      "title": "提供者",
+      "unavailable": "核心沒有傳回提供者清單，暫時無法更新提供者",
+      "usage": "{{used}} / {{total}}",
+      "until": "有效期至 {{date}}"
+    },
+    "direct": {
+      "title": "已開啟直連模式",
+      "hint": "流量直接送出，不經過伺服器，因此不會使用代理群組。切換到「規則」或「全部經過伺服器」即可看到它們。"
+    },
+    "loading": "正在載入代理群組…",
+    "empty": {
+      "noSubscriptions": {
+        "title": "還沒有訂閱",
+        "hint": "新增訂閱後，這裡會顯示代理群組"
+      },
+      "inactive": {
+        "title": "沒有啟用中的訂閱",
+        "hint": "在「訂閱」頁面啟用一個訂閱，這裡就會顯示它的代理群組"
+      },
+      "coreUnavailable": {
+        "title": "核心沒有回應",
+        "hint": "無法從核心讀取代理群組。請重新啟動核心；如果仍然無效，請查看日誌。"
+      },
+      "noGroups": {
+        "title": "訂閱中沒有代理群組",
+        "hint": "目前的訂閱沒有描述任何伺服器群組。請檢查訂閱或重新啟動核心。"
+      },
+      "openProfiles": "開啟訂閱",
+      "restartCore": "重新啟動核心",
+      "openLogs": "日誌資料夾"
+    },
+    "chain": {
+      "title": "已開啟代理鏈",
+      "hint": "代理鏈是在舊的代理群組視窗中設定的，而「Orbita」沒有代理鏈編輯器。請將其關閉，讓流量重新經過所選伺服器。",
+      "off": "關閉代理鏈"
+    }
+  },
+  "rules": {
+    "summary": "核心會由上到下檢查規則，並採用第一條符合的規則。模組排在訂閱開頭那些直連或封鎖的規則之後、經代理的規則之前。",
+    "search": "網域、規則類型或代理群組",
+    "rest": "其餘所有流量",
+    "shown": "{{shown}} / {{total}}",
+    "emptyTitle": "沒有規則",
+    "emptyHint": "核心沒有傳回任何規則。請確認已啟用訂閱且核心正在執行。",
+    "nothingFoundHint": "沒有類型、內容或代理群組包含「{{query}}」的規則",
+    "sets": "規則集"
+  },
+  "unlock": {
+    "summary": "服務能否透過 Abysse 開啟。這些請求與平常的流量走同一條路徑：遵循規則和模組。",
+    "check": "檢查 {{name}}",
+    "checkedAt": "{{time}}檢查",
+    "status": {
+      "pending": "尚未檢查",
+      "yes": "可用",
+      "no": "無法使用",
+      "soon": "即將推出",
+      "risky": "不確定",
+      "completed": "已檢查",
+      "failed": "無法檢查",
+      "failedNetwork": "無法連線",
+      "disallowedIsp": "不支援此網路服務供應商",
+      "originalsOnly": "僅限原創影視",
+      "noDisney": "此位址已被 Disney+ 封鎖",
+      "unsupportedRegion": "在此國家或地區無法使用"
+    },
+    "emptyTitle": "沒有可檢查的服務",
+    "emptyHint": "服務清單未能載入。請重新開啟此頁面。",
+    "regionNote": "網站看到的是哪個國家，區域檢查能測得更準確"
+  },
+  "diagnostics": {
+    "summary": "連線、核心和服務的狀態，以及網站檢查：疑難排解所需的一切",
+    "checkSites": "檢查網站",
+    "connection": {
+      "title": "連線",
+      "state": "狀態",
+      "on": "已連線 · {{server}}",
+      "onPlain": "已連線",
+      "off": "未連線",
+      "coreDown": "核心未執行",
+      "mode": "模式",
+      "tun": "TUN",
+      "sysproxy": "系統代理",
+      "dns": "DNS",
+      "dnsCore": "經由核心",
+      "dnsSystem": "系統",
+      "session": "本次工作階段",
+      "speed": "目前速度",
+      "connections": "連線數",
+      "exit": "出口位址",
+      "exitHint": "外部 IP 以及網站看到的國家由區域檢查測量"
+    },
+    "core": {
+      "title": "核心與應用程式",
+      "core": "核心",
+      "launch": "核心執行方式",
+      "installService": "安裝服務",
+      "port": "連接埠",
+      "sysproxyAddress": "系統代理",
+      "memory": "核心記憶體",
+      "rules": "規則",
+      "app": "Abysse",
+      "uptime": "已執行 {{time}}",
+      "os": "系統",
+      "autostart": "開機自啟",
+      "logs": "日誌",
+      "openLogs": "日誌資料夾",
+      "openLogsPage": "開啟日誌"
+    },
+    "sites": {
+      "title": "網站",
+      "viaAbysse": "經由 Abysse，與平常的流量相同",
+      "direct": "Abysse 已關閉：直接從你的位址檢查網站",
+      "add": "新增網站",
+      "edit": "編輯 {{name}}",
+      "delete": "刪除 {{name}}",
+      "check": "檢查 {{name}}",
+      "blocked": "無法開啟",
+      "untested": "尚未檢查",
+      "reorder": "拖曳以調整順序",
+      "empty": "清單是空的。新增網站後即可在此檢查。"
+    }
+  }
+}

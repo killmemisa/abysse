@@ -1,0 +1,151 @@
+.abysse-profile-import {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  padding: 5px;
+  border: 1px solid var(--border-violet);
+  border-radius: 8px;
+  background: var(--studio-field);
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 18px 60px #05020935,
+    inset 0 1px #ffffff0a;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.abysse-profile-import:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    0 18px 60px #05020935;
+}
+.abysse-profile-input-shell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 7px 12px;
+  gap: 10px;
+}
+.abysse-profile-input-mark {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  color: var(--accent-2);
+  opacity: 0.75;
+}
+.abysse-profile-input-shell input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+}
+.abysse-profile-input-shell input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.abysse-profile-input-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.abysse-profile-input-actions button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+.abysse-profile-input-actions svg {
+  width: 17px;
+  height: 17px;
+}
+.abysse-profile-input-actions button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--border-violet);
+}
+.abysse-profile-input-actions button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.abysse-profile-import-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  margin: 3px;
+  padding: 0 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, white);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #24142f;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    opacity 150ms ease;
+}
+.abysse-profile-import-submit svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.abysse-profile-import-submit:hover:not(:disabled) {
+  background: var(--accent-2);
+}
+.abysse-profile-import-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.abysse-profile-import-submit[aria-busy="true"] {
+  opacity: 1;
+}
+.abysse-profile-import button:focus-visible {
+  outline: 1px solid var(--accent-2);
+  outline-offset: -1px;
+}
+
+.abysse-profile-input-shell input:disabled {
+  opacity: 0.6;
+}
+.abysse-subscription-dialog .MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.abysse-subscription-dialog .MuiDialogContent-root {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+.abysse-subscription-dialog .abysse-subscription-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.abysse-subscription-dialog .abysse-profile-import-submit {
+  white-space: nowrap;
+}

@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "连接",
+    "orbita": {
+      "total": "共计",
+      "search": "主机或应用",
+      "pause": "暂停更新",
+      "resume": "恢复更新",
+      "app": "应用",
+      "speed": "速度",
+      "time": "时长",
+      "started": "开始时间",
+      "idle": "无流量",
+      "emptyTitle": "没有连接",
+      "emptyHint": "应用开始通过 Abysse 发送数据后会显示在这里",
+      "emptySearch": "未找到任何内容。请更改查询。",
+      "emptyClosed": "本次会话中关闭的连接会显示在这里",
+      "thisComputer": "这台电脑",
+      "rule": "规则 {{rule}}",
+      "port": "端口 {{port}}",
+      "duration": "时长",
+      "network": "网络",
+      "closePanel": "关闭面板",
+      "frozen": "更新已暂停"
+    },
+    "abysse": {
+      "sort": "连接排序",
+      "destination": "地址 / 应用",
+      "route": "路由",
+      "download": "下载",
+      "upload": "上传"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "主机",
+      "dlSpeed": "下载速度",
+      "ulSpeed": "上传速度",
+      "chains": "链路",
+      "rule": "规则",
+      "process": "进程",
+      "time": "连接时间",
+      "source": "源地址",
+      "destination": "目标地址",
+      "destinationPort": "目标端口",
+      "type": "类型"
+    },
+    "order": {
+      "default": "默认",
+      "uploadSpeed": "上传速度",
+      "downloadSpeed": "下载速度"
+    },
+    "actions": {
+      "active": "活跃",
+      "closed": "已关闭",
+      "closeConnection": "关闭连接",
+      "copyHost": "复制主机",
+      "details": "连接详情"
+    },
+    "columnManager": {
+      "title": "列设置",
+      "dragHandle": "拖拽控件"
+    },
+    "interactionHint": "单击复制主机 · 右键查看详情"
+  }
+}

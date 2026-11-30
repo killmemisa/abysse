@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "لاگ‌ها"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "گزارش هسته. ورودی‌ها فقط روی این رایانه می‌مانند.",
+    "search": "جستجو در گزارش",
+    "copyVisible": "کپی آنچه نمایش داده می‌شود",
+    "newLines": "ورودی‌های جدید",
+    "journal": "گزارش",
+    "emptyTitle": "گزارش خالی است",
+    "emptyHint": "وقتی هسته شروع به نوشتن در گزارش کند ورودی‌ها نمایش داده می‌شوند.",
+    "emptyPaused": "جریان متوقف شده است. برای دیدن ورودی‌های جدید ادامه دهید.",
+    "emptySearch": "چیزی پیدا نشد. جستجو یا سطح را تغییر دهید.",
+    "levels": {
+      "all": "همه",
+      "info": "اطلاعات",
+      "warn": "هشدارها",
+      "err": "خطاها",
+      "debug": "اشکال‌زدایی"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Regionsprüfung",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "Abonnement",
+    "profileHint": "Nur das aktive Abonnement kann geprüft werden: Der Kern hat nur dessen Server.",
+    "node": "Server",
+    "nodeHint": "Jede Anfrage eines Durchlaufs geht nur über diesen Server, einschließlich der Namensauflösung.",
+    "run": "Prüfen",
+    "cancel": "Abbrechen",
+    "running": "Prüfung über den gewählten Server…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "Das laufende Abonnement hat keinen Server, den die Prüfung ansprechen kann."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "Aktivieren Sie dieses Abonnement im Bildschirm „Abonnements“, um seine Server zu prüfen.",
+    "coreUnavailable": "Der Kern läuft nicht. Verbinden Sie sich zuerst.",
+    "routeUnavailable": "Die laufende Konfiguration hat noch keine Prüfroute. Verbinden Sie sich neu oder starten Sie den Kern neu.",
+    "nodeUnavailable": "Dieser Server ist im laufenden Abonnement nicht verfügbar.",
+    "routeNotConfirmed": "Der Kern hat nicht bestätigt, dass die Prüfung über diesen Server läuft.",
+    "profileChanged": "das Abonnement hat sich während der Prüfung geändert.",
+    "routeChanged": "die Prüfroute wurde während der Prüfung auf einen anderen Server verlegt.",
+    "cancelled": "die Prüfung wurde abgebrochen.",
+    "alreadyRunning": "Eine andere Prüfung läuft bereits."
+  },
+  "evidence": {
+    "connectionObserved": "Route bestätigt: Der Kern hat eine Verbindung der Prüfung aufgelistet, die über diesen Server ausgeht.",
+    "selectionOnly": "Der Kern hat diesen Server für die Prüfung davor und danach bestätigt; in seiner Liste wurde keine offene Verbindung erfasst."
+  },
+  "result": {
+    "emptyTitle": "Noch nichts geprüft",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "Geprüft: {{node}} · {{time}}",
+    "unconfirmed": "Die Zeilen sind dem Server nicht zugeordnet: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

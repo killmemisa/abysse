@@ -1,0 +1,25 @@
+node_modules
+.pnpm-store
+.DS_Store
+dist
+dist-ssr
+*.local
+*.local.log
+update.json
+scripts/_env.sh
+.vscode
+.tool-versions
+.idea
+.old
+.eslintcache
+.changelog_backups
+target
+.vfox.toml
+.vfox
+.claude
+.zed
+
+/src-tauri/resources-alpha/
+
+# Pictures of the Connections screen: a build input made by scripts/build-connection-icons.mjs.
+/src/public/connection-icons/

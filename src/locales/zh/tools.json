@@ -1,0 +1,164 @@
+{
+  "backHint": "返回“设置 → 工具”",
+  "checking": "正在检查…",
+  "progress": "{{done}} / {{total}}",
+  "updating": "正在更新…",
+  "updated": "{{time}}更新",
+  "neverUpdated": "尚未更新",
+  "nothingFound": "未找到",
+  "count": {
+    "servers": {
+      "other": "{{count}} 台服务器"
+    },
+    "rules": {
+      "other": "{{count}} 条规则"
+    }
+  },
+  "groups": {
+    "summary": "订阅“{{name}}”。在“手动选择”组中由你选择服务器，其他组由 Abysse 按延迟选择。",
+    "summaryNoProfile": "在“手动选择”组中由你选择服务器，其他组由 Abysse 按延迟选择",
+    "types": {
+      "Selector": "手动选择",
+      "URLTest": "最快",
+      "Fallback": "故障转移",
+      "LoadBalance": "负载均衡",
+      "Relay": "链式"
+    },
+    "now": "当前 {{name}}",
+    "pinnedNow": "已固定 {{name}}",
+    "test": "检查延迟",
+    "retryIn": "{{seconds}} 秒后可重试",
+    "collapse": "收起此组",
+    "expand": "展开此组",
+    "choose": "使用此服务器",
+    "pin": "固定此服务器，取代自动选择",
+    "unpin": "取消固定，重新按延迟选择",
+    "pinned": "已固定",
+    "locked": "此组的服务器由 Abysse 选择",
+    "testNode": "检查此服务器的延迟",
+    "nothingFoundHint": "各组中没有名称包含“{{query}}”的服务器",
+    "groupEmpty": "此组没有服务器",
+    "providers": {
+      "title": "提供商",
+      "unavailable": "内核没有返回提供商列表，暂时无法更新",
+      "usage": "{{used}} / {{total}}",
+      "until": "到期 {{date}}"
+    },
+    "direct": {
+      "title": "已开启直连模式",
+      "hint": "流量直接发出，不经过服务器，因此不使用代理组。切换到“规则”或“全部经过服务器”即可看到它们。"
+    },
+    "loading": "正在加载代理组…",
+    "empty": {
+      "noSubscriptions": {
+        "title": "还没有订阅",
+        "hint": "添加订阅后，这里会显示代理组"
+      },
+      "inactive": {
+        "title": "没有启用的订阅",
+        "hint": "在“订阅”页面启用一个订阅，这里就会显示它的代理组"
+      },
+      "coreUnavailable": {
+        "title": "内核没有响应",
+        "hint": "无法从内核读取代理组。请重启内核；如果仍不行，请查看日志。"
+      },
+      "noGroups": {
+        "title": "订阅中没有代理组",
+        "hint": "当前订阅没有描述服务器组。请检查订阅或重启内核。"
+      },
+      "openProfiles": "打开订阅",
+      "restartCore": "重启内核",
+      "openLogs": "日志文件夹"
+    },
+    "chain": {
+      "title": "已开启代理链",
+      "hint": "代理链是在旧的代理组窗口中设置的，“Orbita”没有链编辑器。关闭它，流量将重新经过所选服务器。",
+      "off": "关闭代理链"
+    }
+  },
+  "rules": {
+    "summary": "内核从上到下检查规则，采用第一条匹配的规则。模块排在订阅开头那些直连或拦截的规则之后、经代理的规则之前。",
+    "search": "域名、规则类型或代理组",
+    "rest": "其余所有流量",
+    "shown": "{{shown}} / {{total}}",
+    "emptyTitle": "没有规则",
+    "emptyHint": "内核没有返回任何规则。请确认已启用订阅且内核正在运行。",
+    "nothingFoundHint": "没有类型、内容或代理组包含“{{query}}”的规则",
+    "sets": "规则集"
+  },
+  "unlock": {
+    "summary": "服务能否通过 Abysse 打开。请求与平常的流量走同一条路：遵循规则和模块。",
+    "check": "检查 {{name}}",
+    "checkedAt": "检查于 {{time}}",
+    "status": {
+      "pending": "尚未检查",
+      "yes": "可用",
+      "no": "不可用",
+      "soon": "即将上线",
+      "risky": "不确定",
+      "completed": "已检查",
+      "failed": "无法检查",
+      "failedNetwork": "无法连接",
+      "disallowedIsp": "不支持此网络运营商",
+      "originalsOnly": "仅限自制影视",
+      "noDisney": "该地址已被 Disney+ 封禁",
+      "unsupportedRegion": "在此国家或地区不可用"
+    },
+    "emptyTitle": "没有可检查的服务",
+    "emptyHint": "服务列表未能加载。请重新打开此页面。",
+    "regionNote": "网站看到的是哪个国家，区域检查能测得更准确"
+  },
+  "diagnostics": {
+    "summary": "连接、内核和服务的状态以及网站检查：排查问题所需的一切",
+    "checkSites": "检查网站",
+    "connection": {
+      "title": "连接",
+      "state": "状态",
+      "on": "已连接 · {{server}}",
+      "onPlain": "已连接",
+      "off": "未连接",
+      "coreDown": "内核未运行",
+      "mode": "模式",
+      "tun": "TUN",
+      "sysproxy": "系统代理",
+      "dns": "DNS",
+      "dnsCore": "经由内核",
+      "dnsSystem": "系统",
+      "session": "本次会话",
+      "speed": "当前速度",
+      "connections": "连接数",
+      "exit": "出口地址",
+      "exitHint": "外部 IP 以及网站看到的国家由区域检查测量"
+    },
+    "core": {
+      "title": "内核与应用",
+      "core": "内核",
+      "launch": "内核运行方式",
+      "installService": "安装服务",
+      "port": "端口",
+      "sysproxyAddress": "系统代理",
+      "memory": "内核内存",
+      "rules": "规则",
+      "app": "Abysse",
+      "uptime": "已运行 {{time}}",
+      "os": "系统",
+      "autostart": "开机自启",
+      "logs": "日志",
+      "openLogs": "日志文件夹",
+      "openLogsPage": "打开日志"
+    },
+    "sites": {
+      "title": "网站",
+      "viaAbysse": "经由 Abysse，与平常的流量相同",
+      "direct": "Abysse 已关闭：直接从你的地址检查网站",
+      "add": "添加网站",
+      "edit": "编辑 {{name}}",
+      "delete": "删除 {{name}}",
+      "check": "检查 {{name}}",
+      "blocked": "无法打开",
+      "untested": "尚未检查",
+      "reorder": "拖动以调整顺序",
+      "empty": "列表为空。添加网站后可在此检查。"
+    }
+  }
+}

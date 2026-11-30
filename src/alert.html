@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Abysse</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0d0b14;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="core-alert" class="alert" role="alert" hidden>
+      <button class="alert-open" type="button">
+        <span class="alert-icon"><img alt="" /></span>
+        <span class="alert-copy">
+          <strong class="alert-title"></strong>
+          <span class="alert-lines"></span>
+        </span>
+      </button>
+      <span class="alert-meta">
+        <span class="alert-repeats" hidden></span>
+        <time class="alert-time"></time>
+      </span>
+      <button class="alert-close" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+        </svg>
+      </button>
+      <i class="alert-timer" aria-hidden="true"></i>
+    </div>
+    <script type="module" src="/alert/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "Conexões",
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    },
+    "orbita": {
+      "total": "total",
+      "search": "Host ou app",
+      "pause": "Pausar atualizações",
+      "resume": "Retomar atualizações",
+      "app": "App",
+      "speed": "Velocidade",
+      "time": "Hora",
+      "started": "Início",
+      "idle": "ocioso",
+      "emptyTitle": "Nenhuma conexão",
+      "emptyHint": "Elas aparecem quando os apps começam a enviar dados pelo Abysse.",
+      "emptySearch": "Nada encontrado. Altere a busca.",
+      "emptyClosed": "As conexões encerradas durante esta sessão aparecem aqui.",
+      "thisComputer": "Este computador",
+      "rule": "Regra {{rule}}",
+      "port": "Porta {{port}}",
+      "duration": "Duração",
+      "network": "Rede",
+      "closePanel": "Fechar painel",
+      "frozen": "As atualizações estão pausadas"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "Host",
+      "dlSpeed": "Vel. de download",
+      "ulSpeed": "Vel. de upload",
+      "chains": "Cadeias",
+      "rule": "Regra",
+      "process": "Processo",
+      "time": "Hora",
+      "source": "Origem",
+      "destination": "Destino",
+      "destinationPort": "Porta de destino",
+      "type": "Tipo"
+    },
+    "order": {
+      "default": "Padrão",
+      "uploadSpeed": "Velocidade de upload",
+      "downloadSpeed": "Velocidade de download"
+    },
+    "actions": {
+      "active": "Ativas",
+      "closed": "Fechadas",
+      "closeConnection": "Fechar conexão",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "Colunas",
+      "dragHandle": "Alça de arrastar"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

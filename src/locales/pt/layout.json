@@ -1,0 +1,106 @@
+{
+  "components": {
+    "navigation": {
+      "windowControls": "Controles da janela",
+      "restoreWindow": "Restaurar janela",
+      "tabs": {
+        "home": "Início",
+        "proxies": "Proxies",
+        "profiles": "Perfis",
+        "modules": "Módulos",
+        "connections": "Conexões",
+        "rules": "Regras",
+        "logs": "Logs",
+        "unlock": "Teste",
+        "settings": "Ajustes",
+        "region": "Verificação de região"
+      },
+      "menu": {
+        "reorderMode": "Modo de reordenação do menu",
+        "restoreDefaultOrder": "Restaurar ordem padrão",
+        "unlock": "Desbloquear ordem do menu",
+        "lock": "Bloquear ordem do menu",
+        "collapseNavBar": "Recolher barra de navegação",
+        "expandNavBar": "Expandir barra de navegação"
+      }
+    },
+    "serviceMigration": {
+      "locationRefusedMessage": "O serviço não pode iniciar o núcleo porque o caminho de instalação ou as permissões do diretório falharam em uma verificação de segurança. Reinstale o serviço para restaurar seus arquivos e permissões e tente novamente. O Windows pode solicitar aprovação de administrador.",
+      "notAutoStartedMessage": "O tipo de inicialização do serviço Abysse foi alterado para Manual ou Desativado (geralmente por ferramentas de otimização do sistema), então ele não inicia mais com o Windows; esta sessão está usando Sidecar. Reinstale o serviço para restaurar a inicialização automática. O Windows pode solicitar aprovação de administrador.",
+      "title": "Atualização do serviço necessária",
+      "message": "A versão do serviço Abysse não corresponde à versão exigida por este app. Escolha Reinstalar serviço para desinstalar o serviço existente e instalar a versão exigida, ou continue com o Sidecar nesta sessão.",
+      "checkingMessage": "Verificando o status do serviço do sistema e o modo de execução atual. Aguarde…",
+      "unavailableMessage": "O serviço Abysse necessário não está disponível. Instale ou repare-o, ou continue com o Sidecar nesta sessão.",
+      "reinstall": "Reinstalar serviço",
+      "repair": "Reparar serviço",
+      "continueSidecar": "Continuar com Sidecar",
+      "success": "O serviço Abysse foi atualizado com sucesso",
+      "errors": {
+        "actionFailed": "A operação do serviço falhou",
+        "stateRefreshFailed": "Falha ao atualizar o estado do serviço",
+        "restartFailed": "Falha ao reiniciar o núcleo",
+        "revalidationFailed": "Falha ao atualizar o estado de execução",
+        "sidecarFailed": "Falha ao continuar com o Sidecar"
+      }
+    },
+    "sysproxyPrivilege": {
+      "title": "Não foi possível definir o proxy do sistema",
+      "message": "O macOS recusou a alteração por falta de privilégios. Instalar o serviço Abysse permite que ele faça alterações de proxy como administrador, e este aviso não voltará.",
+      "serviceReadyMessage": "O serviço Abysse está pronto, mas o núcleo ainda está em execução como sidecar, por isso a definição do proxy do sistema foi recusada. Mudar para o modo serviço resolve — sem precisar reinstalar.",
+      "alternative": "Como alternativa, desative “exigir senha de administrador para acessar as configurações do sistema” em Ajustes do Sistema → Privacidade e Segurança → Avançado.",
+      "later": "Depois",
+      "installing": "Instalando o serviço do sistema. Pode ser solicitada a senha de administrador.",
+      "restarting": "Serviço instalado. Reiniciando o núcleo por meio dele…",
+      "applying": "Aplicando a alteração do proxy do sistema…",
+      "tunTitle": "O modo TUN precisa do serviço do sistema",
+      "tunMessage": "O modo TUN precisa do serviço do sistema Abysse para assumir o tráfego de rede. Depois de instalado, o modo TUN será ativado para você."
+    },
+    "appUpdate": {
+      "card": {
+        "available": "Version {{version}} is available",
+        "availableHint": "What's new and update",
+        "failed": "Did not work, see details",
+        "downloading": "Downloading {{version}}",
+        "percent": "{{percent}}%",
+        "starting": "Starting",
+        "ready": "Update ready",
+        "readyHint": "Install {{version}}",
+        "installing": "Installing {{version}}",
+        "installingHint": "Abysse will restart"
+      },
+      "dialog": {
+        "title": "Version {{version}} is available",
+        "readyTitle": "Version {{version}} is ready to install",
+        "meta": "You have {{current}} · released {{date}}",
+        "metaNoDate": "You have {{current}}",
+        "notes": "What's new",
+        "noNotes": "The release has no description of changes",
+        "update": "Update",
+        "later": "Later",
+        "stopDownload": "Stop download",
+        "downloading": "Download progress",
+        "progress": "{{received}} of {{total}} downloaded",
+        "progressUnknown": "{{received}} downloaded",
+        "install": "Restart and install",
+        "installHintWindows": "Abysse closes, the installer updates it and starts it again. Windows may ask for permission",
+        "installHintMac": "Abysse replaces itself with the new version and restarts. macOS may ask for your password"
+      },
+      "failure": {
+        "notConfigured": "Updates are not set up in this build",
+        "vpnRequired": "The kill switch lets traffic out only through the VPN, and the VPN is not running. Connect and try again",
+        "unreachable": "The update server did not answer. Check the connection and try again",
+        "check": "Could not read the information about the new version",
+        "download": "Could not download the update",
+        "signature": "The update file failed the signature check and will not be installed",
+        "coreStop": "The core did not stop, so Abysse did not restart. Try again",
+        "install": "Could not install the update"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "restartCoreStopFailed": "Não foi possível parar o núcleo com segurança, então a reinicialização foi cancelada",
+      "quitCoreStopFailed": "Não foi possível parar o núcleo com segurança, então a saída foi cancelada"
+    }
+  }
+}

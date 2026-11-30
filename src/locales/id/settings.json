@@ -1,0 +1,1152 @@
+{
+  "page": {
+    "actions": {
+      "manual": "Manual",
+      "telegram": "Saluran Telegram",
+      "github": "Repositori Github"
+    },
+    "actionsGroupLabel": "Tautan pengaturan",
+    "title": "Pengaturan",
+    "categories": {
+      "system": "System",
+      "appearance": "Interface",
+      "core": "Core & network",
+      "advanced": "Advanced"
+    }
+  },
+  "sections": {
+    "system": {
+      "title": "Pengaturan Sistem",
+      "toggles": {
+        "tunMode": "Mode Tun (NIC Virtual)",
+        "systemProxy": "Proksi Sistem"
+      },
+      "tooltips": {
+        "silentStart": "Mulai program dalam mode latar belakang tanpa menampilkan panel",
+        "logProtection": "Checks limits on startup and every 30 seconds; this is not a retention period. Above 50 MB or 128 files in the app log folder, removes the oldest archives while keeping current logs. Files are not deleted by age. Individual logs and entries are also size-limited; core and service logs rotate separately. Turning this off restores standard cleanup and rotation.",
+        "subscriptionHwid": "When adding or updating subscriptions, send their server a stable hash of the system device identifier and OS version information. Used for device binding. The original device identifier is not sent. This data is sent only over HTTPS and only to the server named in the subscription address."
+      },
+      "fields": {
+        "autoLaunch": "Mulai otomatis",
+        "silentStart": "Mulai senyap",
+        "logProtection": "Limit log storage",
+        "subscriptionHwid": "Send HWID to subscriptions"
+      },
+      "notifications": {
+        "tunMode": {
+          "autoDisabled": "TUN Mode automatically disabled due to service unavailable",
+          "autoDisableFailed": "Failed to disable TUN Mode automatically"
+        }
+      }
+    },
+    "proxyControl": {
+      "tooltips": {
+        "systemProxy": "Aktifkan untuk mengubah pengaturan proksi sistem operasi. Jika pengaktifan gagal, ubah pengaturan proksi sistem operasi secara manual",
+        "tunMode": "Mode Tun (NIC Virtual): Menangkap semua lalu lintas sistem, saat diaktifkan, tidak perlu mengaktifkan proksi sistem.",
+        "tunUnavailable": "TUN requires Service Mode or Admin Mode"
+      },
+      "actions": {
+        "installService": "Instal Layanan",
+        "uninstallService": "Uninstall Service",
+        "switchToServiceMode": "Beralih ke mode layanan"
+      },
+      "fields": {
+        "systemProxy": "Proksi Sistem",
+        "tunMode": "Mode Tun (NIC Virtual)"
+      },
+      "messages": {
+        "installedCheckProxy": "Layanan terpasang dan inti berjalan melaluinya. Periksa sakelar proxy sistem dan ulangi perubahan Anda jika belum diterapkan.",
+        "installedCoreNotOnService": "Layanan terpasang, tetapi inti tidak berjalan melaluinya. Periksa inti lalu coba lagi.",
+        "installedProxyRestored": "Layanan telah dipasang, core berjalan melaluinya, dan perubahan proxy sistem Anda telah diterapkan."
+      }
+    },
+    "externalController": {
+      "title": "Alamat Pengendali Eksternal",
+      "fields": {
+        "enable": "Enable External Controller",
+        "address": "Alamat Pengendali Eksternal",
+        "secret": "Rahasia Inti"
+      },
+      "placeholders": {
+        "address": "Required",
+        "secret": "Direkomendasikan"
+      },
+      "tooltips": {
+        "copy": "Copy to clipboard"
+      },
+      "messages": {
+        "addressRequired": "Controller address cannot be empty",
+        "secretRequired": "Secret cannot be empty",
+        "copyFailed": "Failed to copy",
+        "controllerCopied": "Controller address copied to clipboard",
+        "secretCopied": "Secret copied to clipboard"
+      }
+    },
+    "externalCors": {
+      "title": "External Cors Configuration",
+      "fields": {
+        "allowPrivateNetwork": "Allow private network access",
+        "allowedOrigins": "Allowed Origins"
+      },
+      "placeholders": {
+        "origin": "Please enter a valid url"
+      },
+      "actions": {
+        "add": "Add"
+      },
+      "messages": {
+        "alwaysIncluded": "Always included origins: {{urls}}"
+      },
+      "tooltips": {
+        "open": "External Cors Settings"
+      }
+    },
+    "appearance": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "clash": {
+      "title": "Pengaturan Clash",
+      "form": {
+        "fields": {
+          "allowLan": "Izinkan LAN",
+          "dnsOverwrite": "DNS Overwrite",
+          "ipv6": "IPv6",
+          "unifiedDelay": "Keterlambatan Terpadu",
+          "logLevel": "Tingkat Log",
+          "portConfig": "Konfigurasi Port",
+          "external": "Eksternal",
+          "webUI": "Antarmuka Web",
+          "clashCore": "Inti Clash",
+          "updateGeoData": "Perbarui GeoData",
+          "tunnels": {
+            "title": "Manajemen Terowongan",
+            "localAddr": "Alamat Dengarkan Lokal",
+            "localPort": "Port Dengarkan Lokal",
+            "targetAddr": "Alamat tujuan",
+            "targetPort": "Port tujuan",
+            "proxyGroup": "Grup Proxy",
+            "proxyNode": "Node Proxy",
+            "protocols": "Protokol",
+            "existing": "Terowongan yang Ada",
+            "default": "Ikuti Konfigurasi Saat Ini",
+            "optional": "Opsional",
+            "messages": {
+              "incomplete": "Silakan lengkapi semua kolom terowongan yang diperlukan",
+              "invalidLocalAddr": "Alamat dengarkan lokal tidak valid",
+              "invalidLocalPort": "Port dengarkan lokal tidak valid",
+              "invalidTargetAddr": "Alamat tujuan tidak valid",
+              "invalidTargetPort": "Port tujuan tidak valid"
+            },
+            "actions": {
+              "add": "Tambah",
+              "addNew": "Tambah Tunnel Baru"
+            }
+          },
+          "realityMlkem": "Post-quantum key exchange in Reality (recommended)"
+        },
+        "tooltips": {
+          "networkInterface": "Antarmuka Jaringan",
+          "unifiedDelay": "Saat keterlambatan terpadu diaktifkan, dua tes keterlambatan akan dilakukan untuk menghilangkan perbedaan keterlambatan antara berbagai jenis node yang disebabkan oleh jabat tangan koneksi, dll.",
+          "logLevel": "Ini hanya berlaku untuk file log kernel di folder layanan di direktori log.",
+          "realityMlkem": "Reality nodes whose subscription doesn't decide this offer the server the X25519MLKEM768 key exchange, as browsers and Xray clients do. Recent Xray servers refuse Mihomo without it. Turn it off only if an old server stops connecting."
+        },
+        "options": {
+          "logLevel": {
+            "debug": "Debug",
+            "info": "Info",
+            "warning": "Warn",
+            "error": "Error",
+            "silent": "Silent"
+          }
+        }
+      }
+    },
+    "coreUpdates": {
+      "title": "Core updates",
+      "stable": "Stable",
+      "description": "Official MetaCubeX/mihomo releases. Updates are checked and installed only when you choose.",
+      "current": "Installed version",
+      "previous": "Rollback version",
+      "noBackup": "Available after an update",
+      "available": "Mihomo {{version}} is available",
+      "upToDate": "There are no newer stable updates.",
+      "notChecked": "Updates have not been checked yet",
+      "installed": "Mihomo {{version}} is installed.",
+      "rolledBack": "Mihomo {{version}} has been restored.",
+      "check": "Check for updates",
+      "install": "Install {{version}}",
+      "rollback": "Restore {{version}}",
+      "refresh": "Refresh status",
+      "interruption": "Installing or restoring the core briefly interrupts the connection while Mihomo restarts.",
+      "confirmInstall": "Update Mihomo",
+      "confirmRollback": "Restore the previous core",
+      "installNotice": "Install {{to}}? The current version {{from}} will be saved so you can restore it if problems occur.",
+      "rollbackNotice": "Restore the saved version {{version}}? Your profiles and settings will be kept.",
+      "windowsApproval": "Your system may ask for administrator approval to update the Abysse service core. Keep the application open until the operation finishes.",
+      "locationHint": "Install stable core updates and restore the previous version in Settings → System.",
+      "errors": {
+        "load": "Could not read the core status",
+        "check": "Could not check for updates",
+        "install": "Core update failed",
+        "rollback": "Could not restore the previous core"
+      },
+      "progress": {
+        "load": "Reading the core status…",
+        "check": "Checking the official releases…",
+        "install": "Downloading, checking and installing the core…",
+        "rollback": "Restoring and starting the previous core…",
+        "busy": "A core operation is in progress…"
+      }
+    },
+    "serverCheck": {
+      "title": "Server checks",
+      "about": {
+        "button": "About Abysse Ping",
+        "how": "Checks servers one at a time through the proxy, with a limited request rate. The response must match the expected HTTP status. “Check failed” does not mean the server is blocked and does not prevent connecting.",
+        "schedule": "One server at a time · 1 s pause · 8 s timeout · retry after 10 s. The auto-check runs once when the app starts and after a new subscription is added and activated.",
+        "groups": "In this mode, Fastest, fallback and load-balancing groups use manual selection. Turning it off restores the subscription settings."
+      },
+      "measurement": "Measurement",
+      "measurementHint": "Both options send a HEAD request through the server being checked. Unified delay measures a repeat request within the same test.",
+      "standardHttp": "Standard HTTP",
+      "unifiedDefault": "Unified delay (default)",
+      "url": "Check URL",
+      "urlHintPing": "By default, a lightweight HTTPS request to Cloudflare.",
+      "urlHintStandard": "Standard mode uses the group URL first, then the shared URL, then the standard HTTP address.",
+      "defaultUrl": "Default",
+      "cloudflareHttp": "Cloudflare · HTTP 204 (standard)",
+      "customUrl": "Custom address…",
+      "customUrlLabel": "Custom check URL",
+      "expectedStatus": "Expected HTTP status",
+      "expectedStatusStandard": "Standard addresses accept only 204 No Content.",
+      "expectedStatusCustom": "A check passes only with this response code, usually 200 or 204.",
+      "timeout": "Timeout, ms",
+      "timeoutLabel": "Check timeout",
+      "timeoutPing": "Fixed at 8000 ms in Abysse Ping.",
+      "timeoutStandard": "The standard value is 10000 ms.",
+      "autoCheck": "Standard auto-check",
+      "autoCheckPing": "Paused while Abysse Ping is on. Your saved choice returns when you turn it off.",
+      "autoCheckStandard": "Periodically checks the current server.",
+      "autoCheckInterval": "Auto-check interval, min",
+      "autoCheckIntervalLabel": "Auto-check interval",
+      "progress": "Checking {{completed}}/{{total}}",
+      "retryIn": "Retry in {{seconds}} s",
+      "failed": "Check failed",
+      "errors": {
+        "busy": "Wait for the current check to finish",
+        "integerRange": "Enter a whole number from {{min}} to {{max}}",
+        "invalidUrl": "Enter a valid HTTP or HTTPS address"
+      },
+      "deep": {
+        "title": "Deep check button",
+        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
+      }
+    },
+    "geoData": {
+      "title": "GEO database updates",
+      "description": "IP and domain GEO databases update separately from subscriptions and provider rule lists.",
+      "lastUpdate": "Last successful update",
+      "unknown": "No successful update recorded yet",
+      "history": "The last successful GEO update operation through Abysse, manually or on schedule. Subscription and rule-provider updates do not change this date. Bundled databases and earlier updates are not counted as a new update.",
+      "update": "Update GEO databases",
+      "updating": "Updating…",
+      "loading": "Checking update date…",
+      "success": "GEO databases updated",
+      "loadFailed": "Could not read the last update date",
+      "updateFailed": "Could not complete the GEO database update",
+      "retry": "Check again",
+      "autoUpdate": "Update GEO databases automatically",
+      "autoUpdateInfo": "Background updates at the selected interval while Abysse is running. The schedule persists across launches. Failed updates retry after the selected interval; manual updates remain available. Turning this off allows an in-progress download to finish.",
+      "interval": "Update interval",
+      "intervalLabel": "GEO update interval",
+      "intervalInfo": "Default means every 24 hours, counted from the last successful update, including manual updates. Downloads run after the core starts without delaying the VPN connection."
+    },
+    "networkIcon": {
+      "label": "Wi-Fi icon with VPN",
+      "tooltip": "When TUN is on, Windows shows a wired-network icon even if the computer is on Wi-Fi. This setting draws the Wi-Fi icon over it when the internet comes only through Wi-Fi; with any other connection the usual icon stays. Clicking the icon opens the usual Windows menu. This is an experiment: Abysse builds itself into the Windows taskbar (File Explorer), so your antivirus may take notice. After you turn it off the usual icon is back at once, and the module leaves File Explorer when File Explorer or the computer restarts.",
+      "statusFailed": "Could not get the module state",
+      "checking": "Checking the module state…",
+      "states": {
+        "disabled": "Experiment: builds into the Windows taskbar, your antivirus may take notice",
+        "waitingTun": "Waiting for TUN to run",
+        "active": "System icon replaced with Wi-Fi",
+        "waitingIcon": "Standard icon · waiting for the wired network icon",
+        "ethernet": "Connected through another adapter · standard icon",
+        "ambiguous": "Several active adapters · standard icon",
+        "offline": "No physical connection · standard icon",
+        "unknown": "Could not detect the connection · standard icon",
+        "signalUnavailable": "Windows does not report the Wi-Fi signal · standard icon",
+        "waitingExplorer": "Waiting for the Windows taskbar",
+        "layoutUnsupported": "This taskbar is not supported · standard icon",
+        "unsupportedWindows": "This version of Windows is not supported",
+        "attachFailed": "Could not attach to the taskbar · standard icon",
+        "moduleError": "Module error · restart File Explorer to retry",
+        "helperStopped": "Module stopped · turn the setting off and on again to retry",
+        "moduleMissing": "The module is missing from this build",
+        "alreadyRunning": "Another copy of Abysse is already running the module",
+        "moduleUnavailable": "Module unavailable · standard icon"
+      },
+      "switchFailed": "Could not switch the Wi-Fi icon"
+    },
+    "taskbarClock": {
+      "label": "Taskbar clock in another time zone",
+      "tooltip": "The taskbar clock and date show the chosen zone's time while Windows keeps its own time zone: for example, Windows runs on London time and the taskbar shows Tokyo time. The format is the system's, and Windows itself applies daylight saving time. The calendar that opens from the clock, its tooltip and the rest of Windows stay in the system time zone. This is an experiment: Abysse builds itself into the Windows taskbar (File Explorer), so your antivirus may take notice. If the clock's layout or format is not recognised, the usual clock stays. Turning it off or quitting Abysse brings the usual clock back at once.",
+      "zone": "Time zone",
+      "zonePlaceholder": "Choose a time zone",
+      "preview": "It's {{time}} there now",
+      "switchFailed": "Could not switch the taskbar clock",
+      "states": {
+        "disabled": "Experiment: builds into the Windows taskbar, your antivirus may take notice",
+        "noZone": "Choose a time zone below",
+        "waitingClock": "Waiting for the taskbar clock",
+        "active": "The taskbar clock shows the chosen zone's time",
+        "layoutUnsupported": "This clock is not recognised · usual time",
+        "formatUnsupported": "The clock format is not recognised · usual time",
+        "zoneUnknown": "Windows does not know this time zone · usual time",
+        "attachFailed": "Could not attach to the taskbar · usual time"
+      }
+    }
+  },
+  "components": {
+    "verge": {
+      "basic": {
+        "title": "Pengaturan Dasar Abysse",
+        "actions": {
+          "browse": "Jelajahi"
+        },
+        "trayOptions": {
+          "showMainWindow": "Tampilkan Jendela Utama",
+          "showTrayMenu": "Show Tray Menu",
+          "disable": "Nonaktifkan"
+        },
+        "fields": {
+          "language": "Bahasa",
+          "themeMode": "Mode Tema",
+          "trayClickEvent": "Acara Klik Tray",
+          "copyEnvType": "Salin Jenis Env",
+          "startPage": "Halaman Mulai",
+          "startupScript": "Skrip Startup",
+          "themeSetting": "Pengaturan Tema",
+          "layoutSetting": "Pengaturan Tata Letak",
+          "misc": "Lain-lain",
+          "hotkeySetting": "Pengaturan Pintasan"
+        }
+      },
+      "advanced": {
+        "title": "Pengaturan Lanjutan Abysse",
+        "tooltips": {
+          "backupInfo": "Mendukung file konfigurasi cadangan WebDAV",
+          "openConfDir": "Jika perangkat lunak berjalan tidak normal, CADANGKAN dan hapus semua file di folder ini lalu mulai ulang perangkat lunak",
+          "liteMode": "Tutup GUI dan biarkan hanya kernel yang berjalan",
+          "autoCheckUpdates": "After the start and every 6 hours"
+        },
+        "actions": {
+          "copyVersion": "Copy Version"
+        },
+        "notifications": {
+          "latestVersion": "Saat ini pada Versi Terbaru",
+          "versionCopied": "Version copied to clipboard",
+          "updateChecking": "Checking…",
+          "updateLatest": "You have the latest version · checked {{time}}",
+          "updateNeverChecked": "Not checked yet",
+          "updateAvailable": "Version {{version}} is available",
+          "updateReady": "Version {{version}} is downloaded and waits to be installed"
+        },
+        "fields": {
+          "backupSetting": "Pengaturan Cadangan",
+          "runtimeConfig": "Konfigurasi Runtime",
+          "openConfDir": "Buka Direktori Konfigurasi",
+          "openCoreDir": "Buka Direktori Core",
+          "openLogsDir": "Buka Direktori Log",
+          "checkUpdates": "Periksa Pembaruan",
+          "openDevTools": "Buka Alat Pengembang",
+          "liteModeSettings": "LightWeight Mode Settings",
+          "exit": "Keluar",
+          "exportDiagnostics": "Export Diagnostic Info",
+          "vergeVersion": "Versi Abysse",
+          "upstreamProject": "Based on Clash Verge Rev 2.5.9",
+          "autoCheckUpdates": "Check for updates automatically"
+        }
+      },
+      "theme": {
+        "title": "Pengaturan Tema",
+        "fields": {
+          "primaryColor": "Warna Utama",
+          "secondaryColor": "Warna Sekunder",
+          "primaryText": "Teks Utama",
+          "secondaryText": "Teks Sekunder",
+          "infoColor": "Warna Info",
+          "warningColor": "Warna Peringatan",
+          "errorColor": "Warna Kesalahan",
+          "successColor": "Warna Keberhasilan",
+          "fontFamily": "Keluarga Font",
+          "cssInjection": "Injeksi CSS"
+        },
+        "actions": {
+          "editCss": "Edit CSS"
+        },
+        "dialogs": {
+          "editCssTitle": "Edit CSS"
+        }
+      },
+      "layout": {
+        "title": "Pengaturan Tata Letak",
+        "fields": {
+          "preferSystemTitlebar": "Prefer System Titlebar",
+          "trafficGraph": "Grafik Lalu Lintas",
+          "memoryUsage": "Penggunaan Memori",
+          "proxyGroupIcon": "Ikon Grup Proksi",
+          "toastPosition": "Posisi toast",
+          "hoverNavigator": "Hover Jump Navigator",
+          "hoverNavigatorDelay": "Hover Jump Navigator Delay",
+          "navIcon": "Ikon Navigasi",
+          "collapseNavBar": "Ciutkan bilah navigasi",
+          "trayIcon": "Ikon Tray",
+          "proxyGroupsDisplayMode": "Proxy Groups Display Mode",
+          "showOutboundModesInline": "Show Outbound Modes Inline",
+          "commonTrayIcon": "Ikon Tray Umum",
+          "systemProxyTrayIcon": "Ikon Tray Proksi Sistem",
+          "tunTrayIcon": "Ikon Tray Tun",
+          "enableTrayIcon": "Enable Tray Icon",
+          "enableTraySpeed": "Aktifkan Tray Speed",
+          "pauseRenderTrafficStatsOnBlur": "Jeda render statistik lalu lintas saat jendela tidak fokus"
+        },
+        "tooltips": {
+          "hoverNavigator": "Automatically scroll to the corresponding proxy group when hovering over alphabet letters",
+          "hoverNavigatorDelay": "Delay before auto scrolling when hovering, in milliseconds"
+        },
+        "options": {
+          "icon": {
+            "monochrome": "Monokrom",
+            "colorful": "Berwarna",
+            "disable": "Nonaktifkan"
+          },
+          "toastPosition": {
+            "topLeft": "Kiri atas",
+            "topRight": "Kanan atas",
+            "bottomLeft": "Kiri bawah",
+            "bottomRight": "Kanan bawah"
+          },
+          "proxyGroupsDisplayMode": {
+            "default": "Default",
+            "inline": "Inline",
+            "disable": "Disable"
+          }
+        }
+      }
+    }
+  },
+  "modals": {
+    "clashPort": {
+      "title": "Konfigurasi Port",
+      "fields": {
+        "mixed": "Port Campuran",
+        "socks": "Port Socks",
+        "http": "Port Http(s)",
+        "redir": "Port Redir",
+        "tproxy": "Port Tproxy"
+      },
+      "actions": {
+        "random": "Port Acak"
+      },
+      "messages": {
+        "portInUse": "Port {{port}} is already in use",
+        "runningPort": "Port yang sedang digunakan: {{port}}",
+        "duplicatePort": "Listener yang diaktifkan harus menggunakan port yang berbeda",
+        "invalidPort": "Masukkan port antara 1 dan 65535",
+        "saved": "Port settings saved",
+        "saveFailed": "Failed to save port settings",
+        "automaticFallback": "Port {{oldPort}} sedang digunakan, jadi sesi ini menggunakan {{newPort}}. Pengaturan Anda tidak berubah dan {{oldPort}} akan dicoba lagi saat mulai berikutnya.",
+        "automaticFallbackFailed": "Pengalihan otomatis port proxy campuran gagal: {{error}}",
+        "portTooLow": "Port harus 1000 atau lebih tinggi",
+        "portTooHigh": "Port harus 65535 atau lebih rendah"
+      }
+    },
+    "clashCore": {
+      "variants": {
+        "release": "Versi Rilis",
+        "alpha": "Versi Alpha"
+      }
+    },
+    "liteMode": {
+      "title": "LightWeight Mode Settings",
+      "actions": {
+        "enterNow": "Enter LightWeight Mode Now"
+      },
+      "toggles": {
+        "autoEnter": "Auto Enter LightWeight Mode"
+      },
+      "tooltips": {
+        "autoEnter": "Enable to automatically activate LightWeight Mode after the window is closed for a period of time"
+      },
+      "fields": {
+        "delay": "Auto Enter LightWeight Mode Delay"
+      },
+      "messages": {
+        "autoEnterHint": "When closing the window, LightWeight Mode will be automatically activated after {{n}} minutes"
+      }
+    },
+    "backup": {
+      "title": "Pengaturan Cadangan",
+      "tabs": {
+        "local": "Local backup",
+        "webdav": "WebDAV backup"
+      },
+      "actions": {
+        "selectTarget": "Select backup target",
+        "backup": "Cadangan",
+        "export": "Export",
+        "exportBackup": "Export Backup",
+        "importBackup": "Import Backup",
+        "deleteBackup": "Hapus Cadangan",
+        "restore": "Pulihkan",
+        "restoreBackup": "Pulihkan Cadangan",
+        "viewHistory": "View history"
+      },
+      "fields": {
+        "webdavUrl": "URL Server WebDAV",
+        "username": "Nama Pengguna",
+        "info": "Backups are stored locally in the application data directory. Use the list below to restore or delete backups."
+      },
+      "messages": {
+        "webdavUrlRequired": "URL WebDAV tidak boleh kosong",
+        "invalidWebdavUrl": "Format URL WebDAV tidak valid",
+        "usernameRequired": "Nama pengguna tidak boleh kosong",
+        "passwordRequired": "Kata sandi tidak boleh kosong",
+        "webdavConfigSaved": "Konfigurasi WebDAV berhasil disimpan",
+        "webdavConfigSaveFailed": "Gagal menyimpan konfigurasi WebDAV: {{error}}",
+        "backupCreated": "Cadangan berhasil dibuat",
+        "backupFailed": "Cadangan gagal: {{error}}",
+        "localBackupCreated": "Local backup created successfully",
+        "localBackupFailed": "Local backup failed",
+        "restoreSuccess": "Pemulihan Berhasil, Aplikasi akan dimulai ulang dalam 1 detik",
+        "localBackupExported": "Local backup exported successfully",
+        "localBackupExportFailed": "Failed to export local backup",
+        "localBackupImported": "Local backup imported successfully",
+        "localBackupImportFailed": "Failed to import local backup: {{error}}",
+        "webdavRefreshSuccess": "WebDAV refresh succeeded",
+        "webdavRefreshFailed": "WebDAV refresh failed: {{error}}",
+        "confirmDelete": "Konfirmasi untuk menghapus file cadangan ini?",
+        "confirmRestore": "Konfirmasi untuk memulihkan file cadangan ini?"
+      },
+      "auto": {
+        "title": "Automatic backup",
+        "scheduleLabel": "Enable scheduled backup",
+        "scheduleHelper": "Create local backups in the background at the configured interval.",
+        "intervalLabel": "Backup frequency",
+        "changeLabel": "Backup on critical changes",
+        "changeHelper": "Automatically backup when Global Extend Config/Script changes.",
+        "options": {
+          "hours": "Every {{n}} hours",
+          "days": "Every {{n}} days"
+        }
+      },
+      "manual": {
+        "title": "Manual backup",
+        "local": "Creates a snapshot on this device, stored under the app data directory.",
+        "webdav": "Upload a snapshot to your WebDAV server once credentials are set.",
+        "configureWebdav": "Configure WebDAV"
+      },
+      "history": {
+        "title": "Backup history",
+        "summary": "{{count}} backups • latest {{recent}}",
+        "empty": "No backups available",
+        "unknownPlatform": "unknown",
+        "unknownTime": "Unknown time"
+      },
+      "webdav": {
+        "title": "WebDAV settings"
+      },
+      "table": {
+        "filename": "Nama Berkas",
+        "backupTime": "Waktu Cadangan",
+        "actions": "Tindakan",
+        "noBackups": "Tidak ada cadangan yang tersedia",
+        "rowsPerPage": "Rows per page"
+      }
+    },
+    "misc": {
+      "title": "Lain-lain",
+      "fields": {
+        "appLogLevel": "Tingkat Log Aplikasi",
+        "appLogMaxSize": "App Log Max Size",
+        "appLogMaxCount": "App Log Max Count",
+        "autoCloseConnections": "Tutup Koneksi Otomatis",
+        "autoCheckUpdate": "Periksa Pembaruan Otomatis",
+        "enableBuiltinEnhanced": "Aktifkan Peningkatan Bawaan",
+        "proxyLayoutColumns": "Kolom Tata Letak Proksi",
+        "autoLogClean": "Pembersihan Log Otomatis",
+        "autoDelayDetection": "Deteksi Latensi Otomatis",
+        "autoDelayDetectionInterval": "Interval Deteksi Latensi Otomatis",
+        "defaultLatencyTest": "Tes Latensi Default",
+        "defaultLatencyTimeout": "Waktu Habis Latensi Default"
+      },
+      "tooltips": {
+        "autoCloseConnections": "Hentikan koneksi yang sudah ada saat pemilihan grup proksi atau mode proksi berubah",
+        "enableBuiltinEnhanced": "Penanganan kompatibilitas untuk file konfigurasi",
+        "autoDelayDetection": "Secara berkala menguji latensi node saat ini di latar belakang",
+        "defaultLatencyTest": "Digunakan hanya untuk pengujian permintaan klien HTTP dan tidak akan mempengaruhi file konfigurasi"
+      },
+      "options": {
+        "proxyLayoutColumns": {
+          "auto": "Kolom Otomatis"
+        },
+        "autoLogClean": {
+          "never": "Jangan Pernah Bersihkan",
+          "retainDays": "Simpan {{n}} Hari"
+        },
+        "appLogLevel": {
+          "trace": "Trace",
+          "debug": "Debug",
+          "info": "Info",
+          "warn": "Warnings",
+          "error": "Errors",
+          "silent": "Off"
+        }
+      }
+    },
+    "update": {
+      "title": "New Version v{{version}}",
+      "actions": {
+        "goToRelease": "Pergi ke Halaman Rilis",
+        "update": "Perbarui"
+      },
+      "messages": {
+        "breakChangeError": "Versi ini adalah pembaruan besar dan tidak mendukung pembaruan dalam aplikasi. Harap hapus instalasi dan unduh serta instal versi baru secara manual",
+        "available": "Versi baru tersedia"
+      },
+      "alerts": {
+        "note": "Catatan",
+        "tip": "Tips",
+        "important": "Penting",
+        "warning": "Peringatan",
+        "caution": "Perhatian"
+      }
+    },
+    "sysproxy": {
+      "title": "Pengaturan Proksi Sistem",
+      "fieldsets": {
+        "currentStatus": "Proksi Sistem Saat Ini"
+      },
+      "fields": {
+        "enableStatus": "Status Pengaktifan:",
+        "serverAddr": "Alamat Server: ",
+        "pacUrl": "URL PAC: ",
+        "proxyHost": "Host Proksi",
+        "usePacMode": "Gunakan Mode PAC",
+        "proxyGuard": "Penjaga Proksi",
+        "guardDuration": "Durasi Penjagaan",
+        "alwaysUseDefaultBypass": "Selalu gunakan Bypass Default",
+        "enableBypassCheck": "Validasi format bypass proksi",
+        "proxyBypass": "Pengaturan Bypass Proksi: ",
+        "bypass": "Bypass: ",
+        "pacScriptContent": "Konten Skrip PAC"
+      },
+      "tooltips": {
+        "proxyGuard": "Aktifkan untuk mencegah perangkat lunak lain mengubah pengaturan proksi sistem operasi"
+      },
+      "messages": {
+        "durationTooShort": "Durasi Daemon Proksi Tidak Boleh Kurang dari 1 Detik",
+        "invalidBypass": "Format Bypass Tidak Valid",
+        "invalidProxyHost": "Format Host Proksi Tidak Valid"
+      },
+      "actions": {
+        "editPac": "Ubah PAC"
+      }
+    },
+    "tun": {
+      "title": "Mode Tun (NIC Virtual)",
+      "fields": {
+        "stack": "Tumpukan Tun",
+        "device": "Device Name",
+        "autoRoute": "Rute Otomatis",
+        "routeExcludeAddress": "Alamat Pengecualian Rute",
+        "strictRoute": "Rute Ketat",
+        "autoDetectInterface": "Deteksi Antarmuka Otomatis",
+        "dnsHijack": "Pembajakan DNS",
+        "dnsMode": "Mode DNS",
+        "mtu": "Unit Transmisi Maksimum",
+        "autoRedirect": "Auto Redirect"
+      },
+      "tooltips": {
+        "dnsHijack": "Please use , to separate multiple DNS servers",
+        "dnsMode": "Auto mempertahankan perilaku lama; hijack memerlukan Rute Ketat di Windows atau Auto Redirect di Linux",
+        "autoRedirect": "Automatically configures nftables/iptables TCP redirects"
+      },
+      "messages": {
+        "applied": "Pengaturan Diterapkan",
+        "invalidRouteExcludeAddress": "Masukkan blok CIDR yang valid",
+        "routeExcludeAddressHint": "Hanya CIDR IPv4/IPv6 yang didukung, seperti 192.168.0.0/16 atau fd00::/8",
+        "strictRouteHint": "Keeps DNS and IPv6 from going around the tunnel. IPv6 is then closed entirely, including the local address ::1.",
+        "strictRouteKillSwitch": "Off while the kill switch is on: it already keeps DNS and IPv6 inside the tunnel and leaves ::1 open. Your choice returns when protection is released."
+      }
+    },
+    "dns": {
+      "dialog": {
+        "title": "DNS Overwrite",
+        "profileScope": "Status sakelar penimpaan DNS disimpan secara terpisah untuk setiap profil dan hanya berlaku untuk profil tersebut.",
+        "warning": "If you are not familiar with these settings, please do not modify them and keep DNS Overwrite disabled"
+      },
+      "protection": {
+        "title": "Enable DNS Overwrite?",
+        "message": "This subscription contains custom DNS settings. DNS Overwrite may replace them, preventing nodes from connecting or some websites from loading. Enable it anyway?",
+        "enableAnyway": "Enable anyway",
+        "keepDisabled": "Keep disabled",
+        "autoDisabled": "DNS Overwrite was disabled to preserve the custom DNS settings in the current subscription."
+      },
+      "sections": {
+        "general": "DNS Settings",
+        "fallbackFilter": "Fallback Filter Settings",
+        "hosts": "Hosts Settings"
+      },
+      "fields": {
+        "enable": "Enable DNS",
+        "listen": "DNS Listen",
+        "enhancedMode": "Enhanced Mode",
+        "fakeIpRange": "Fake IP Range",
+        "fakeIpRange6": "Fake IP Range (IPv6)",
+        "fakeIpFilterMode": "Fake IP Filter Mode",
+        "ipv6": {
+          "label": "IPv6",
+          "description": "Enable IPv6 DNS resolution"
+        },
+        "preferH3": {
+          "label": "Prefer H3",
+          "description": "DNS DOH uses HTTP/3"
+        },
+        "respectRules": {
+          "label": "Respect Rules",
+          "description": "DNS connections follow routing rules"
+        },
+        "useHosts": {
+          "label": "Use Hosts",
+          "description": "Enable to resolve hosts through hosts file"
+        },
+        "useSystemHosts": {
+          "label": "Use System Hosts",
+          "description": "Enable to resolve hosts through system hosts file"
+        },
+        "directPolicy": {
+          "label": "Direct Nameserver Follow Policy",
+          "description": "Whether to follow nameserver policy"
+        },
+        "defaultNameserver": {
+          "label": "Default Nameserver",
+          "description": "Default DNS servers used to resolve DNS servers"
+        },
+        "nameserver": {
+          "label": "Nameserver",
+          "description": "List of DNS servers, comma separated"
+        },
+        "fallback": {
+          "label": "Fallback",
+          "description": "List of fallback DNS servers, comma separated"
+        },
+        "proxy": {
+          "label": "Proxy Server Nameserver",
+          "description": "DNS servers for proxy node domain resolution"
+        },
+        "directNameserver": {
+          "label": "Direct Nameserver",
+          "description": "DNS servers for direct exit domain resolution, supports 'system' keyword, comma separated"
+        },
+        "fakeIpFilter": {
+          "label": "Fake IP Filter",
+          "description": "Domains that skip fake IP resolution, comma separated"
+        },
+        "nameserverPolicy": {
+          "label": "Nameserver Policy",
+          "description": "Domain-specific DNS server, multiple servers separated by semicolons, format: domain=server1;server2"
+        },
+        "geoipFiltering": {
+          "label": "GeoIP Filtering",
+          "description": "Enable GeoIP filtering for fallback"
+        },
+        "geoipCode": "GeoIP Code",
+        "fallbackIpCidr": {
+          "label": "Fallback IP CIDR",
+          "description": "IP CIDRs not using fallback servers, comma separated"
+        },
+        "fallbackDomain": {
+          "label": "Fallback Domain",
+          "description": "Domains using fallback servers, comma separated"
+        },
+        "hosts": {
+          "label": "Hosts",
+          "description": "Custom domain to IP or domain mapping"
+        }
+      },
+      "messages": {
+        "saved": "DNS settings saved",
+        "configError": "DNS configuration error:"
+      },
+      "errors": {
+        "invalid": "Invalid configuration",
+        "invalidYaml": "Invalid YAML format"
+      }
+    },
+    "webUI": {
+      "actions": {
+        "openUrl": "Buka URL"
+      },
+      "title": "Antarmuka Web",
+      "messages": {
+        "supportedPlaceholders": "Dukung %host, %port, %secret",
+        "placeholderInstruction": "Ganti host, port, rahasia dengan %host, %port, %secret"
+      },
+      "errors": {
+        "clashInfoUnavailable": "Informasi koneksi core tidak tersedia",
+        "invalidServer": "Alamat server core \"{{server}}\" tidak valid",
+        "openFailed": "Gagal membuka Web UI"
+      }
+    },
+    "hotkey": {
+      "toggles": {
+        "enableGlobal": "Aktifkan Hotkey Global"
+      },
+      "title": "Pengaturan Pintasan",
+      "functions": {
+        "rule": "Mode Aturan",
+        "global": "Mode Global",
+        "openOrCloseDashboard": "Buka/Tutup Dasbor",
+        "toggleSystemProxy": "Aktifkan/Nonaktifkan Proksi Sistem",
+        "toggleTunMode": "Aktifkan/Nonaktifkan Mode Tun",
+        "entryLightweightMode": "Entry Lightweight Mode",
+        "direct": "Mode Langsung",
+        "reactivateProfiles": "Reaktivasi Profil"
+      }
+    },
+    "networkInterface": {
+      "title": "Antarmuka Jaringan",
+      "fields": {
+        "ipAddress": "Alamat IP",
+        "macAddress": "Alamat MAC"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "clash": {
+        "configUpdateFailed": "Gagal memperbarui konfigurasi core",
+        "modeUpdateFailed": "Gagal mengubah mode proxy",
+        "restartFailed": "Gagal memulai ulang core",
+        "startFailed": "Gagal memulai core",
+        "serviceCoreStopped": "Core yang dijalankan layanan berhenti secara tak terduga",
+        "stopFailed": "Gagal menghentikan core"
+      },
+      "clashService": {
+        "installFailed": "Gagal memasang layanan",
+        "uninstallFailed": "Gagal mencopot layanan",
+        "reinstallFailed": "Gagal memasang ulang layanan",
+        "repairFailed": "Gagal memperbaiki layanan",
+        "sidecarFailed": "Gagal melanjutkan dengan Sidecar",
+        "coreAlreadyRunning": "Tidak dapat memulai inti: proses inti sudah berjalan. Tutup aplikasi terkait atau hentikan proses yang tersisa, lalu coba lagi. Jika masalah berlanjut, mulai ulang komputer.",
+        "elevationDeclined": "The administrator approval was declined, so the service was left as it was.",
+        "killSwitchHeld": "The service can't be removed while blocking the internet without VPN (the kill switch) is on. Turn it off first."
+      },
+      "sysproxy": {
+        "privilegeRequired": "Tidak dapat mengatur proxy sistem: macOS menolak perubahan ini karena hak akses tidak mencukupi. Pasang layanan Abysse; jika Anda administrator, Anda juga dapat mematikan keharusan kata sandi administrator untuk pengaturan seluruh sistem di opsi lanjutan Pengaturan Sistem → Privasi & Keamanan.",
+        "directFallback": "Gagal mengatur proxy sistem; lalu lintas dikembalikan ke koneksi langsung.",
+        "guardStopped": "Penjaga proxy sistem berhenti setelah gagal beberapa kali berturut-turut. Proxy sistem tidak lagi dipertahankan secara otomatis.",
+        "sidecarWhileServiceReady": "Proxy sistem tidak dapat diatur: layanan Abysse sudah siap, tetapi inti masih berjalan sebagai Sidecar. Mulai ulang inti untuk beralih ke mode layanan.",
+        "coreNotReady": "Proxy sistem tidak dapat diaktifkan karena inti tidak berjalan. Jalankan inti (atau pasang/perbaiki layanan Abysse) lalu coba lagi.",
+        "systemCallFailed": "Proxy sistem gagal ditulis karena panggilan sistem Windows gagal. Ini biasanya sementara, coba lagi."
+      }
+    },
+    "notifications": {
+      "clash": {
+        "restartSuccess": "Core Clash Dimulai Ulang",
+        "versionUpdated": "Versi Core Diperbarui",
+        "alreadyLatestVersion": "Sudah menggunakan versi inti terbaru",
+        "changeSuccess": "Inti berhasil diubah",
+        "changeFailed": "Gagal mengubah inti",
+        "geoDataUpdated": "GeoData Diperbarui"
+      },
+      "clashService": {
+        "appDataNotOwned": "Layanan menolak memulai inti karena, di disk, folder data aplikasi tidak dimiliki oleh akun Anda (sering terjadi jika folder beranda berada di drive eksternal). Memperbaiki layanan tidak akan mengatasinya. Jalankan perintah ini di terminal, lalu mulai ulang aplikasi:",
+        "installSuccess": "Layanan Berhasil Diinstal",
+        "permissionFallback": "{{reason}} Beralih ke mode Sidecar; TUN memerlukan hak administrator. Ikuti panduan untuk memperbaiki dan menginstal ulang layanan, atau jalankan aplikasi sebagai administrator tanpa menginstal layanan.",
+        "permissionWritableReason": "Akun biasa dapat mengubah berkas inti atau folder induknya, sehingga layanan menolak menjalankan inti dengan hak istimewa.",
+        "permissionRejectedReason": "Layanan tidak dapat memastikan bahwa berkas dan folder inti aman dijalankan dengan hak istimewa.",
+        "permissionRepairGuide": "Lihat panduan perbaikan",
+        "sidecarFallback": "Layanan tidak dapat memulai inti. Beralih ke mode Sidecar; layanan masih tidak tersedia.",
+        "uninstallSuccess": "Layanan Berhasil Dicopot"
+      },
+      "updater": {
+        "withClashProxySuccess": "Update with Clash proxy successfully",
+        "withClashProxyFailed": "Update failed even with Clash proxy"
+      }
+    }
+  },
+  "statuses": {
+    "clash": {
+      "stopping": "Stopping Core...",
+      "restarting": "Restarting Core..."
+    },
+    "clashService": {
+      "installing": "Memasang Layanan...",
+      "uninstalling": "Uninstalling Service..."
+    }
+  },
+  "subscriptionUpdates": {
+    "proxyFailed": "Couldn't update through the VPN. The subscription stays as it was, and nothing was sent without the VPN.",
+    "directOnce": "Update directly",
+    "directWarning": "The subscription updates once without the VPN, and your internet provider sees where it comes from. The setting stays as it is.",
+    "directSuccess": "Direct update completed",
+    "title": "Subscription updates",
+    "enabled": "Update subscriptions and providers automatically",
+    "description": "Update subscriptions and HTTP proxy providers on a shared schedule. Subscriptions with auto-update individually disabled are skipped. Turning this off stops periodic updates, not the initial download of missing data.",
+    "interval": "Update interval",
+    "hours": "h",
+    "range": "Between 1 and 168 hours",
+    "default": "Default",
+    "halfHour": "30 minutes",
+    "oneHour": "1 hour",
+    "twoHours": "2 hours",
+    "sixHours": "6 hours",
+    "twelveHours": "12 hours",
+    "day": "24 hours",
+    "minutes": "min",
+    "inheritDescription": "Default uses the subscription's interval and each HTTP provider's own interval. A missing or zero interval disables periodic updates for that subscription or provider.",
+    "managed": "The shared interval is configured in Settings → General → Subscription updates.",
+    "disabled": "Auto-update is disabled in app settings",
+    "copyHwid": "Copy HWID",
+    "hwidUnavailable": "unavailable",
+    "route": "How subscriptions are updated",
+    "routeDescription": "Applies to all subscriptions and the servers they load.",
+    "routes": {
+      "vpnFirst": "VPN first, then directly",
+      "vpnFirstNote": "Your subscription updates even when its servers stop working.",
+      "vpnOnly": "VPN only",
+      "vpnOnlyNote": "Your internet provider can't see where the subscription comes from, but it won't update without a working server.",
+      "direct": "Direct only",
+      "directNote": "The subscription updates without the VPN, and your internet provider can see it."
+    }
+  },
+  "killSwitch": {
+    "headline": "Blokir internet tanpa VPN",
+    "summary": "Jika inti berhenti, layanan Abysse mencegah aplikasi mengakses internet secara langsung sampai VPN pulih atau Anda melepas perlindungan.",
+    "conditions": {
+      "title": "Syarat untuk mengaktifkan",
+      "service": {
+        "compatible": "Layanan Abysse mendukung perlindungan",
+        "incompatible": "Layanan Abysse yang terpasang tidak mendukung perlindungan. Pasang ulang layanan.",
+        "unavailable": "Layanan Abysse tidak merespons",
+        "statusUnavailable": "Layanan tidak melaporkan status untuk pengguna ini",
+        "unsupportedPlatform": "Perlindungan hanya tersedia di Windows"
+      },
+      "tunRequested": {
+        "on": "Mode TUN aktif",
+        "off": "Aktifkan mode TUN"
+      },
+      "tun": {
+        "ready": "TUN merutekan semua lalu lintas secara otomatis",
+        "disabled": "TUN belum aktif dalam konfigurasi yang berjalan",
+        "autoRouteRequired": "Aktifkan perutean otomatis (auto-route) di pengaturan TUN",
+        "interfaceRequired": "Adaptor TUN tidak memiliki nama dalam konfigurasi",
+        "unknown": "Konfigurasi yang berjalan belum dibaca"
+      },
+      "core": {
+        "serviceRunning": "Inti berjalan melalui layanan",
+        "serviceStopped": "Inti berhenti",
+        "sidecarRunning": "Inti berjalan tanpa layanan; perlindungan memerlukan layanan",
+        "noOwnedServiceCore": "Layanan tidak menjalankan inti untuk pengguna ini",
+        "unknown": "Status inti tidak diketahui"
+      },
+      "session": "Layanan belum mengonfirmasi sesi inti saat ini"
+    },
+    "state": {
+      "saved": "Pilihan tersimpan",
+      "savedOn": "Aktif",
+      "savedOff": "Nonaktif",
+      "lastOperation": "Operasi terakhir layanan",
+      "applied": "Pemblokiran diterapkan",
+      "released": "Pemblokiran dilepas",
+      "unknown": "Tidak ada konfirmasi",
+      "unreachable": "Tidak diketahui: tidak ada respons",
+      "reading": "Memeriksa…",
+      "applying": "Menerapkan…"
+    },
+    "evidence": "Ini adalah hal terakhir yang dikonfirmasi layanan. Abysse tidak mengukur apakah paket benar-benar lewat.",
+    "recovery": {
+      "stillApplied": "Pemblokiran masih diterapkan meskipun perlindungan atau TUN nonaktif. Lepaskan untuk memulihkan akses normal.",
+      "notConfirmed": "Perlindungan dipilih, tetapi layanan belum mengonfirmasinya. Aktifkan lagi atau lepaskan perlindungan.",
+      "pending": "Operasi perlindungan sebelumnya belum dikonfirmasi. Lepaskan perlindungan untuk menyelesaikannya."
+    },
+    "unreachable": "Abysse saat ini tidak dapat membaca status perlindungan, sehingga statusnya tidak diketahui.",
+    "release": {
+      "title": "Akses internet normal",
+      "hint": "Melepas pemblokiran. Berfungsi juga saat inti berhenti.",
+      "action": "Lepas perlindungan"
+    },
+    "errors": {
+      "enable": "Perlindungan tidak diaktifkan: {{detail}}",
+      "release": "Perlindungan tidak dilepas: {{detail}}",
+      "localNetwork": "Local network access was not changed: {{detail}}"
+    },
+    "localNetwork": {
+      "title": "Allow local network",
+      "hint": "Your router, printers, shared folders and other devices on your network stay reachable while protection is on. DNS requests to the router stay blocked so they cannot leak.",
+      "inactive": "Applies only while protection is on."
+    }
+  },
+  "orbita": {
+    "summary": "Perubahan langsung disimpan.",
+    "tabsLabel": "Bagian pengaturan",
+    "tabs": {
+      "general": "Umum",
+      "network": "Jaringan",
+      "look": "Tampilan",
+      "core": "Inti",
+      "tools": "Alat"
+    },
+    "groups": {
+      "traffic": "Cara lalu lintas mencapai Abysse",
+      "lan": "Jaringan lokal, port, dan DNS",
+      "window": "Jendela dan baki",
+      "core": "Inti",
+      "sections": "Bagian",
+      "backup": "Cadangan",
+      "files": "File",
+      "about": "Tentang",
+      "journals": "Jurnal",
+      "extra": "Lainnya"
+    },
+    "mode": {
+      "title": "Mode operasi",
+      "hint": "Aturan langganan menentukan lalu lintas mana yang melalui server dan mana yang langsung. Modul hanya bekerja dalam mode Aturan.",
+      "rule": "Aturan",
+      "global": "Semua melalui server",
+      "direct": "Langsung"
+    },
+    "tools": {
+      "proxies": {
+        "title": "Grup proxy",
+        "hint": "Grup langganan, server yang dipilih dalam grup, pemeriksaan latensi, dan pembaruan penyedia."
+      },
+      "rules": {
+        "title": "Aturan",
+        "hint": "Aturan berurutan: dari modul dahulu, lalu dari langganan. Pembaruan set aturan."
+      },
+      "unlock": {
+        "title": "Akses ke layanan",
+        "hint": "Memeriksa apakah layanan terbuka melalui server saat ini."
+      },
+      "diagnostics": {
+        "title": "Diagnostik",
+        "hint": "Status aplikasi, inti, dan layanan untuk pemecahan masalah."
+      }
+    },
+    "region": {
+      "title": "Bahasa dan wilayah",
+      "country": "Negara di globe",
+      "windows": "Pengaturan Windows",
+      "windowsHint": "Abysse hanya menampilkannya. Bahasa, wilayah, dan zona waktu diubah di pengaturan Windows.",
+      "openRegion": "Bahasa dan wilayah",
+      "openTime": "Tanggal dan waktu",
+      "uiLanguage": "Bahasa tampilan Windows",
+      "format": "Format regional",
+      "windowsCountry": "Negara atau wilayah",
+      "timeZone": "Zona waktu",
+      "auto": "Automatic — by IP",
+      "autoDetecting": "Finding where you are from your provider's address…",
+      "autoFound": "By your provider's address: {{place}}. The lookup goes directly, past the VPN.",
+      "manualHint": "Chosen by hand. Automatic puts the point where you really are.",
+      "redetect": "Find again",
+      "everyConnect": "Look up my address on every connection",
+      "everyConnectHint": "Off: the address is looked up once, after the first subscription is added. On: each time the proxy starts, directly, past the VPN.",
+      "autoNever": "Your address is looked up once, after a subscription is added; until then the globe shows no point for you.",
+      "autoFailed": "Your location could not be found, so the globe shows no point for you."
+    },
+    "planet": {
+      "title": "Planet",
+      "hint": "Tampilan Bumi di layar utama.",
+      "atlas": "Atlas",
+      "atlasHint": "Benua, samudra, dan lampu kota",
+      "night": "Jaringan malam",
+      "nightHint": "Permukaan gelap dan lampu",
+      "contour": "Kontur",
+      "contourHint": "Garis pantai dan kisi"
+    },
+    "look": {
+      "color": "Interface color",
+      "colorHint": "One hue for controls, selection and the cosmic background.",
+      "presets": "Preset colors",
+      "amethyst": "Amethyst",
+      "ice": "Ice",
+      "roseQuartz": "Rose quartz",
+      "amber": "Amber",
+      "emerald": "Emerald",
+      "cobalt": "Cobalt",
+      "lightness": "Color brightness",
+      "lightnessHint": "From a rich accent to a soft pastel.",
+      "cosmic": "Cosmic background and animations",
+      "cosmicHint": "Living space, camera flights between sections and smooth scrolling.",
+      "depth": "Space depth",
+      "depthHint": "How far the layers of space part when the mouse moves.",
+      "cursor": "Abysse cursor",
+      "cursorHint": "A rounded pointer in the theme color instead of the system one.",
+      "glass": {
+        "tune": "Fine-tune the glass",
+        "tuneHint": "Glass density, blur, highlights and refraction, in a side panel.",
+        "title": "Glass tuning",
+        "subtitle": "Changes apply across the app at once and are kept on this computer.",
+        "section": "Glass",
+        "density": "Panel density",
+        "blur": "Blur under the glass",
+        "spec": "Edge highlights",
+        "refract": "Refraction (button, server and list)",
+        "backdrop": "Background",
+        "dim": "Background dimming on tabs",
+        "copy": "Copy values",
+        "copied": "Copied",
+        "copyManual": "Copy the text and send it along with your notes.",
+        "reset": "Reset",
+        "close": "Close panel",
+        "report": "Abysse Orbita — glass"
+      },
+      "sidebar": {
+        "title": "Sidebar",
+        "hint": "Matte glass with space showing through, or the former solid column.",
+        "glass": "Glass",
+        "solid": "Solid"
+      }
+    },
+    "mainSwitch": {
+      "label": "Main button action",
+      "hint": "What the button on Home turns on. The system proxy works without the Abysse service, but only programs that follow the system proxy settings go through the VPN: games, calls and other UDP go direct. Microsoft Store apps do not go through the VPN either: turn on TUN for them."
+    }
+  },
+  "localPort": {
+    "title": "Local port {{port}}",
+    "state": {
+      "closed": "Closed",
+      "password": "With password",
+      "open": "Open",
+      "unavailable": "Not open"
+    },
+    "hint": {
+      "closed": "Nothing needs the port: with TUN the traffic goes through the tunnel, and while disconnected it goes directly. While it's closed, programs on this computer can't use it to learn the server's address.",
+      "password": "The port opens only to programs that know the password. UDP through it is off.",
+      "open": "The system proxy announces this port to every program, and Windows and macOS can't pass a password. So while it is on, the port is open without a password, but only to programs on this computer: it can't be reached from the local network.",
+      "passwordLan": "The port is open with a password to this computer and to devices on the local network. UDP through it is off.",
+      "privateNetwork": "Windows lets other devices reach it only on a network marked Private.",
+      "unavailable": "The port should be open, but nothing answers on it: the core isn't running or another program holds the port. Reconnect, or choose another port."
+    },
+    "open": {
+      "title": "Open for programs set up by hand",
+      "hint": "A browser extension, Telegram, Docker, WSL. The port opens with a password and without UDP.",
+      "unavailable": "While the system proxy is on, the port is open without a password to this computer only. Turn the system proxy off to open the port with a password, also for the local network."
+    },
+    "credentials": {
+      "title": "Login and password",
+      "show": "Show",
+      "hide": "Hide",
+      "copy": "Copy address",
+      "change": "Change password"
+    },
+    "terminalClosed": "The local port is closed. In TUN mode the terminal needs no proxy: the traffic already goes through the tunnel. To get a proxy address, open the local port in Network."
+  }
+}

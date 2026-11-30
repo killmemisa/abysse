@@ -1,0 +1,121 @@
+import {
+  Box,
+  IconButton,
+  ListItem,
+  ListItemText,
+  alpha,
+  styled,
+} from '@mui/material'
+import { useTranslation } from 'react-i18next'
+
+import { StudioIcon } from '@/components/abysse/studio-icon'
+
+interface Props {
+  type: 'prepend' | 'original' | 'delete' | 'append'
+  proxy: IProxyConfig
+  onDelete: () => void
+}
+
+export const ProxyItem = (props: Props) => {
+  const { t } = useTranslation()
+  const { type, proxy, onDelete } = props
+  const isSortable = type === 'prepend' || type === 'append'
+
+  return (
+    <ListItem
+      className="abysse-profile-entry"
+      dense
+      sx={({ palette }) => ({
+        position: 'relative',
+        background:
+          type === 'original'
+            ? palette.background.paper
+            : type === 'delete'
+              ? alpha(palette.error.main, 0.08)
+              : alpha(palette.primary.main, 0.08),
+        border: `1px solid ${type === 'delete' ? alpha(palette.error.main, 0.3) : palette.divider}`,
+        height: '100%',
+        borderRadius: '9px',
+      })}
+    >
+      <ListItemText
+        data-sortable-handle
+        sx={{ cursor: isSortable ? 'move' : undefined }}
+        primary={
+          <StyledPrimary
+            title={proxy.name}
+            sx={{ textDecoration: type === 'delete' ? 'line-through' : '' }}
+          >
+            {proxy.name}
+          </StyledPrimary>
+        }
+        secondary={
+          <ListItemTextChild
+            sx={{
+              overflow: 'hidden',
+              display: 'flex',
+              alignItems: 'center',
+              pt: '2px',
+            }}
+          >
+            <Box sx={{ marginTop: '2px' }}>
+              <StyledTypeBox>{proxy.type}</StyledTypeBox>
+            </Box>
+          </ListItemTextChild>
+        }
+        slotProps={{
+          secondary: {
+            sx: {
+              display: 'flex',
+              alignItems: 'center',
+              color: 'text.secondary',
+            },
+          },
+        }}
+      />
+      <IconButton
+        onClick={onDelete}
+        title={t(
+          type === 'delete'
+            ? 'profiles.components.editor.restore'
+            : 'shared.actions.delete',
+        )}
+        aria-label={t(
+          type === 'delete'
+            ? 'profiles.components.editor.restore'
+            : 'shared.actions.delete',
+        )}
+      >
+        {type === 'delete' ? (
+          <StudioIcon name="undo" />
+        ) : (
+          <StudioIcon name="trash" />
+        )}
+      </IconButton>
+    </ListItem>
+  )
+}
+
+const StyledPrimary = styled('div')`
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`
+
+const ListItemTextChild = styled('span')`
+  display: block;
+`
+
+const StyledTypeBox = styled(ListItemTextChild)(({ theme }) => ({
+  display: 'inline-block',
+  border: `1px solid ${theme.palette.divider}`,
+  borderColor: alpha(theme.palette.primary.main, 0.5),
+  color: alpha(theme.palette.primary.main, 0.8),
+  borderRadius: '9px',
+  fontSize: 11,
+  padding: '0 4px',
+  lineHeight: 1.5,
+}))

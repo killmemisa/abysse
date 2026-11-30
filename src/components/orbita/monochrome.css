@@ -1,0 +1,1066 @@
+/* Monochrome, the second interface style: white light is the only accent over
+   graphite and cold greys, the glass is frosted with a thin white edge, and the
+   light variant is a high-key white haze with graphite text. Every rule hangs
+   off [data-abysse-style="monochrome"] on the root, so the standard style is
+   left as it is; the scene's monochrome look is the engine's (setTone). */
+
+:root[data-abysse-style="monochrome"] {
+  /* MUI's portals (menus, tooltips, dialogs) read these in mui-theme.ts. */
+  --mui-ink: #f1f2f5;
+  --mui-ink-2: #b2b6bf;
+  --mui-ink-3: #a3a8b2;
+  --mui-ink-4: #9498a2;
+  --mui-ink-btn: #d3d6dd;
+  --mui-line: rgb(228 232 242 / 0.08);
+  --mui-line-2: rgb(228 232 242 / 0.14);
+  --mui-bad: #e2a3ab;
+  --mui-bad-a: rgb(226 163 171 / 0.15);
+  --mui-ok: #ffffff;
+  --mui-warn: #e7c8c3;
+  --mui-accent-hi: #ffffff;
+  --mui-accent-ink: #121317;
+  --mui-pop: linear-gradient(
+    180deg,
+    rgb(29 30 35 / 0.93),
+    rgb(12 12 15 / 0.95)
+  );
+  --mui-sheet: linear-gradient(
+    180deg,
+    rgb(29 30 35 / 0.94),
+    rgb(12 12 15 / 0.96)
+  );
+  --mui-tip: linear-gradient(
+    180deg,
+    rgb(36 37 43 / 0.94),
+    rgb(18 18 22 / 0.96)
+  );
+  --mui-tip-arrow: rgb(32 33 38);
+  --mui-solid: #17181c;
+  --mui-raised: #1e1f24;
+  --mui-edge: #2a2b31;
+  --mui-backdrop: rgb(4 4 6 / 0.6);
+  --mui-thumb: #c9ccd3;
+  --mui-thumb-on: #16171b;
+  --mui-ok-edge: #4a4d55;
+  --mui-ok-icon: #ffffff;
+  --mui-bad-edge: #5e4447;
+  --mui-bad-icon: #e2a3ab;
+  --mui-warn-edge: #5a4c4a;
+  --mui-warn-icon: #e7c8c3;
+}
+
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] {
+  --mui-ink: #1b1c21;
+  --mui-ink-2: #464952;
+  --mui-ink-3: #4f535b;
+  --mui-ink-4: #585c64;
+  --mui-ink-btn: #2e3037;
+  --mui-line: rgb(24 26 32 / 0.1);
+  --mui-line-2: rgb(24 26 32 / 0.16);
+  --mui-surface: rgb(255 255 255 / 0.4);
+  --mui-surface-2: rgb(255 255 255 / 0.6);
+  --mui-bad: #94404c;
+  --mui-bad-a: rgb(148 64 76 / 0.1);
+  --mui-ok: #0f1013;
+  --mui-warn: #85574f;
+  --mui-accent-hi: #0f1013;
+  --mui-accent-ink: #ffffff;
+  --mui-pop: linear-gradient(
+    180deg,
+    rgb(250 251 252 / 0.94),
+    rgb(236 238 242 / 0.96)
+  );
+  --mui-pop-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 30px 70px -30px rgb(20 22 28 / 0.35);
+  --mui-sheet: linear-gradient(
+    180deg,
+    rgb(250 251 252 / 0.96),
+    rgb(236 238 242 / 0.97)
+  );
+  --mui-sheet-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 40px 100px -20px rgb(20 22 28 / 0.4);
+  --mui-tip: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.97),
+    rgb(240 242 245 / 0.97)
+  );
+  --mui-tip-arrow: rgb(250 251 252);
+  --mui-solid: #ffffff;
+  --mui-raised: #f4f5f7;
+  --mui-edge: #d7dae0;
+  --mui-backdrop: rgb(225 228 233 / 0.55);
+  --mui-hover: rgb(20 22 28 / 0.06);
+  --mui-hover-2: rgb(20 22 28 / 0.06);
+  --mui-field: rgb(255 255 255 / 0.7);
+  --mui-field-hover: rgb(255 255 255 / 0.9);
+  --mui-thumb: #ffffff;
+  --mui-thumb-on: #ffffff;
+  --mui-track: rgb(20 22 28 / 0.14);
+  --mui-ok-edge: #c4c7ce;
+  --mui-ok-icon: #1b1c21;
+  --mui-bad-edge: #e0c3c7;
+  --mui-bad-icon: #94404c;
+  --mui-warn-edge: #e2d0cc;
+  --mui-warn-icon: #85574f;
+}
+
+/* ---------- tokens of every Orbita scope ---------- */
+:root[data-abysse-style="monochrome"]
+:is(.orbita, .orbita-modules, .orbita-profiles, .MuiPaper-root.orbita-pop) {
+  --hue: 222;
+  --sat: 9%;
+  --light: 94%;
+  --accent: #eceef3;
+  --accent-hi: #ffffff;
+  --accent-deep: #8f949e;
+  --accent-ink: #121317;
+  --a04: rgb(236 238 243 / 0.04);
+  --a08: rgb(236 238 243 / 0.08);
+  --a12: rgb(236 238 243 / 0.12);
+  --a18: rgb(236 238 243 / 0.18);
+  --a26: rgb(236 238 243 / 0.26);
+  --a40: rgb(236 238 243 / 0.4);
+  --a60: rgb(236 238 243 / 0.6);
+  --ink: #f1f2f5;
+  --ink-2: #b2b6bf;
+  /* the two fainter inks are light enough to read on the glass at its lightest */
+  --ink-3: #a9aeb8;
+  --ink-4: #a0a5af;
+  /* The glass (see «glass» below): how it passes what lies behind it (and how the home screen's
+     two panels do where the tone curve cannot work), the breath of white in it, and the base the
+     density setting adds under it (none at the default density). */
+  --mono-glass-map: saturate(1.5) contrast(0.55) brightness(0.5);
+  --mono-glass-deep: saturate(1.3) contrast(0.2) brightness(0.36);
+  --mono-glass-milk: 0;
+  --mono-glass-base: calc(max(0, var(--glass-k) - 0.3) * 0.5);
+  /* Success is brighter white light; a problem keeps one muted rose. */
+  --ok: #ffffff;
+  --ok-a: rgb(255 255 255 / 0.14);
+  --warn: #e7c8c3;
+  --warn-a: rgb(231 200 195 / 0.14);
+  --bad: #e2a3ab;
+  --bad-a: rgb(226 163 171 / 0.15);
+  --line: rgb(228 232 242 / 0.08);
+  --line-2: rgb(228 232 242 / 0.14);
+}
+
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  :is(.orbita, .orbita-modules, .orbita-profiles, .MuiPaper-root.orbita-pop) {
+  --light: 18%;
+  --accent: #25272d;
+  --accent-hi: #0f1013;
+  --accent-deep: #555a64;
+  --accent-ink: #ffffff;
+  --a04: rgb(37 39 45 / 0.04);
+  --a08: rgb(37 39 45 / 0.07);
+  --a12: rgb(37 39 45 / 0.1);
+  --a18: rgb(37 39 45 / 0.15);
+  --a26: rgb(37 39 45 / 0.22);
+  --a40: rgb(37 39 45 / 0.36);
+  --a60: rgb(37 39 45 / 0.55);
+  --ink: #1b1c21;
+  --ink-2: #464952;
+  --ink-3: #4f535b;
+  --ink-4: #585c64;
+  --mono-glass-map: saturate(1.2) contrast(0.35);
+  --mono-glass-deep: saturate(1.2) contrast(0.35);
+  --mono-glass-base: max(0.72, calc(0.62 * var(--glass-k) + 0.54));
+  --ok: #0f1013;
+  --ok-a: rgb(15 16 19 / 0.08);
+  --warn: #85574f;
+  --warn-a: rgb(133 87 79 / 0.1);
+  --bad: #94404c;
+  --bad-a: rgb(148 64 76 / 0.1);
+  --line: rgb(24 26 32 / 0.1);
+  --line-2: rgb(24 26 32 / 0.16);
+  --surface: rgb(255 255 255 / 0.32);
+  --surface-2: rgb(255 255 255 / 0.5);
+  color-scheme: light;
+}
+
+/* A select outside .orbita (in a dialog) falls back to the theme hue at full
+   saturation; here it takes the neutral accent instead. */
+:root[data-abysse-style="monochrome"] .orbita-select {
+  --os-accent: 222 9% 94%;
+  --os-accent-hi: var(--accent-hi, #ffffff);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita-select {
+  --os-accent: 222 9% 18%;
+  --os-accent-hi: var(--accent-hi, #0f1013);
+}
+
+/* ---------- glass ---------- */
+/* Every panel over the scene is one glass, the connect button's (y2k.css): a dark clear crystal.
+   It passes the scene's own colour, and it is lit itself: a streak of light across its corner, a
+   sheen of colour beside it, a thin film of colour along its edges, the accent's light gathered
+   at its foot and a soft light round it, inside the same chrome bezel. A panel carries text, and
+   it may lie over the lit side of the planet, which is nearly white: the glass holds what is
+   bright behind it under the tone its text can stand on. The glass density setting adds a dark
+   base under the glass and cannot make it clearer than this. The light variant is a white glass
+   with graphite on it. */
+:root[data-abysse-style="monochrome"]
+  :is(.orbita, .orbita-modules, .orbita-profiles)
+  .glass,
+:root[data-abysse-style="monochrome"] .orbita .server-card {
+  background:
+    var(--y2k-streak),
+    var(--y2k-sheen),
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.09), transparent 60%),
+    radial-gradient(
+      110% 46% at 50% 114%,
+      var(--mono-accent-soft, rgb(191 163 255 / 0.26)),
+      transparent 76%
+    ),
+    linear-gradient(
+      rgb(255 255 255 / var(--mono-glass-milk)),
+      rgb(255 255 255 / var(--mono-glass-milk))
+    ),
+    linear-gradient(
+      rgb(10 10 14 / var(--mono-glass-base)),
+      rgb(10 10 14 / var(--mono-glass-base))
+    );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--mono-glass-map);
+  backdrop-filter: blur(var(--glass-blur)) var(--mono-glass-map);
+  box-shadow:
+    inset 1.5px 2.5px 1.5px -1px rgb(255 255 255 / calc(1.2 * var(--spec))),
+    inset -1.5px -2.5px 2px -1px rgb(255 255 255 / calc(0.4 * var(--spec))),
+    inset 16px 0 22px -15px rgb(255 190 240 / 0.3),
+    inset -16px 0 22px -15px rgb(170 255 235 / 0.22),
+    inset 0 16px 22px -15px rgb(190 210 255 / 0.36),
+    inset 0 -16px 26px -15px var(--mono-accent-soft, rgb(191 163 255 / 0.26)),
+    0 26px 44px -24px rgb(0 0 0 / 0.9),
+    0 0 34px -12px var(--mono-accent-soft, rgb(191 163 255 / 0.26));
+}
+/* The home screen's two panels are the button's glass most closely. Their rim bends the scene as
+   the button's does and nothing frosts them, so that stars show through. Nothing dims the scene
+   there either, and the planet's lit side may lie right behind them. The tone curves of
+   #mono-glass-tone (glass-tone.tsx) pass the scene: the dark of the sky as it is, and everything
+   bright levelled out in the accent's own colour, so that the planet's light glows through the
+   glass in the accent, never grey, and stays under the tone the text can stand on. Their fainter
+   lines take the stronger inks, and every line a soft shade of its own. */
+:root[data-abysse-style="monochrome"] .orbita .picker {
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.05)) url(#picker-refract)
+    saturate(1.5) url(#mono-glass-tone);
+}
+:root[data-abysse-style="monochrome"] .orbita .server-card {
+  backdrop-filter: url(#card-refract) blur(calc(var(--glass-blur) * 0.04))
+    saturate(1.5) url(#mono-glass-tone);
+}
+:root[data-abysse-style="monochrome"] .orbita :is(.picker, .server-card) {
+  --ink-2: #cdd0d6;
+  --ink-3: #c8cbd2;
+  --ink-4: #c2c5cd;
+  text-shadow: 0 1px 2px rgb(4 2 12 / 0.55);
+}
+:root[data-abysse-style="monochrome"] .orbita .picker {
+  background:
+    var(--y2k-streak),
+    var(--y2k-sheen),
+    linear-gradient(
+      128deg,
+      rgb(255 255 255 / 0) 38%,
+      rgb(255 255 255 / 0.07) 46%,
+      rgb(255 255 255 / 0.1) 52%,
+      rgb(255 255 255 / 0.02) 60%,
+      rgb(255 255 255 / 0) 66%
+    ),
+    radial-gradient(120% 55% at 0% 0%, rgb(255 255 255 / 0.14), transparent 60%),
+    radial-gradient(
+      110% 40% at 50% 112%,
+      var(--mono-accent-glow, rgb(191 163 255 / 0.6)),
+      var(--mono-accent-faint, rgb(191 163 255 / 0.12)) 55%,
+      transparent 78%
+    );
+  box-shadow:
+    inset 2px 3px 2px -1px rgb(255 255 255 / calc(1.4 * var(--spec))),
+    inset -1.5px -2.5px 2px -1px rgb(255 255 255 / calc(0.5 * var(--spec))),
+    inset 20px 0 26px -16px rgb(255 190 240 / 0.42),
+    inset -20px 0 26px -16px rgb(170 255 235 / 0.32),
+    inset 0 20px 26px -16px rgb(190 210 255 / 0.5),
+    inset 0 -20px 30px -16px var(--mono-accent-glow, rgb(191 163 255 / 0.6)),
+    0 40px 70px -30px rgb(0 0 0 / 0.9),
+    0 0 46px -10px var(--mono-accent-glow, rgb(191 163 255 / 0.6));
+}
+:root[data-abysse-style="monochrome"] .orbita .server-card {
+  background:
+    linear-gradient(
+      112deg,
+      rgb(255 255 255 / 0) 4%,
+      rgb(255 255 255 / 0.24) 7%,
+      rgb(255 255 255 / 0.05) 12%,
+      rgb(255 255 255 / 0) 18%
+    ),
+    var(--y2k-sheen),
+    radial-gradient(90% 160% at 4% -40%, rgb(255 255 255 / 0.2), transparent 62%),
+    radial-gradient(
+      76% 140% at 50% 165%,
+      var(--mono-accent-glow, rgb(191 163 255 / 0.6)),
+      transparent 72%
+    );
+  box-shadow:
+    inset 1.5px 2.5px 1.5px -1px rgb(255 255 255 / calc(1.4 * var(--spec))),
+    inset -1.5px -2.5px 2px -1px rgb(255 255 255 / calc(0.5 * var(--spec))),
+    inset 11px 0 14px -9px rgb(255 190 240 / 0.42),
+    inset -11px 0 14px -9px rgb(170 255 235 / 0.34),
+    inset 0 11px 14px -9px rgb(190 210 255 / 0.48),
+    inset 0 -11px 16px -9px var(--mono-accent-glow, rgb(191 163 255 / 0.6)),
+    0 26px 44px -24px rgb(0 0 0 / 0.9),
+    0 0 30px -8px var(--mono-accent-glow, rgb(191 163 255 / 0.6));
+}
+/* In the list a row under the pointer is lit a little, and the chosen row is lit from inside: the
+   accent with a sheen of colour over it. */
+:root[data-abysse-style="monochrome"] .orbita .picker .srow:hover,
+:root[data-abysse-style="monochrome"] .orbita .picker .srow.is-focus {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
+}
+:root[data-abysse-style="monochrome"] .orbita .picker .srow.is-selected {
+  background:
+    linear-gradient(
+      118deg,
+      rgb(255 255 255 / 0) 10%,
+      rgb(206 222 255 / 0.22) 34%,
+      rgb(255 214 248 / 0.18) 54%,
+      rgb(206 255 242 / 0.14) 72%,
+      rgb(255 255 255 / 0) 92%
+    ),
+    linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03) 50%),
+    linear-gradient(
+      90deg,
+      var(--mono-accent-soft, rgb(191 163 255 / 0.26)),
+      var(--mono-accent-faint, rgb(191 163 255 / 0.12))
+    );
+  box-shadow:
+    inset 0 0 0 1px var(--mono-accent-glow, rgb(191 163 255 / 0.6)),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 18px -6px var(--mono-accent-glow, rgb(191 163 255 / 0.6));
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .picker {
+  backdrop-filter: blur(var(--glass-blur)) url(#picker-refract)
+    var(--mono-glass-map);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .server-card {
+  backdrop-filter: url(#card-refract) blur(calc(var(--glass-blur) * 0.2))
+    var(--mono-glass-map);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita :is(.picker, .server-card) {
+  --ink-2: #464952;
+  --ink-3: #4f535b;
+  --ink-4: #585c64;
+  text-shadow: none;
+}
+/* WebKit draws no backdrop at all through url(): there the two are frosted, without the bend and
+   without the curve (as in orbita-mockup.css), and dimmed evenly instead. */
+@supports (-webkit-backdrop-filter: none) {
+  :root[data-abysse-style="monochrome"] .orbita .picker,
+  :root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .picker {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) var(--mono-glass-deep);
+    backdrop-filter: blur(var(--glass-blur)) var(--mono-glass-deep);
+  }
+  :root[data-abysse-style="monochrome"] .orbita .server-card,
+  :root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .server-card {
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.25))
+      var(--mono-glass-deep);
+    backdrop-filter: blur(calc(var(--glass-blur) * 0.25))
+      var(--mono-glass-deep);
+  }
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .picker .srow:hover,
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .picker .srow.is-focus {
+  background: rgb(255 255 255 / 0.5);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .picker .srow.is-selected {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.6));
+  box-shadow:
+    inset 0 0 0 1px var(--mono-accent-soft, rgb(20 22 28 / 0.14)),
+    0 1px 0 rgb(255 255 255 / 0.6);
+}
+/* The labels on the globe stand on the planet itself: the same glass a shade deeper, or white. */
+:root[data-abysse-style="monochrome"] .orbita .glabel {
+  background: rgb(12 8 26 / 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5) brightness(0.4);
+  backdrop-filter: blur(10px) saturate(1.5) brightness(0.4);
+  box-shadow:
+    inset 0 0 0 1px var(--mono-accent-soft, rgb(191 163 255 / 0.26)),
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 20px -8px rgb(0 0 0 / 0.8);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .glabel {
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 0 1px rgb(24 26 32 / 0.16),
+    0 8px 20px -10px rgb(20 22 28 / 0.4);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .orbita .glabel-hover {
+  background: rgb(255 255 255 / 0.92);
+}
+/* A plain tag on a row, and a button that is off: both keep enough of their ink. */
+:root[data-abysse-style="monochrome"] :is(.orbita, .orbita-modules, .orbita-profiles) .chip:not([class*="chip-"]) {
+  color: var(--ink);
+}
+:root[data-abysse-style="monochrome"] :is(.orbita, .orbita-modules, .orbita-profiles) button:disabled {
+  opacity: 0.72;
+}
+:root[data-abysse-style="monochrome"] :is(.orbita, .orbita-modules, .orbita-profiles) .btn:disabled:not(.btn-primary, .btn-ok) {
+  opacity: 1;
+  color: var(--ink-4);
+}
+/* (the same for a button in a dialog or a menu, which stands outside those scopes) */
+:root[data-abysse-style="monochrome"] :is(.MuiButton-root, .MuiIconButton-root).Mui-disabled {
+  opacity: 1;
+  color: var(--mui-ink-4);
+}
+/* The home screen's column stands on the scene itself, next to the planet's lit rim: its small
+   lines take the stronger inks. */
+:root[data-abysse-style="monochrome"] .orbita .home-col :is(.status-timer, .orb-label, .quota-row strong) {
+  color: var(--ink);
+}
+:root[data-abysse-style="monochrome"] .orbita .home-col :is(.speed-copy > small, .quota-row, .quota-foot, .status-note, .route-note, .mode-note) {
+  color: var(--ink-2);
+}
+/* On the tabs the scene behind the pages is dimmed; in monochrome never by less than this, so that
+   a heading or a line that stands on the scene itself keeps its contrast too. */
+:root[data-abysse-style="monochrome"] .orbita .scene-dim {
+  background: linear-gradient(
+    180deg,
+    rgb(5 5 8 / max(0.8, calc(var(--dim) * 1.06))),
+    rgb(5 5 8 / max(0.78, calc(var(--dim) * 0.88)))
+  );
+}
+:root[data-abysse-style="monochrome"]
+  :is(
+    .orbita .drawer,
+    .orbita .toast,
+    .orbita .sheet,
+    .orbita-modules .sheet,
+    .orbita-modules .rt-menu,
+    .orbita-select-pop,
+    .MuiPaper-root.orbita-pop,
+    .glass-tuner-host .glass-tuner
+  ) {
+  background:
+    var(--y2k-streak),
+    var(--y2k-sheen),
+    radial-gradient(
+      110% 46% at 50% 114%,
+      var(--mono-accent-soft, rgb(191 163 255 / 0.26)),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mono-accent-deep, #9b70ff) 13%, rgb(27 27 34 / 0.93)),
+      color-mix(in srgb, var(--mono-accent-deep, #9b70ff) 7%, rgb(11 11 15 / 0.95))
+    );
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  :is(.orbita, .orbita-modules, .orbita-profiles)
+  .glass {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.86) 0,
+    rgb(255 255 255 / var(--mono-glass-base)) 40%,
+    rgb(240 242 246 / var(--mono-glass-base)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 30px 70px -34px rgb(20 22 28 / 0.3);
+}
+/* On the tabs the scene behind the pages is dimmed (above) and nothing in it is bright. There the
+   glass passes it nearly as the button passes the sky, with a breath of white, and the planet
+   glows through the panels; a little dimmer than the button, so the fainter inks still read over
+   the planet's lit side. */
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .orbita
+  .window:not([data-page="home"])
+  .glass {
+  --mono-glass-map: saturate(1.3) brightness(0.84);
+  --mono-glass-milk: 0.05;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  :is(
+    .orbita .drawer,
+    .orbita .toast,
+    .orbita .sheet,
+    .orbita-modules .sheet,
+    .orbita-modules .rt-menu,
+    .orbita-select-pop,
+    .MuiPaper-root.orbita-pop,
+    .glass-tuner-host .glass-tuner
+  ) {
+  background: linear-gradient(
+    180deg,
+    rgb(250 251 252 / 0.95),
+    rgb(236 238 242 / 0.96)
+  );
+}
+
+/* ---------- controls ---------- */
+:root[data-abysse-style="monochrome"] .orbita .btn-ok {
+  color: #111216;
+}
+:root[data-abysse-style="monochrome"] .orbita .btn-ok:hover:not(:disabled) {
+  background: #e6e8ed;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .btn-ok {
+  color: #ffffff;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .btn-ok:hover:not(:disabled) {
+  background: #2d3036;
+}
+:root[data-abysse-style="monochrome"] .orbita .app[data-phase="on"] .status {
+  text-shadow: 0 0 14px rgb(255 255 255 / 0.38);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .app[data-phase="on"]
+  .status {
+  text-shadow: none;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .app[data-phase="on"]
+  .status-dot {
+  box-shadow: 0 0 0 3px rgb(15 16 19 / 0.12);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  :is(.icon-btn, .srow-link):hover:not(:disabled) {
+  background: rgb(20 22 28 / 0.05);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .f-input {
+  background: rgb(255 255 255 / 0.6);
+}
+/* (the field of the subscription link is a field of the same white: its own fill is a dark one) */
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita-profiles
+  .import-field {
+  background: rgb(255 255 255 / 0.6);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita-profiles
+  .import-field:focus-within {
+  background: rgb(255 255 255 / 0.8);
+}
+
+/* The connect button's light, white instead of the hue's. */
+:root[data-abysse-style="monochrome"] .orbita .orb-caustic {
+  background: radial-gradient(
+    closest-side,
+    transparent 72%,
+    rgb(255 255 255 / calc((0.08 + 0.2 * var(--p)) * var(--spec))) 91%,
+    transparent 99%
+  );
+}
+:root[data-abysse-style="monochrome"]
+  .orbita
+  .orb[data-variant="ring"]
+  .orb-arc
+  i {
+  background: conic-gradient(
+    var(--a18) 0deg,
+    var(--a40) calc(var(--p) * 300deg),
+    var(--a60) calc(var(--p) * 360deg - 4deg),
+    rgb(255 255 255 / 0.9) calc(var(--p) * 360deg - 0.6deg),
+    transparent calc(var(--p) * 360deg)
+  );
+}
+:root[data-abysse-style="monochrome"] .orbita .orb-scan i {
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 230deg,
+    rgb(255 255 255 / 0.12) 290deg,
+    rgb(255 255 255 / 0.6) 345deg,
+    #fff 358deg,
+    transparent 360deg
+  );
+}
+
+/* ---------- the scene's layers ---------- */
+:root[data-abysse-style="monochrome"] .orbita .space-fallback {
+  background:
+    radial-gradient(
+      circle at 72% 52%,
+      rgb(150 154 164 / 0.45) 0,
+      rgb(40 42 48 / 0.5) 22%,
+      transparent 34%
+    ),
+    #040405;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .space-fallback {
+  background:
+    radial-gradient(circle at 72% 52%, #ffffff 0, #e7e9ed 30%, transparent 60%),
+    #dcdfe4;
+}
+/* At night the veil that keeps the home column readable lies under the column's lower half and is
+   clear in the corners, where bright smoke hangs: above the wordmark and below the last rows. The
+   column's own shadow holds the wordmark and its status line, and the last rows a shadow of their own. */
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"]) .orbita .scene-veil {
+  background: radial-gradient(
+    36% 48% at 22% 72%,
+    rgb(4 4 8 / 0.42) 0,
+    rgb(4 4 8 / 0.26) 55%,
+    rgb(4 4 8 / 0) 100%
+  );
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .scene-veil {
+  background: linear-gradient(
+    90deg,
+    rgb(238 240 244 / 0.5) 0,
+    rgb(238 240 244 / 0) 34%
+  );
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .scene-dim {
+  background: linear-gradient(
+    180deg,
+    rgb(240 242 245 / max(0.64, calc(var(--dim) * 1.1))),
+    rgb(234 236 240 / max(0.6, calc(var(--dim) * 0.95)))
+  );
+}
+
+/* Soft beams from above and a fine film grain. Both are still images: they add
+   nothing to draw once the window is painted. */
+:root[data-abysse-style="monochrome"] .orbita .scene-veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 162deg at 66% -22%,
+    transparent 0deg,
+    rgb(255 255 255 / 0.05) 6deg,
+    transparent 12deg,
+    transparent 15deg,
+    rgb(255 255 255 / 0.032) 19deg,
+    transparent 24deg,
+    transparent 28deg,
+    rgb(255 255 255 / 0.055) 32deg,
+    transparent 38deg,
+    transparent 360deg
+  );
+  filter: blur(7px);
+  -webkit-mask: linear-gradient(180deg, #000, transparent 74%);
+  mask: linear-gradient(180deg, #000, transparent 74%);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .scene-veil::before {
+  content: none;
+}
+:root[data-abysse-style="monochrome"] .orbita .scene-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--side-w));
+  pointer-events: none;
+  opacity: 0.32;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")
+    0 0 / 180px 180px;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .scene-veil::after {
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.12 1.5 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ---------- the shell: sidebar and window ---------- */
+:root[data-abysse-style="monochrome"] .abysse-shell {
+  --abysse-text: #f1f2f5;
+  --abysse-muted: #a6aab3;
+  --abysse-faint: #737781;
+  --abysse-accent: #eceef3;
+  --abysse-edge: rgb(228 232 242 / 0.16);
+  background: #050607;
+}
+:root[data-abysse-style="monochrome"] .abysse-brand-symbol {
+  filter: drop-shadow(0 0 12px rgb(255 255 255 / 0.22));
+}
+/* (the sidebar's glass may glow behind its words: its fainter lines take lighter inks) */
+:root[data-abysse-style="monochrome"]
+  :is(.abysse-brand small, .abysse-nav-heading, .abysse-version) {
+  color: #c6c9d1;
+}
+:root[data-abysse-style="monochrome"] .abysse-nav-item {
+  color: #d3d6dd;
+}
+:root[data-abysse-style="monochrome"] .abysse-nav-item:hover {
+  color: #ffffff;
+}
+:root[data-abysse-style="monochrome"] .abysse-nav-item.is-active {
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.07);
+  border-color: rgb(255 255 255 / 0.16);
+}
+:root[data-abysse-style="monochrome"] .abysse-nav-item.is-active::before {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgb(255 255 255 / 0.7);
+}
+
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"] .abysse-shell {
+  --abysse-text: #1b1c21;
+  --abysse-muted: #4b4e57;
+  --abysse-faint: #585c64;
+  --abysse-accent: #25272d;
+  --abysse-edge: rgb(24 26 32 / 0.14);
+  background: #e9ebef;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 80%),
+    rgb(244 246 249 / 84%)
+  );
+  box-shadow:
+    inset -1px 0 0 rgb(20 22 28 / 8%),
+    18px 0 50px -30px rgb(20 22 28 / 25%);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-brand-symbol {
+  filter: none;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  :is(.abysse-brand small, .abysse-nav-heading, .abysse-version) {
+  color: #4f535b;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-version {
+  border-top-color: rgb(20 22 28 / 0.1);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-nav-item {
+  color: #43464f;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-nav-item:hover {
+  color: #0f1013;
+  background: rgb(20 22 28 / 5%);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-nav-item.is-active {
+  color: #0f1013;
+  background: rgb(255 255 255 / 0.62);
+  border-color: rgb(20 22 28 / 0.14);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-nav-item.is-active::before {
+  background: #1b1c21;
+  box-shadow: none;
+}
+
+/* The sidebar's own text colour and the app mark: the mark keeps its shape and
+   loses its hue, on a graphite tile in both variants. */
+:root[data-abysse-style="monochrome"] .abysse-sidebar {
+  color: #f1f2f5;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-sidebar {
+  color: #1b1c21;
+}
+:root[data-abysse-style="monochrome"] .abysse-brand-symbol {
+  background: #141518;
+}
+:root[data-abysse-style="monochrome"] .abysse-brand-symbol img {
+  filter: grayscale(1) brightness(1.12);
+}
+
+/* Window controls over the scene. */
+:root[data-abysse-style="monochrome"] .abysse-window-controls {
+  background: rgb(8 9 11 / 0.34);
+}
+:root[data-abysse-style="monochrome"] .abysse-window-controls button {
+  color: #b2b6bf;
+}
+:root[data-abysse-style="monochrome"]
+  .abysse-window-controls
+  button:hover:not(:last-child) {
+  color: #f1f2f5;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-window-controls {
+  background: rgb(255 255 255 / 0.55);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-window-controls
+  button {
+  color: #4a4d56;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-window-controls
+  button:hover:not(:last-child) {
+  background: rgb(20 22 28 / 0.07);
+  color: #0f1013;
+}
+
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  .orb-glyph {
+  stroke: rgb(27 28 33 / 0.8);
+  filter: none;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita
+  :is(
+    .orb:hover:not(:disabled),
+    .orb[data-state="connecting"],
+    .orb[data-state="on"]
+  )
+  .orb-glyph {
+  stroke: #0f1013;
+  filter: none;
+}
+
+/* Fields and plates drawn on a dark tint read heavy on white glass. */
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  :is(.orbita, .orbita-modules)
+  :is(.segmented, .search) {
+  background: rgb(255 255 255 / 0.5);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .orbita-modules
+  .rt-dest {
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* Service marks keep their shapes and a trace of their colour. */
+:root[data-abysse-style="monochrome"] .orbita-modules .svc-mark {
+  filter: saturate(0.35);
+}
+
+/* The sidebar's offered update. */
+:root[data-abysse-style="monochrome"] .abysse-update {
+  border-color: rgb(255 255 255 / 0.16);
+  color: #f1f2f5;
+  background: rgb(255 255 255 / 0.05);
+}
+:root[data-abysse-style="monochrome"] .abysse-update:hover {
+  border-color: rgb(255 255 255 / 0.26);
+  background: rgb(255 255 255 / 0.08);
+}
+:root[data-abysse-style="monochrome"] .abysse-update[data-failed] small {
+  color: #e2a3ab;
+}
+:root[data-abysse-style="monochrome"] .abysse-update-track {
+  background: rgb(255 255 255 / 0.08);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-update {
+  border-color: rgb(20 22 28 / 0.14);
+  color: #1b1c21;
+  background: rgb(255 255 255 / 0.6);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-update:hover {
+  border-color: rgb(20 22 28 / 0.22);
+  background: rgb(255 255 255 / 0.85);
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-update[data-failed]
+  small {
+  color: #94404c;
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-update-track {
+  background: rgb(20 22 28 / 0.08);
+}
+
+/* At night the home column floats on a soft shadow of its own, so its words keep
+   their contrast where a nebula drifts behind them. It fades out towards the
+   planet, whose lit rim can reach under the column's right edge, and with the
+   column while a server is picked on the globe. */
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"]) .home-col {
+  position: relative;
+  isolation: isolate;
+  /* (the scene's soft lights drift behind the column too: its second ink is a shade lighter) */
+  --ink-2: #c8cbd2;
+}
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .home-col::before {
+  content: "";
+  position: absolute;
+  /* An ellipse that reaches nought at every edge of its box, so nothing shows a
+     border; the box stops short of the column's right edge, where the planet is. */
+  inset: -90px 22px -110px -66px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(7 8 10 / 0.56),
+    rgb(7 8 10 / 0.5) 45%,
+    rgb(7 8 10 / 0.25) 72%,
+    transparent
+  );
+  transition: opacity calc(0.35s * var(--t)) var(--ease-out);
+}
+:root[data-abysse-style="monochrome"] .page-home.is-picking .home-col::before {
+  opacity: 0;
+}
+/* The column's last rows, the subscription's traffic and its date, stand nearest the bright smoke of
+   the lower left corner and the planet's lit side: a soft dark pad lies under them, and their words
+   carry a shade. */
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"]) .home-col .quota {
+  position: relative;
+}
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .home-col
+  .quota::before {
+  content: "";
+  position: absolute;
+  inset: -16px -30px -18px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(7 8 10 / 0),
+    rgb(7 8 10 / 0.5) 30px,
+    rgb(7 8 10 / 0.5) calc(100% - 30px),
+    rgb(7 8 10 / 0)
+  );
+  -webkit-mask: linear-gradient(180deg, transparent, #000 16px, #000 calc(100% - 18px), transparent);
+  mask: linear-gradient(180deg, transparent, #000 16px, #000 calc(100% - 18px), transparent);
+}
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .home-col
+  :is(.quota-row, .quota-foot) {
+  text-shadow:
+    0 1px 2px rgb(4 2 12 / 0.7),
+    0 0 10px rgb(4 2 12 / 0.45);
+}
+
+/* The sidebar is a tall plate of the same crystal (see «glass»). The scene runs on beneath it on
+   every page and nothing dims it there, so the plate passes it through the tone curves of
+   #mono-glass-tone, as the home screen's two panels do: what is bright behind it glows in the
+   accent and stays under the tone its words can stand on. The glass has the same light of its
+   own: the streak across its corner and a longer, fainter one below, the sheen of colour, the
+   film along its edges, the accent gathered at its foot; and a chrome line runs down its edge
+   towards the scene, with the accent's light beside it. The former solid column is the same
+   crystal without its clearness. The light variant keeps the scene's own light.
+   All this stands last: its selectors outweigh the sidebar's other rules. */
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .abysse-shell
+  > .abysse-sidebar {
+  --side-edge: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      color-mix(in srgb, var(--y2k-lilac) 78%, #8d929c) 9%,
+      #f4f6fa 24%,
+      color-mix(in srgb, var(--y2k-lilac) 70%, #4d515a) 44%,
+      color-mix(in srgb, var(--y2k-lilac) 45%, #dfe2e8) 62%,
+      color-mix(in srgb, var(--y2k-lilac) 70%, #6b7079) 80%,
+      #ffffff 100%
+    )
+    right / 1.6px 100% no-repeat;
+  --side-light:
+    var(--y2k-streak),
+    linear-gradient(
+      128deg,
+      rgb(255 255 255 / 0) 30%,
+      rgb(255 255 255 / 0.05) 37%,
+      rgb(255 255 255 / 0.085) 42%,
+      rgb(255 255 255 / 0.015) 49%,
+      rgb(255 255 255 / 0) 55%
+    ),
+    linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0) 0%,
+      rgb(214 228 255 / 0.08) 22%,
+      rgb(255 222 250 / 0.07) 38%,
+      rgb(214 255 245 / 0.07) 54%,
+      rgb(255 246 214 / 0.05) 70%,
+      rgb(255 255 255 / 0) 100%
+    );
+  border-right: 0;
+  text-shadow: 0 1px 2px rgb(4 2 12 / 0.55);
+  box-shadow:
+    inset 14px 0 20px -14px rgb(255 190 240 / 0.22),
+    inset -22px 0 28px -17px var(--y2k-lilac-soft),
+    inset -12px 0 16px -11px rgb(170 255 235 / 0.2),
+    inset 0 16px 22px -15px rgb(190 210 255 / 0.36),
+    inset 0 -20px 30px -16px var(--y2k-lilac-glow),
+    22px 0 50px -30px rgb(0 0 0 / 0.7),
+    0 0 46px -12px var(--y2k-lilac-glow);
+}
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .abysse-shell:not([data-sidebar="solid"])
+  > .abysse-sidebar {
+  background:
+    var(--side-edge),
+    var(--side-light),
+    radial-gradient(160% 30% at 0% 0%, rgb(255 255 255 / 0.12), transparent 62%),
+    radial-gradient(
+      150% 20% at 50% 108%,
+      var(--y2k-lilac-glow),
+      var(--y2k-lilac-faint) 55%,
+      transparent 80%
+    ),
+    linear-gradient(180deg, rgb(12 8 26 / 0.2), rgb(8 6 18 / 0.34));
+  backdrop-filter: blur(30px) saturate(1.5) url(#mono-glass-tone);
+}
+/* (WebKit draws no backdrop through url(), as with the two panels: there the plate dims the scene
+   evenly instead) */
+@supports (-webkit-backdrop-filter: none) {
+  :root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+    .abysse-shell:not([data-sidebar="solid"])
+    > .abysse-sidebar {
+    -webkit-backdrop-filter: blur(30px) saturate(1.5) brightness(0.42);
+    backdrop-filter: blur(30px) saturate(1.5) brightness(0.42);
+  }
+}
+:root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+  .abysse-shell[data-sidebar="solid"]
+  > .abysse-sidebar {
+  background:
+    var(--side-edge),
+    var(--side-light),
+    radial-gradient(160% 30% at 0% 0%, rgb(255 255 255 / 0.1), transparent 62%),
+    radial-gradient(
+      150% 20% at 50% 108%,
+      var(--y2k-lilac-soft),
+      var(--y2k-lilac-faint) 55%,
+      transparent 80%
+    ),
+    radial-gradient(130% 46% at 100% 44%, var(--y2k-lilac-faint), transparent 72%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mono-accent-deep, #9b70ff) 15%, rgb(26 26 33)),
+      color-mix(in srgb, var(--mono-accent-deep, #9b70ff) 8%, rgb(10 10 14))
+    );
+}
+/* (in a narrow window the sidebar is a bar along the bottom, with a border all round: the chrome
+   line is the column's) */
+@media (max-width: 640px) {
+  :root[data-abysse-style="monochrome"]:not([data-abysse-theme="light"])
+    .abysse-shell
+    > .abysse-sidebar {
+    --side-edge: none;
+    border-right: 1px solid rgb(255 255 255 / 0.08);
+  }
+}
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-shell:not([data-sidebar="solid"])
+  > .abysse-sidebar {
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  backdrop-filter: blur(30px) saturate(1.3);
+}
+/* (and its former solid column is the same white without the glass's clearness: the style's white
+   veil above lay over the scene unblurred) */
+:root[data-abysse-style="monochrome"][data-abysse-theme="light"]
+  .abysse-shell[data-sidebar="solid"]
+  > .abysse-sidebar {
+  background: linear-gradient(180deg, #fdfdfe, #f1f3f6);
+}

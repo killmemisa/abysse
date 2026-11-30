@@ -1,0 +1,166 @@
+{
+  "backHint": "Back to Settings → Tools",
+  "checking": "Checking…",
+  "progress": "{{done}} of {{total}}",
+  "updating": "Updating…",
+  "updated": "updated {{time}}",
+  "neverUpdated": "not updated yet",
+  "nothingFound": "Nothing found",
+  "count": {
+    "servers": {
+      "one": "{{count}} server",
+      "other": "{{count}} servers"
+    },
+    "rules": {
+      "one": "{{count}} rule",
+      "other": "{{count}} rules"
+    }
+  },
+  "groups": {
+    "summary": "Subscription «{{name}}». In «Manual choice» groups you pick the server; in the others Abysse picks it by latency.",
+    "summaryNoProfile": "In «Manual choice» groups you pick the server; in the others Abysse picks it by latency",
+    "types": {
+      "Selector": "Manual choice",
+      "URLTest": "Fastest",
+      "Fallback": "Fallback",
+      "LoadBalance": "Load balancing",
+      "Relay": "Chain"
+    },
+    "now": "now {{name}}",
+    "pinnedNow": "pinned {{name}}",
+    "test": "Check latency",
+    "retryIn": "Again in {{seconds}} s",
+    "collapse": "Collapse the group",
+    "expand": "Expand the group",
+    "choose": "Use this server",
+    "pin": "Pin this server instead of the automatic choice",
+    "unpin": "Unpin and let Abysse choose again",
+    "pinned": "pinned",
+    "locked": "Abysse picks the server in this group",
+    "testNode": "Check this server's latency",
+    "nothingFoundHint": "No server in the groups has «{{query}}» in its name",
+    "groupEmpty": "This group has no servers",
+    "providers": {
+      "title": "Providers",
+      "unavailable": "The core did not return the provider list, so providers cannot be updated right now",
+      "usage": "{{used}} of {{total}}",
+      "until": "until {{date}}"
+    },
+    "direct": {
+      "title": "Direct mode is on",
+      "hint": "Traffic goes straight out, past the servers, so the groups are not used. Switch to «Rules» or «Everything through the server» to see them."
+    },
+    "loading": "Loading the groups…",
+    "empty": {
+      "noSubscriptions": {
+        "title": "No subscriptions yet",
+        "hint": "Groups appear once you add a subscription"
+      },
+      "inactive": {
+        "title": "No subscription is active",
+        "hint": "Turn a subscription on in Subscriptions and its groups will show up here"
+      },
+      "coreUnavailable": {
+        "title": "The core does not answer",
+        "hint": "The groups could not be read from the core. Restart the core; if that does not help, look into the logs."
+      },
+      "noGroups": {
+        "title": "The subscription has no groups",
+        "hint": "The active subscription describes no server groups. Check the subscription or restart the core."
+      },
+      "openProfiles": "Open Subscriptions",
+      "restartCore": "Restart the core",
+      "openLogs": "Logs folder"
+    },
+    "chain": {
+      "title": "A proxy chain is on",
+      "hint": "The chain was set up in the old groups window and Orbita has no chain editor. Turn it off so traffic goes through the chosen server again.",
+      "off": "Turn the chain off"
+    }
+  },
+  "rules": {
+    "summary": "The core checks the rules from top to bottom and takes the first that matches. Modules come after the rules at the start of the subscription that send traffic direct or block it, and before its rules through a proxy.",
+    "search": "Domain, rule type or group",
+    "rest": "everything else",
+    "shown": "{{shown}} of {{total}}",
+    "emptyTitle": "No rules",
+    "emptyHint": "The core returned no rules. Check that a subscription is active and the core is running.",
+    "nothingFoundHint": "No rule has «{{query}}» in its type, value or group",
+    "sets": "Rule sets"
+  },
+  "unlock": {
+    "summary": "Whether services open through Abysse. The requests take the same path as your usual traffic: by the rules and the modules.",
+    "check": "Check {{name}}",
+    "checkedAt": "checked {{time}}",
+    "status": {
+      "pending": "Not checked yet",
+      "yes": "Available",
+      "no": "Not available",
+      "soon": "Coming soon",
+      "risky": "Unclear",
+      "completed": "Checked",
+      "failed": "Could not check",
+      "failedNetwork": "No connection",
+      "disallowedIsp": "Does not work with this provider",
+      "originalsOnly": "Only its own films and series",
+      "noDisney": "The address is blocked by Disney+",
+      "unsupportedRegion": "Not available in this country"
+    },
+    "emptyTitle": "No services to check",
+    "emptyHint": "The service list did not load. Open the page again.",
+    "regionNote": "Which country sites see is measured more precisely by the region check"
+  },
+  "diagnostics": {
+    "summary": "The state of the connection, the core and the service, and a site check: what you need to sort out a problem",
+    "checkSites": "Check sites",
+    "connection": {
+      "title": "Connection",
+      "state": "State",
+      "on": "Connected · {{server}}",
+      "onPlain": "Connected",
+      "off": "Not connected",
+      "coreDown": "The core is not running",
+      "mode": "Mode",
+      "tun": "TUN",
+      "sysproxy": "system proxy",
+      "dns": "DNS",
+      "dnsCore": "Through the core",
+      "dnsSystem": "System",
+      "session": "This session",
+      "speed": "Speed now",
+      "connections": "Connections",
+      "exit": "Exit address",
+      "exitHint": "The external IP and the country sites see are measured by the region check"
+    },
+    "core": {
+      "title": "Core and app",
+      "core": "Core",
+      "launch": "Core runs as",
+      "installService": "Install the service",
+      "port": "Port",
+      "sysproxyAddress": "System proxy",
+      "memory": "Core memory",
+      "rules": "Rules",
+      "app": "Abysse",
+      "uptime": "running {{time}}",
+      "os": "System",
+      "autostart": "Autostart",
+      "logs": "Logs",
+      "openLogs": "Logs folder",
+      "openLogsPage": "Open logs"
+    },
+    "sites": {
+      "title": "Sites",
+      "viaAbysse": "Through Abysse, like your usual traffic",
+      "direct": "Abysse is off: sites are checked directly, from your own address",
+      "add": "Add a site",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}",
+      "check": "Check {{name}}",
+      "blocked": "does not open",
+      "untested": "Not checked yet",
+      "reorder": "Drag to change the order",
+      "empty": "The list is empty. Add a site to check it here."
+    }
+  }
+}

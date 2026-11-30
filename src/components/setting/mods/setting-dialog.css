@@ -1,0 +1,155 @@
+.abysse-settings-dialog .MuiDialog-container {
+  box-sizing: border-box;
+  padding-top: 40px;
+}
+.abysse-settings-dialog .MuiDialog-paper {
+  box-sizing: border-box;
+  width: 620px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 88px);
+  margin: 24px;
+}
+.abysse-settings-dialog.is-compact .MuiDialog-paper {
+  width: 500px;
+}
+.abysse-settings-dialog .MuiDialogTitle-root > .MuiBox-root {
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.abysse-settings-dialog .MuiDialogContent-root {
+  box-sizing: border-box;
+  width: auto;
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+.abysse-settings-dialog .MuiDialogActions-root {
+  flex-shrink: 0;
+}
+.abysse-settings-dialog .MuiDialogActions-root > :not(:first-of-type) {
+  margin-left: 0;
+}
+.abysse-settings-dialog .MuiIconButton-root svg,
+.abysse-settings-dialog .MuiButton-startIcon svg {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+.abysse-settings-dialog .MuiTypography-body1,
+.abysse-settings-dialog .MuiTypography-body2 {
+  line-height: 1.5;
+}
+.abysse-settings-dialog .MuiTypography-subtitle1,
+.abysse-settings-dialog .MuiTypography-subtitle2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+/* base-dialog.css sets the height and the vertical padding. */
+.abysse-settings-dialog .MuiInputBase-input:not(textarea) {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+.abysse-settings-dialog .MuiInputBase-multiline {
+  padding: 10px 12px;
+}
+.abysse-settings-dialog .MuiDialogContent-root .MuiList-root {
+  padding: 0;
+}
+.abysse-settings-dialog .MuiDialogContent-root .MuiListItem-root {
+  min-height: 60px;
+  padding: 10px 0;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.abysse-settings-dialog
+  .MuiDialogContent-root
+  > .MuiList-root
+  > .MuiListItem-root:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+.abysse-settings-dialog .MuiDialogContent-root .MuiListItemText-root {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.abysse-settings-dialog .MuiDialogContent-root .MuiListItemText-secondary {
+  overflow-wrap: anywhere;
+}
+.abysse-settings-dialog .MuiListItem-root > .MuiInputBase-root,
+.abysse-settings-dialog .MuiListItem-root > .MuiFormControl-root {
+  flex: 0 0 200px;
+  width: 200px;
+  min-width: 0;
+}
+.abysse-settings-dialog .MuiDialogContent-root .MuiSwitch-root {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+.abysse-settings-dialog .MuiListItemSecondaryAction-root {
+  right: 0;
+}
+.abysse-settings-dialog
+  .MuiListItem-root:has(> .MuiListItemSecondaryAction-root) {
+  padding-right: 48px;
+}
+.abysse-settings-dialog .abysse-settings-field-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.abysse-settings-dialog .abysse-settings-field-column > .MuiFormControl-root,
+.abysse-settings-dialog .abysse-settings-field-column > .MuiListItemText-root {
+  flex: 0 0 auto;
+  width: 100%;
+}
+.abysse-settings-dialog.is-dns .MuiDialog-paper {
+  width: 820px;
+  height: 680px;
+}
+.abysse-settings-dialog.is-dns.is-code .MuiDialogContent-root {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.abysse-settings-dialog.is-dns.is-code
+  .MuiDialogContent-root
+  > :not(.abysse-dns-editor) {
+  flex-shrink: 0;
+}
+.abysse-dns-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.abysse-settings-dialog .abysse-hotkey-row {
+  box-sizing: border-box;
+  min-height: 60px;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  margin: 0;
+}
+.abysse-settings-dialog .abysse-hotkey-row > .MuiTypography-root {
+  flex: 1;
+  min-width: 0;
+}
+.abysse-settings-dialog .abysse-hotkey-row > .MuiBox-root {
+  flex-shrink: 0;
+}
+.abysse-settings-dialog .abysse-webdav-form .MuiInputLabel-root {
+  position: static;
+  transform: none;
+  max-width: 100%;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.abysse-settings-dialog
+  .abysse-webdav-form
+  .MuiInputAdornment-root
+  .MuiIconButton-root {
+  border: 0;
+  background: transparent;
+}

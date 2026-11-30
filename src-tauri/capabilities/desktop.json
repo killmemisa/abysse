@@ -1,0 +1,14 @@
+{
+  "identifier": "desktop-capability",
+  "platforms": ["macOS", "windows", "linux"],
+  "webviews": ["main"],
+  "windows": ["main"],
+  "permissions": [
+    "dialog:default",
+    "dialog:allow-ask",
+    "dialog:allow-message",
+    "core:window:allow-set-theme",
+    "notification:default",
+    "mihomo:default"
+  ]
+}

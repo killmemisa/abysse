@@ -1,0 +1,317 @@
+{
+  "page": {
+    "tooltips": {
+      "lightweightMode": "軽量モード",
+      "manual": "マニュアル",
+      "settings": "ホーム設定"
+    },
+    "cards": {
+      "trafficStats": "トラフィック統計",
+      "networkSettings": "ネットワーク設定",
+      "proxyMode": "プロキシモード"
+    },
+    "settings": {
+      "cards": {
+        "profile": "プロファイルカード",
+        "currentProxy": "現在のプロキシカード",
+        "network": "ネットワーク設定カード",
+        "proxyMode": "プロキシモードカード",
+        "traffic": "トラフィック統計カード",
+        "tests": "ウェブサイトテストカード",
+        "ip": "IP情報カード",
+        "clashInfo": "Clash情報カード",
+        "systemInfo": "システム情報カード"
+      },
+      "title": "ホーム設定"
+    },
+    "title": "ホーム"
+  },
+  "components": {
+    "proxyTun": {
+      "status": {
+        "systemProxyEnabled": "システムプロキシが有効になっています。アプリケーションはプロキシを通じてネットワークにアクセスします。",
+        "systemProxyDisabled": "システムプロキシが無効になっています。ほとんどのユーザーはこのオプションをオンにすることをお勧めします。",
+        "tunModeServiceRequired": "TUNモードはサービスモードが必要です。まずサービスをインストールしてください。",
+        "tunModeEnabled": "TUNモードが有効になっています。アプリケーションは仮想ネットワークカードを通じてネットワークにアクセスします。",
+        "tunModeDisabled": "TUNモードが無効になっています。特殊なアプリケーションに適しています。"
+      },
+      "tooltips": {
+        "systemProxy": "オペレーティングシステムのプロキシ設定を変更します。有効にできない場合は、手動でオペレーティングシステムのプロキシ設定を変更してください。",
+        "tunMode": "TUNモードは全てのアプリケーションのトラフィックを制御できます。システムプロキシ設定に従わない特殊なアプリケーションに適しています。"
+      }
+    },
+    "clashInfo": {
+      "title": "Clash情報",
+      "fields": {
+        "coreVersion": "コアバージョン",
+        "systemProxyAddress": "システムプロキシアドレス",
+        "mixedPort": "Mixed Port",
+        "uptime": "稼働時間",
+        "rulesCount": "ルール数"
+      }
+    },
+    "systemInfo": {
+      "title": "システム情報",
+      "fields": {
+        "osInfo": "オペレーティングシステム情報",
+        "autoLaunch": "起動時に自動起動",
+        "runningMode": "実行モード",
+        "lastCheckUpdate": "最後の更新チェック",
+        "vergeVersion": "Abysseバージョン"
+      },
+      "actions": {
+        "settings": "設定"
+      },
+      "badges": {
+        "notRunning": "コア停止中",
+        "adminMode": "管理者モード",
+        "serviceMode": "サービスモード",
+        "sidecarMode": "ユーザーモード",
+        "adminServiceMode": "Admin + Service Mode"
+      }
+    },
+    "ipInfo": {
+      "title": "IP情報",
+      "labels": {
+        "ip": "IP",
+        "asn": "自治システム番号",
+        "isp": "インターネットサービスプロバイダー",
+        "org": "組織",
+        "location": "位置",
+        "timezone": "タイムゾーン",
+        "autoRefresh": "自動更新",
+        "unknown": "不明"
+      },
+      "errors": {
+        "load": "IP情報の取得に失敗しました",
+        "loadWithDetails": "IP情報の取得に失敗しました: {{message}}",
+        "noServices": "利用可能なIP検出サービスがありません"
+      }
+    },
+    "currentProxy": {
+      "title": "現在のノード",
+      "actions": {
+        "refreshDelay": "遅延テスト"
+      },
+      "labels": {
+        "globalMode": "グローバルモード",
+        "directMode": "直接接続モード",
+        "group": "プロキシグループ",
+        "proxy": "ノード",
+        "noActiveNode": "アクティブなプロキシノードがありません。"
+      },
+      "status": {
+        "testing": "テスト中",
+        "untested": "未テスト",
+        "error": "エラー",
+        "timeout": "タイムアウト",
+        "latencyHigh": "遅延が高い",
+        "latencyMedium": "遅延が中程度",
+        "latencyGood": "遅延が良好",
+        "latencyExcellent": "遅延が非常に良好",
+        "uninitialized": "未初期化",
+        "noProxyNode": "プロキシノードがありません"
+      }
+    },
+    "tests": {
+      "title": "ウェブサイトテスト"
+    },
+    "traffic": {
+      "metrics": {
+        "uploadSpeed": "アップロード速度",
+        "downloadSpeed": "ダウンロード速度",
+        "activeConnections": "アクティブな接続",
+        "memoryUsage": "コアメモリ使用量"
+      },
+      "legends": {
+        "upload": "アップロード",
+        "download": "ダウンロード"
+      },
+      "patterns": {
+        "minutes": "{{time}} Minutes"
+      },
+      "unknownTime": "不明な時刻",
+      "chartStyles": {
+        "smooth": "スムーズ",
+        "linear": "リニア"
+      },
+      "diagnostics": "データ点: {{points}} | 圧縮後: {{compressed}} | FPS: {{fps}}"
+    },
+    "clashMode": {
+      "errors": {
+        "communication": "コアの通信エラーです。パソコンを再起動してから再試行してください"
+      },
+      "labels": {
+        "rule": "ルールモード",
+        "global": "グローバルモード",
+        "direct": "直接接続モード"
+      },
+      "descriptions": {
+        "rule": "Automatically choose proxies according to the rule set.",
+        "global": "Forward all network requests through the selected proxy.",
+        "direct": "Bypass the proxy and connect to the internet directly."
+      }
+    }
+  },
+  "abysse": {
+    "loading": "Checking connection…",
+    "connecting": "Connecting…",
+    "disconnecting": "Disconnecting…",
+    "connected": "Connected",
+    "disconnected": "Not connected",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "server": "Server",
+    "chooseServer": "Choose a server",
+    "getStarted": "Start with a subscription",
+    "addSubscription": "Add a subscription",
+    "byDelay": "By latency",
+    "defaultOrder": "Default order",
+    "testDelay": "Latency",
+    "searchServer": "Find a country or server",
+    "directMode": "Direct mode is enabled. Change the mode in advanced settings.",
+    "ms": "ms",
+    "testing": "Measuring latency",
+    "noMeasurement": "No measurement — the server may still work",
+    "noServers": "No servers found",
+    "tagline": "PRIVATE CONNECTION",
+    "connectionSection": "Connection",
+    "appSection": "Application",
+    "diagnostics": "Diagnostics",
+    "advanced": "Advanced",
+    "minimize": "Minimize",
+    "maximize": "Maximize / restore",
+    "connectionError": "Could not change the connection. Details are available in the application logs.",
+    "selectionError": "Could not finish switching servers. Check the selection and try again.",
+    "delayError": "Could not complete the latency test. Details are available in the logs.",
+    "serversError": "Could not load servers. Check the core in Diagnostics.",
+    "trafficStats": "Traffic statistics",
+    "download": "Download",
+    "upload": "Upload",
+    "perSecond": "/s",
+    "totalTraffic": "Total",
+    "subscriptionTraffic": "Subscription traffic",
+    "unknownLimit": "Limit not provided",
+    "subscriptionHint": "Paste the subscription link from your provider. Abysse will add its servers here.",
+    "subscriptionActivationError": "The subscription is saved, but could not be activated. Retry activation or check it in Subscriptions.",
+    "subscriptionPasteError": "Could not read the clipboard. Paste the link using Ctrl+V.",
+    "subscriptionRetryActivation": "Retry activation",
+    "servers": "サーバー",
+    "interrupted": "VPN 接続が中断されました",
+    "slowConnect": "接続に通常より時間がかかっています",
+    "of": "/",
+    "validUntil": "{{date}} まで有効",
+    "protection": {
+      "applied": "Kill switch はオン：サービスが直接接続のブロックを確認しました。",
+      "off": "Kill switch はオフ：コアがない場合、アプリはインターネットに直接アクセスします。",
+      "unknown": "保護の状態を確認しています。"
+    },
+    "modeNote": {
+      "global": "すべてサーバー経由です。サブスクリプションのルールとモジュールは現在適用されません。",
+      "direct": "直接。VPN が接続中でも、トラフィックはサーバーを経由しません。",
+      "change": "変更"
+    },
+    "globe": {
+      "you": "あなた",
+      "againConnect": "もう一度押すと接続",
+      "againSwitch": "もう一度押すと切り替え",
+      "againPick": "もう一度押すと選択",
+      "already": "接続済み",
+      "servers": "Servers: {{count}}",
+      "liveDeclared": "接続数：{{count}} · 出口の国はサブスクリプションで宣言されています",
+      "liveMeasured": "接続数：{{count}} · 出口の国は IP で測定されました",
+      "unknownExit": "国が不明なノード経由の接続数：{{count}}"
+    },
+    "pickerHints": {
+      "pick": "選択",
+      "connect": "接続",
+      "close": "閉じる"
+    },
+    "network": {
+      "you": "Your address",
+      "youNote": "Asked directly, past the VPN",
+      "serverNote": "Exit address, asked through this server",
+      "isp": "Provider",
+      "organization": "Organization",
+      "location": "Location",
+      "timezone": "Time zone",
+      "ip": "IP address",
+      "showIp": "Show the IP address",
+      "hideIp": "Hide the IP address",
+      "refresh": "Refresh",
+      "loading": "Looking up…",
+      "declared": "The server's name declares another country: {{country}}",
+      "failures": {
+        "notActiveProfile": "The server is not in the running subscription.",
+        "coreUnavailable": "The core does not answer.",
+        "routeUnavailable": "The check route is not ready yet. Reconnect.",
+        "nodeUnavailable": "The core cannot use this server now.",
+        "routeNotConfirmed": "The core did not confirm the route through this server.",
+        "busy": "A region check is running; asking again shortly.",
+        "noAnswer": "No geolocation service answered."
+      },
+      "never": "Not looked up yet: it is looked up once, after a subscription is added. Press refresh to look it up now.",
+      "refreshFailed": "Could not refresh. {{reason}} The earlier answer is shown."
+    },
+    "deep": {
+      "title": "Deep check: download 1 MB through each listed server in turn",
+      "running": "checking…",
+      "passed": "1 MB in {{seconds}} s",
+      "stalled": "cut at {{size}} KB",
+      "stalledHint": "The server answered, but the transfer stopped at {{size}} KB of 1 MB, the way Russian DPI cuts connections. Its delay can look fine, but it won't work.",
+      "noAnswer": "no answer",
+      "busy": "busy",
+      "unavailable": "not checked"
+    },
+    "check": {
+      "noSubscription": {
+        "title": "No subscription: traffic goes direct",
+        "note": "The VPN is on, but there is no server to send traffic through. Add a subscription or disconnect."
+      },
+      "noServer": {
+        "title": "No server selected: traffic goes direct",
+        "note": "Choose a server below or disconnect."
+      },
+      "offline": {
+        "title": "No network",
+        "note": "This computer is not connected to a network: check the cable or Wi-Fi. The VPN comes back by itself once the network returns."
+      },
+      "timeout": {
+        "title": "The server isn't responding",
+        "note": "No answer in 8 seconds: the server is down or blocked. Abysse keeps checking; you can choose another server."
+      },
+      "rejected": {
+        "title": "The server refused the connection",
+        "note": "The server didn't accept the subscription's keys. Update the subscription or choose another server."
+      },
+      "failed": {
+        "title": "Can't connect to the server",
+        "note": "The connection to the server keeps breaking off. Choose another server; details are in Logs."
+      }
+    },
+    "proxyOnly": "The system proxy doesn't carry every program through the VPN: games, calls and other UDP go direct."
+  },
+  "serviceOnboarding": {
+    "welcome": "Welcome to Abysse",
+    "heading": "Set up TUN",
+    "description": "TUN needs the Abysse system service. It lets you connect without running the app as an administrator.",
+    "permission": "Your system will ask for administrator approval.",
+    "restart": "Abysse will restart automatically after installation.",
+    "manual": "TUN will turn on automatically after installation.",
+    "install": "Install service",
+    "retry": "Try again",
+    "checkTitle": "Service check",
+    "checking": "Checking service…",
+    "installing": "Installing service…",
+    "starting": "Waiting for the core to start…",
+    "connecting": "Enabling TUN…",
+    "restarting": "Restarting Abysse…",
+    "failed": "Setup could not finish. You can try again.",
+    "stateUnavailable": "Could not check the service. Try checking again.",
+    "serviceNotReady": "The service is not ready yet. Abysse will only restart after verification succeeds.",
+    "coreNotReady": "The service is ready, but the core has not started yet. Try checking again; no app restart is needed.",
+    "tunNotReady": "The service is installed, but TUN could not be enabled. Try again.",
+    "restartIncomplete": "The service is ready, but the restart did not finish. Try again, or quit Abysse from the tray and reopen it.",
+    "permissionDeclined": "The administrator approval was declined, so the service isn't set up. Try again and confirm the request."
+  }
+}

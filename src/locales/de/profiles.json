@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Server aus dem aktiven Abo erscheinen auf dem Startbildschirm.",
+      "introEmpty": "Füge ein Abo hinzu, damit Server erscheinen.",
+      "updateAll": "Alle aktualisieren",
+      "fromFile": "Aus Datei",
+      "add": "Abo hinzufügen",
+      "tools": "Weitere Aktionen",
+      "importPlaceholder": "Abo-Link deines Anbieters einfügen",
+      "importing": "Wird importiert…",
+      "pasteFailed": "Die Zwischenablage konnte nicht gelesen werden. Füge den Link mit Strg+V ein.",
+      "emptyTitle": "Noch keine Abos",
+      "emptyHint": "Füge einen Link deines Anbieters ein – die Server erscheinen auf dem Startbildschirm und auf dem Planeten. Du hast eine Konfigurationsdatei? Füge sie über „Aus Datei“ hinzu.",
+      "loading": "Abos werden geladen…",
+      "readFailed": "Die Abo-Liste konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "list": "Weitere Abos",
+      "extensions": "Erweiterungen für alle Abos",
+      "extensionsHint": "Gelten für jedes Abo, nach dessen eigenen",
+      "merge": "Globales Merge",
+      "mergeHint": "YAML, das die Konfiguration ergänzt: eigene Regeln, DNS, Ports",
+      "script": "Globales Script",
+      "scriptHint": "JavaScript, das die endgültige Konfiguration vor dem Start des Kerns ändert",
+      "edit": "Bearbeiten",
+      "openFile": "Datei öffnen",
+      "extensionMore": "Weitere Aktionen: {{name}}",
+      "scriptLogError": "Das Skript ist fehlgeschlagen – Konsole öffnen",
+      "create": "Neues Profil",
+      "createNote": "Link oder Datei, mit Name und Download-Einstellungen",
+      "batchNote": "Mehrere auswählen, um sie zu löschen oder neu anzuordnen",
+      "runtimeNote": "Die endgültige Datei, mit der der Kern läuft",
+      "batchSelected": "Ausgewählt: {{count}}",
+      "batchHint": "Ziehe Abos am Griff, um die Reihenfolge zu ändern.",
+      "deleteSelection": "Ausgewählte Abos löschen ({{count}})? Dies kann nicht rückgängig gemacht werden."
+    },
+    "actions": {
+      "updateAll": "Alle Abonnements aktualisieren",
+      "viewRuntimeConfig": "Laufzeit-Abonnement anzeigen",
+      "reactivate": "Abonnement erneut aktivieren",
+      "import": "Importieren"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Ausgewählte Abonnements löschen",
+        "selectAll": "Alle auswählen",
+        "deselectAll": "Auswahl aufheben",
+        "done": "Fertig"
+      },
+      "summary": {
+        "selected": "Ausgewählt",
+        "items": "Einträge"
+      },
+      "title": "Stapelverarbeitung"
+    },
+    "importForm": {
+      "placeholder": "Abonnement-Datei-Link",
+      "actions": {
+        "paste": "Einfügen",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Ungültige Abonnement-URL. Bitte geben Sie eine URL ein, die mit http:// oder https:// beginnt.",
+        "onlyYaml": "Nur YAML-Dateien werden unterstützt",
+        "createFailed": "Abonnement konnte nicht erstellt werden",
+        "deleteFailed": "Abonnement konnte nicht gelöscht werden",
+        "enhanceFailed": "Abonnements konnten nicht erneut aktiviert werden",
+        "importFailed": "Abonnement konnte nicht importiert werden",
+        "openFailed": "Abonnement konnte nicht geöffnet werden",
+        "readFailed": "Abonnement konnte nicht gelesen werden",
+        "reorderFailed": "Abonnements konnten nicht neu angeordnet werden",
+        "switchFailed": "Abonnement konnte nicht gewechselt werden",
+        "updateFailed": "Abonnement konnte nicht aktualisiert werden",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Import des Abonnements auch mit Clash-Proxy fehlgeschlagen",
+        "importNeedsRefresh": "Abonnement importiert, muss aber eventuell manuell aktualisiert werden",
+        "importSuccess": "Abonnement erfolgreich importiert. Falls es nicht angezeigt wird, starten Sie die App bitte neu",
+        "profileSwitched": "Abonnement gewechselt",
+        "profileReactivated": "Abonnement erneut aktiviert",
+        "switchBusy": "Ein Abonnementwechsel läuft bereits",
+        "batchDeleted": "Ausgewählte Abonnements erfolgreich gelöscht",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Erzwungene Aktualisierung abgeschlossen",
+        "discardedKeys": "Erweiterungen haben {{keys}} gesetzt, die von den Einstellungen verwaltet werden, daher wurden diese Werte verworfen",
+        "emergencyRefreshFailed": "Erzwungene Aktualisierung fehlgeschlagen: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Abonnementdaten sind nicht verfügbar; zum erzwungenen Aktualisieren klicken"
+      }
+    },
+    "title": "Abonnement",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "In Verwendung",
+      "file": "Datei",
+      "expired": "Abgelaufen",
+      "use": "Verwenden",
+      "switching": "Wird gewechselt…",
+      "update": "Aktualisieren",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Link kopieren",
+      "copied": "Abo-Link kopiert",
+      "copyFailed": "Link konnte nicht kopiert werden",
+      "edit": "Bearbeiten",
+      "editFor": "„{{name}}“ bearbeiten",
+      "more": "Mehr",
+      "moreFor": "Weitere Aktionen für „{{name}}“",
+      "updateFor": "„{{name}}“ aktualisieren",
+      "reload": "Datei neu laden",
+      "modules": "Module",
+      "modulesNote": "Wohin der Verkehr der Dienste geht",
+      "qr": "QR-Code anzeigen",
+      "qrNote": "Um das Abo auf dem Telefon hinzuzufügen",
+      "home": "Website des Anbieters",
+      "rules": "Abo-Regeln",
+      "proxies": "Abo-Server",
+      "groups": "Abo-Gruppen",
+      "merge": "Merge-Erweiterung",
+      "script": "Script-Erweiterung",
+      "editFile": "Profildatei bearbeiten",
+      "openFile": "Profildatei öffnen",
+      "runtime": "Aktuelle Konfiguration",
+      "reactivate": "Profil neu starten",
+      "reactivateNote": "Offene Verbindungen werden geschlossen",
+      "delete": "Abo löschen",
+      "deleteMessage": "„{{name}}“ löschen? Dies kann nicht rückgängig gemacht werden.",
+      "select": "„{{name}}“ auswählen",
+      "order": "„{{name}}“ verschieben",
+      "fileSource": "Datei {{name}}",
+      "of": "von {{total}}",
+      "remaining": "Noch {{amount}}",
+      "noLimit": "Kein Limit angegeben",
+      "usedOf": "{{used}} von {{total}}",
+      "usedNoLimit": "{{used}}, kein Limit angegeben",
+      "localNote": "Dieses Profil wird nicht über einen Link geladen: Aktualisiere die Datei und klicke auf „Datei neu laden“.",
+      "servers": "Server",
+      "expires": "Gültig bis",
+      "notProvided": "Nicht angegeben",
+      "updated": "Aktualisiert",
+      "autoUpdate": "Automatische Aktualisierung",
+      "updateRoute": "Aktualisierungsweg",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "Keine Daten",
+      "autoLocal": "Nicht nötig – lokale Datei",
+      "autoOffSettings": "In den Einstellungen aus",
+      "autoOffProfile": "Für dieses Abo aus",
+      "autoNone": "Kein Zeitplan",
+      "everyHours": "Alle {{hours}} Std.",
+      "everyMinutes": "Alle {{minutes}} Min.",
+      "inTime": "in {{time}}",
+      "nextTime": "Nächste in {{time}}",
+      "missed": "letzte fehlgeschlagen",
+      "hours": "{{hours}} Std.",
+      "minutes": "{{minutes}} Min.",
+      "hoursMinutes": "{{hours}} Std. {{minutes}} Min.",
+      "hwidSent": "Wird über HTTPS gesendet",
+      "hwidWithheld": "Wird nicht gesendet",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Klicken Sie hier, um ein Abonnement zu importieren."
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Datei auswählen"
+    },
+    "menu": {
+      "home": "Startseite",
+      "select": "Verwenden",
+      "shareQrCode": "QR-Code teilen",
+      "editInfo": "Informationen bearbeiten",
+      "editFile": "Datei bearbeiten",
+      "editRules": "Regeln bearbeiten",
+      "editProxies": "Knoten bearbeiten",
+      "editGroups": "Proxy-Gruppen bearbeiten",
+      "extendConfig": "Erweiterte Überdeckungskonfiguration",
+      "extendScript": "Erweitertes Skript",
+      "openFile": "Datei öffnen",
+      "update": "Aktualisieren",
+      "updateViaProxy": "Über Proxy aktualisieren"
+    },
+    "more": {
+      "global": {
+        "merge": "Globale Konfig-Erweiterung",
+        "script": "Globales Erweiterungsskript"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Skript"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Klicken, um die Zeit der letzten Aktualisierung anzuzeigen",
+        "showNext": "Klicken, um die nächste Aktualisierung anzuzeigen"
+      },
+      "status": {
+        "lastUpdateFailed": "Letzte Aktualisierung fehlgeschlagen",
+        "nextUp": "Nächste Aktualisierung",
+        "noSchedule": "Kein Zeitplan",
+        "unknown": "Unbekannt",
+        "autoUpdateDisabled": "Automatische Aktualisierung deaktiviert"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Neue Konfiguration erstellen",
+        "edit": "Konfiguration bearbeiten"
+      },
+      "fields": {
+        "type": "Typ",
+        "description": "Beschreibung",
+        "subscriptionUrl": "Abonnement-Link",
+        "userAgent": "User Agent",
+        "httpTimeout": "Zeitlimit für HTTP-Anfragen",
+        "updateInterval": "Aktualisierungsintervall",
+        "acceptInvalidCerts": "Ungültige Zertifikate erlauben (gefährlich)",
+        "allowAutoUpdate": "Automatische Aktualisierung erlauben"
+      },
+      "types": {
+        "remote": "Remote",
+        "local": "Lokal"
+      },
+      "errors": {
+        "typeRequired": "Abonnementtyp auswählen",
+        "urlRequired": "Abonnement-URL eingeben",
+        "uidMissing": "Die Abonnement-Kennung fehlt",
+        "saveFailed": "Abonnement konnte nicht gespeichert werden"
+      },
+      "warnings": {
+        "frequentUpdate": "Ein kurzes Intervall lädt den Kern entsprechend häufig neu und trennt bestehende Verbindungen. Empfohlen werden {{minutes}} Minuten (24 Stunden)."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Knoten bearbeiten",
+      "placeholders": {
+        "multiUri": "Für mehrere URI verwenden Sie Zeilenumbrüche (Base64-Codierung wird unterstützt)"
+      },
+      "actions": {
+        "prepend": "Vorherigen Proxy-Knoten hinzufügen",
+        "append": "Nachfolgenden Proxy-Knoten hinzufügen"
+      }
+    },
+    "groupsEditor": {
+      "title": "Proxy-Gruppen bearbeiten",
+      "errors": {
+        "nameRequired": "Der Proxy-Gruppenname darf nicht leer sein",
+        "nameExists": "Der Proxy-Gruppenname existiert bereits"
+      },
+      "fields": {
+        "type": "Proxy-Gruppentyp",
+        "name": "Proxy-Gruppenname",
+        "icon": "Proxy-Gruppen-Symbol",
+        "proxies": "Proxy einführen",
+        "provider": "Proxy-Sammlung einführen",
+        "healthCheckUrl": "URL für Gesundheitstest",
+        "expectedStatus": "Erwarteter Statuscode",
+        "interval": "Prüfintervall",
+        "maxFailedTimes": "Maximale Anzahl fehlgeschlagener Versuche",
+        "interfaceName": "Ausgangsschnittstelle",
+        "routingMark": "Routierungsmarkierung",
+        "filter": "Knoten filtern",
+        "excludeFilter": "Knoten ausschließen",
+        "excludeType": "Typ der auszuschließenden Knoten",
+        "includeAll": "Alle Ausgangsproxy und Proxy-Sammlungen einführen",
+        "includeAllProxies": "Alle Ausgangsproxy einführen",
+        "includeAllProviders": "Alle Proxy-Sammlungen einführen"
+      },
+      "toggles": {
+        "lazy": "Lazy-Status",
+        "disableUdp": "UDP deaktivieren",
+        "hidden": "Proxy-Gruppe ausblenden"
+      },
+      "actions": {
+        "prepend": "Vorherige Proxy-Gruppe hinzufügen",
+        "append": "Nachfolgende Proxy-Gruppe hinzufügen"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Dokument formatieren"
+      },
+      "messages": {
+        "readOnly": "Bearbeitung im schreibgeschützten Modus nicht möglich"
+      },
+      "enhance": {
+        "globalMerge": "Gilt für alle Profile, nach den App-Einstellungen. Das globale Skript, die Profilkonfiguration und das Profilskript können das Ergebnis noch ändern.",
+        "globalScript": "Gilt für alle Profile und verwendet das Ergebnis der globalen Konfiguration. Die Profilkonfiguration und das Profilskript können das Ergebnis noch ändern.",
+        "profileMerge": "Gilt nur für dieses Profil, nach der globalen Konfiguration und dem globalen Skript. Das Profilskript kann das Ergebnis noch ändern.",
+        "profileScript": "Gilt nur für dieses Profil und verwendet das Ergebnis der Profilkonfiguration. Dies ist der letzte Erweiterungsschritt vor dem erneuten Anwenden der App-Einstellungen.",
+        "order": "Reihenfolge: Originalprofil → App-Einstellungen → <globalMerge>Globale Erweiterungskonfiguration</globalMerge> → <globalScript>Globales Erweiterungsskript</globalScript> → <profileMerge>Profilerweiterungskonfiguration</profileMerge> → <profileScript>Profilerweiterungsskript</profileScript> → App-Einstellungen erneut anwenden",
+        "settingsPriority": "Hinweis: Von den App-Einstellungen verwaltete Felder übernehmen in der endgültigen Konfiguration immer deren Werte. Änderungen dieser Felder in Erweiterungen haben keine Wirkung."
+      }
+    },
+    "confirmDelete": {
+      "title": "Löschung bestätigen",
+      "message": "Diese Operation kann nicht rückgängig gemacht werden"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Skript-Konsole-Ausgabe"
+    },
+    "qrViewer": {
+      "title": "Abonnement-QR-Code"
+    }
+  }
+}

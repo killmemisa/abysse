@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Abysse Alpha",
+  "mainBinaryName": "abysse-alpha",
+  "identifier": "local.abysse.desktop.alpha",
+  "build": {
+    "features": ["abysse-alpha"],
+    "beforeBuildCommand": "pnpm exec cross-env VITE_ABYSSE_ALPHA=true pnpm run web:build"
+  },
+  "bundle": {
+    "shortDescription": "Abysse Alpha — experimental Windows version",
+    "resources": { "resources-alpha/": "resources/" }
+  },
+  "plugins": {
+    "deep-link": { "desktop": { "schemes": ["abysse-alpha"] } }
+  }
+}

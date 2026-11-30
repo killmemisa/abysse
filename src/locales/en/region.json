@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Region check",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "Subscription",
+    "profileHint": "Only the active subscription can be checked: the core has only its servers",
+    "node": "Server",
+    "nodeHint": "Every request of a run goes through this server only, name resolution included",
+    "run": "Check",
+    "cancel": "Cancel",
+    "running": "Checking through the chosen server…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}})",
+    "noNodes": "The running subscription has no server the check can address"
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address",
+    "platforms": "The country services assign to the address themselves",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country",
+    "availability": "Whether services work for this address",
+    "ai": "Whether AI services serve the region of this address"
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "Make this subscription active on the Subscriptions screen to check its servers.",
+    "coreUnavailable": "The core is not running. Connect first.",
+    "routeUnavailable": "The running configuration has no check route yet. Reconnect or restart the core.",
+    "nodeUnavailable": "This server is not available in the running subscription.",
+    "routeNotConfirmed": "The core did not confirm that the check goes through this server.",
+    "profileChanged": "the subscription changed during the check.",
+    "routeChanged": "the check route moved to another server during the check.",
+    "cancelled": "the check was cancelled.",
+    "alreadyRunning": "Another check is already running."
+  },
+  "evidence": {
+    "connectionObserved": "Route confirmed: the core listed a connection of the check leaving through this server",
+    "selectionOnly": "The core confirmed this server for the check before and after it; no open connection was caught in its list"
+  },
+  "result": {
+    "emptyTitle": "Nothing checked yet",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "Checked: {{node}} · {{time}}",
+    "unconfirmed": "The rows are not attributed to the server: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Server dari langganan aktif tampil di layar utama.",
+      "introEmpty": "Tambahkan langganan agar server muncul.",
+      "updateAll": "Perbarui semua",
+      "fromFile": "Dari file",
+      "add": "Tambah langganan",
+      "tools": "Tindakan lain",
+      "importPlaceholder": "Tempel tautan langganan dari penyedia Anda",
+      "importing": "Mengimpor…",
+      "pasteFailed": "Gagal membaca papan klip. Tempel tautan dengan Ctrl+V.",
+      "emptyTitle": "Belum ada langganan",
+      "emptyHint": "Tempel tautan dari penyedia Anda: server akan muncul di layar utama dan di planet. Punya file konfigurasi? Tambahkan dengan tombol \"Dari file\".",
+      "loading": "Memuat langganan…",
+      "readFailed": "Gagal memuat daftar langganan.",
+      "retry": "Coba lagi",
+      "list": "Langganan lain",
+      "extensions": "Ekstensi untuk semua langganan",
+      "extensionsHint": "Diterapkan di atas langganan apa pun, setelah ekstensinya sendiri",
+      "merge": "Merge global",
+      "mergeHint": "YAML yang melengkapi konfigurasi: aturan sendiri, DNS, port",
+      "script": "Script global",
+      "scriptHint": "JavaScript yang mengubah konfigurasi akhir sebelum inti dijalankan",
+      "edit": "Ubah",
+      "openFile": "Buka file",
+      "extensionMore": "Tindakan lain: {{name}}",
+      "scriptLogError": "Skrip gagal — buka konsol",
+      "create": "Profil baru",
+      "createNote": "Tautan atau file, dengan nama dan pengaturan unduhan",
+      "batchNote": "Pilih beberapa untuk dihapus atau diurutkan",
+      "runtimeNote": "File akhir yang dipakai inti",
+      "batchSelected": "Dipilih: {{count}}",
+      "batchHint": "Seret langganan dari pegangannya untuk mengubah urutan.",
+      "deleteSelection": "Hapus langganan yang dipilih ({{count}})? Tindakan ini tidak dapat dibatalkan."
+    },
+    "actions": {
+      "updateAll": "Perbarui Semua Profil",
+      "viewRuntimeConfig": "Lihat Konfigurasi Runtime",
+      "reactivate": "Reaktivasi Profil",
+      "import": "Impor"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Delete Selected Profiles",
+        "selectAll": "Select All",
+        "deselectAll": "Deselect All",
+        "done": "Done"
+      },
+      "summary": {
+        "selected": "Selected",
+        "items": "items"
+      },
+      "title": "Batch Operations"
+    },
+    "importForm": {
+      "placeholder": "URL Profil",
+      "actions": {
+        "paste": "Tempel",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Invalid profile URL. Please enter a URL starting with http:// or https://",
+        "onlyYaml": "Hanya File YAML yang Didukung",
+        "createFailed": "Gagal membuat profil",
+        "deleteFailed": "Gagal menghapus profil",
+        "enhanceFailed": "Gagal mengaktifkan ulang profil",
+        "importFailed": "Gagal mengimpor profil",
+        "openFailed": "Gagal membuka profil",
+        "readFailed": "Gagal membaca profil",
+        "reorderFailed": "Gagal mengurutkan ulang profil",
+        "switchFailed": "Gagal beralih profil",
+        "updateFailed": "Gagal memperbarui profil",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Import failed even with Clash proxy",
+        "importNeedsRefresh": "Profile imported but may need manual refresh",
+        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "profileSwitched": "Profil Beralih",
+        "profileReactivated": "Profil Diaktifkan Kembali",
+        "switchBusy": "Profile switch is already in progress",
+        "batchDeleted": "Selected profiles deleted successfully",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Force refresh completed",
+        "discardedKeys": "Ekstensi menulis {{keys}} yang dikelola oleh Pengaturan, sehingga nilai tersebut diabaikan",
+        "emergencyRefreshFailed": "Emergency refresh failed: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Data profil tidak tersedia; klik untuk menyegarkan paksa"
+      }
+    },
+    "title": "Profil",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "Digunakan",
+      "file": "File",
+      "expired": "Kedaluwarsa",
+      "use": "Gunakan",
+      "switching": "Beralih…",
+      "update": "Perbarui",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Salin tautan",
+      "copied": "Tautan langganan disalin",
+      "copyFailed": "Gagal menyalin tautan",
+      "edit": "Ubah",
+      "editFor": "Ubah \"{{name}}\"",
+      "more": "Lainnya",
+      "moreFor": "Tindakan lain untuk \"{{name}}\"",
+      "updateFor": "Perbarui \"{{name}}\"",
+      "reload": "Baca ulang file",
+      "modules": "Modul",
+      "modulesNote": "Ke mana lalu lintas layanan dikirim",
+      "qr": "Tampilkan kode QR",
+      "qrNote": "Untuk menambahkan langganan di ponsel",
+      "home": "Situs penyedia",
+      "rules": "Aturan langganan",
+      "proxies": "Server langganan",
+      "groups": "Grup langganan",
+      "merge": "Ekstensi Merge",
+      "script": "Ekstensi Script",
+      "editFile": "Ubah file profil",
+      "openFile": "Buka file profil",
+      "runtime": "Konfigurasi saat ini",
+      "reactivate": "Mulai ulang profil",
+      "reactivateNote": "Koneksi yang terbuka akan ditutup",
+      "delete": "Hapus langganan",
+      "deleteMessage": "Hapus \"{{name}}\"? Tindakan ini tidak dapat dibatalkan.",
+      "select": "Pilih \"{{name}}\"",
+      "order": "Pindahkan \"{{name}}\"",
+      "fileSource": "File {{name}}",
+      "of": "dari {{total}}",
+      "remaining": "Sisa {{amount}}",
+      "noLimit": "Batas tidak disebutkan",
+      "usedOf": "{{used}} dari {{total}}",
+      "usedNoLimit": "{{used}}, batas tidak disebutkan",
+      "localNote": "Profil ini tidak diunduh dari tautan: perbarui file lalu tekan \"Baca ulang file\".",
+      "servers": "Server",
+      "expires": "Berlaku hingga",
+      "notProvided": "Tidak disebutkan",
+      "updated": "Diperbarui",
+      "autoUpdate": "Pembaruan otomatis",
+      "updateRoute": "Jalur pembaruan",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "Tidak ada data",
+      "autoLocal": "Tidak perlu — file lokal",
+      "autoOffSettings": "Nonaktif di pengaturan",
+      "autoOffProfile": "Nonaktif untuk langganan ini",
+      "autoNone": "Tanpa jadwal",
+      "everyHours": "Setiap {{hours}} jam",
+      "everyMinutes": "Setiap {{minutes}} menit",
+      "inTime": "dalam {{time}}",
+      "nextTime": "Berikutnya dalam {{time}}",
+      "missed": "terakhir gagal",
+      "hours": "{{hours}} jam",
+      "minutes": "{{minutes}} mnt",
+      "hoursMinutes": "{{hours}} jam {{minutes}} mnt",
+      "hwidSent": "Dikirim lewat HTTPS",
+      "hwidWithheld": "Tidak dikirim",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Click to import subscription"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Pilih Berkas"
+    },
+    "menu": {
+      "home": "Home",
+      "select": "Pilih",
+      "shareQrCode": "Share QR Code",
+      "editInfo": "Ubah Info",
+      "editFile": "Ubah Berkas",
+      "editRules": "Ubah Aturan",
+      "editProxies": "Ubah Proksi",
+      "editGroups": "Ubah Grup Proksi",
+      "extendConfig": "Perluas Konfigurasi",
+      "extendScript": "Perluas Skrip",
+      "openFile": "Buka Berkas",
+      "update": "Perbarui",
+      "updateViaProxy": "Update via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Global Extend Config",
+        "script": "Global Extend Script"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Click to show last update time",
+        "showNext": "Click to show next update"
+      },
+      "status": {
+        "lastUpdateFailed": "Last Update failed",
+        "nextUp": "Next Up",
+        "noSchedule": "No schedule",
+        "unknown": "Unknown",
+        "autoUpdateDisabled": "Auto update disabled"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Buat Profil",
+        "edit": "Ubah Profil"
+      },
+      "fields": {
+        "type": "Jenis",
+        "description": "Deskripsi",
+        "subscriptionUrl": "URL Langganan",
+        "userAgent": "User Agent",
+        "httpTimeout": "HTTP Request Timeout",
+        "updateInterval": "Interval Pembaruan",
+        "acceptInvalidCerts": "Terima Sertifikat Tidak Valid (Bahaya)",
+        "allowAutoUpdate": "Allow Auto Update"
+      },
+      "types": {
+        "remote": "Jarak jauh",
+        "local": "Lokal"
+      },
+      "errors": {
+        "typeRequired": "Pilih jenis profil",
+        "urlRequired": "Masukkan URL langganan",
+        "uidMissing": "Pengenal profil tidak ada",
+        "saveFailed": "Gagal menyimpan profil"
+      },
+      "warnings": {
+        "frequentUpdate": "Interval yang singkat membuat inti dimuat ulang sesering itu dan memutus koneksi yang aktif. Disarankan {{minutes}} menit (24 jam)."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Ubah Proksi",
+      "placeholders": {
+        "multiUri": "Gunakan baris baru untuk beberapa URI (mendukung pengkodean Base64)"
+      },
+      "actions": {
+        "prepend": "Tambahkan Proksi di Awal",
+        "append": "Tambahkan Proksi di Akhir"
+      }
+    },
+    "groupsEditor": {
+      "title": "Ubah Grup Proksi",
+      "errors": {
+        "nameRequired": "Nama Grup Diperlukan",
+        "nameExists": "Nama Grup Sudah Ada"
+      },
+      "fields": {
+        "type": "Jenis Grup",
+        "name": "Nama Grup",
+        "icon": "Ikon Grup Proksi",
+        "proxies": "Gunakan Proksi",
+        "provider": "Gunakan Penyedia",
+        "healthCheckUrl": "URL Pemeriksaan Kesehatan",
+        "expectedStatus": "Status yang Diharapkan",
+        "interval": "Interval",
+        "maxFailedTimes": "Jumlah Gagal Maksimal",
+        "interfaceName": "Nama Antarmuka",
+        "routingMark": "Tanda Routing",
+        "filter": "Filter",
+        "excludeFilter": "Kecualikan Filter",
+        "excludeType": "Kecualikan Jenis",
+        "includeAll": "Sertakan Semua Proksi dan Penyedia",
+        "includeAllProxies": "Sertakan Semua Proksi",
+        "includeAllProviders": "Sertakan Semua Penyedia"
+      },
+      "toggles": {
+        "lazy": "Malas",
+        "disableUdp": "Nonaktifkan UDP",
+        "hidden": "Tersembunyi"
+      },
+      "actions": {
+        "prepend": "Tambahkan Grup di Awal",
+        "append": "Tambahkan Grup di Akhir"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Format dokumen"
+      },
+      "messages": {
+        "readOnly": "Tidak dapat mengedit di editor hanya baca"
+      },
+      "enhance": {
+        "globalMerge": "Berlaku untuk semua profil, setelah pengaturan aplikasi. Skrip global, konfigurasi profil, dan skrip profil masih dapat mengubah hasilnya.",
+        "globalScript": "Berlaku untuk semua profil, menggunakan hasil penggabungan konfigurasi global. Konfigurasi profil dan skrip profil masih dapat mengubah hasilnya.",
+        "profileMerge": "Berlaku hanya untuk profil ini, setelah konfigurasi global dan skrip global. Skrip profil masih dapat mengubah hasilnya.",
+        "profileScript": "Berlaku hanya untuk profil ini, menggunakan hasil penggabungan konfigurasi profil. Ini adalah langkah ekstensi terakhir sebelum pengaturan aplikasi diterapkan kembali.",
+        "order": "Urutan: Profil asli → Pengaturan aplikasi → <globalMerge>Konfigurasi ekstensi global</globalMerge> → <globalScript>Skrip ekstensi global</globalScript> → <profileMerge>Konfigurasi ekstensi profil</profileMerge> → <profileScript>Skrip ekstensi profil</profileScript> → Penerapan ulang pengaturan aplikasi",
+        "settingsPriority": "Catatan: Bidang yang dikelola oleh pengaturan aplikasi selalu menggunakan nilai pengaturan tersebut dalam konfigurasi akhir. Mengubah bidang ini melalui ekstensi tidak berpengaruh."
+      }
+    },
+    "confirmDelete": {
+      "title": "Konfirmasi penghapusan",
+      "message": "Operasi ini tidak dapat dibatalkan"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Konsol Skrip"
+    },
+    "qrViewer": {
+      "title": "Subscription QR Code"
+    }
+  }
+}

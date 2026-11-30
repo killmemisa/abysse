@@ -1,0 +1,317 @@
+{
+  "page": {
+    "tooltips": {
+      "lightweightMode": "轻量模式",
+      "manual": "使用手册",
+      "settings": "首页设置"
+    },
+    "cards": {
+      "trafficStats": "流量统计",
+      "networkSettings": "网络设置",
+      "proxyMode": "代理模式"
+    },
+    "settings": {
+      "cards": {
+        "profile": "订阅卡",
+        "currentProxy": "当前代理卡",
+        "network": "网络设置卡",
+        "proxyMode": "代理模式卡",
+        "traffic": "流量统计卡",
+        "tests": "网站测试卡",
+        "ip": "IP 信息卡",
+        "clashInfo": "Clash 信息卡",
+        "systemInfo": "系统信息卡"
+      },
+      "title": "首页设置"
+    },
+    "title": "首页"
+  },
+  "components": {
+    "proxyTun": {
+      "status": {
+        "systemProxyEnabled": "系统代理已启用，您的应用将通过代理访问网络",
+        "systemProxyDisabled": "系统代理已关闭，建议大多数用户打开此选项",
+        "tunModeServiceRequired": "TUN 模式需要服务模式，请先安装服务",
+        "tunModeEnabled": "TUN 模式已启用，应用将通过虚拟网卡访问网络",
+        "tunModeDisabled": "TUN 模式已关闭，适用于特殊应用"
+      },
+      "tooltips": {
+        "systemProxy": "修改操作系统的代理设置，如果开启失败，可手动修改操作系统的代理设置",
+        "tunMode": "TUN 模式可以接管所有应用流量，适用于特殊不遵循系统代理设置的应用"
+      }
+    },
+    "clashInfo": {
+      "title": "Clash 信息",
+      "fields": {
+        "coreVersion": "内核版本",
+        "systemProxyAddress": "系统代理地址",
+        "mixedPort": "混合代理端口",
+        "uptime": "运行时间",
+        "rulesCount": "规则数量"
+      }
+    },
+    "systemInfo": {
+      "title": "系统信息",
+      "fields": {
+        "osInfo": "操作系统信息",
+        "autoLaunch": "开机自启",
+        "runningMode": "运行模式",
+        "lastCheckUpdate": "最后检查更新",
+        "vergeVersion": "Abysse 版本"
+      },
+      "actions": {
+        "settings": "设置"
+      },
+      "badges": {
+        "notRunning": "内核未运行",
+        "adminMode": "管理员模式",
+        "serviceMode": "服务模式",
+        "sidecarMode": "用户模式",
+        "adminServiceMode": "管理员 + 服务模式"
+      }
+    },
+    "ipInfo": {
+      "title": "IP 信息",
+      "labels": {
+        "ip": "IP",
+        "asn": "自治域",
+        "isp": "服务商",
+        "org": "组织",
+        "location": "位置",
+        "timezone": "时区",
+        "autoRefresh": "自动刷新",
+        "unknown": "未知"
+      },
+      "errors": {
+        "load": "获取 IP 信息失败",
+        "loadWithDetails": "获取 IP 信息失败：{{message}}",
+        "noServices": "暂无可用的 IP 检测服务"
+      }
+    },
+    "currentProxy": {
+      "title": "当前节点",
+      "actions": {
+        "refreshDelay": "延迟测试"
+      },
+      "labels": {
+        "globalMode": "全局模式",
+        "directMode": "直连模式",
+        "group": "代理组",
+        "proxy": "节点",
+        "noActiveNode": "暂无激活的代理节点"
+      },
+      "status": {
+        "testing": "测试中",
+        "untested": "未测试",
+        "error": "错误",
+        "timeout": "超时",
+        "latencyHigh": "延迟较高",
+        "latencyMedium": "延迟中等",
+        "latencyGood": "延迟良好",
+        "latencyExcellent": "延迟极佳",
+        "uninitialized": "未初始化",
+        "noProxyNode": "无代理节点"
+      }
+    },
+    "tests": {
+      "title": "网站测试"
+    },
+    "traffic": {
+      "metrics": {
+        "uploadSpeed": "上传速度",
+        "downloadSpeed": "下载速度",
+        "activeConnections": "活跃连接",
+        "memoryUsage": "内核占用"
+      },
+      "legends": {
+        "upload": "上传",
+        "download": "下载"
+      },
+      "patterns": {
+        "minutes": "{{time}} 分钟"
+      },
+      "unknownTime": "未知时间",
+      "chartStyles": {
+        "smooth": "平滑",
+        "linear": "线性"
+      },
+      "diagnostics": "数据点：{{points}} | 压缩后：{{compressed}} | 帧率：{{fps}}"
+    },
+    "clashMode": {
+      "errors": {
+        "communication": "内核通信错误，请重启电脑再试"
+      },
+      "labels": {
+        "rule": "规则",
+        "global": "全局",
+        "direct": "直连"
+      },
+      "descriptions": {
+        "rule": "基于预设规则智能判断流量走向，提供灵活的代理策略",
+        "global": "所有流量均通过代理服务器，适用于需要全局科学上网的场景",
+        "direct": "所有流量不经过代理节点，但经过 Clash 内核转发连接目标服务器，适用于需要通过内核进行分流的特定场景"
+      }
+    }
+  },
+  "abysse": {
+    "loading": "正在检查连接…",
+    "connecting": "正在连接…",
+    "disconnecting": "正在断开…",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "connect": "连接",
+    "disconnect": "断开",
+    "server": "服务器",
+    "chooseServer": "选择服务器",
+    "getStarted": "从订阅开始",
+    "addSubscription": "添加订阅",
+    "byDelay": "按延迟",
+    "defaultOrder": "默认顺序",
+    "testDelay": "延迟",
+    "searchServer": "国家或服务器",
+    "directMode": "已开启直连模式。可在高级设置中更改模式。",
+    "ms": "ms",
+    "testing": "正在测量延迟",
+    "noMeasurement": "暂无测量结果——服务器可能仍然可用",
+    "noServers": "未找到服务器",
+    "tagline": "私密连接",
+    "connectionSection": "连接",
+    "appSection": "应用",
+    "diagnostics": "诊断",
+    "advanced": "高级",
+    "minimize": "最小化",
+    "maximize": "最大化 / 还原",
+    "connectionError": "无法切换连接。详细信息请查看应用日志。",
+    "selectionError": "无法完成服务器切换。请检查所选服务器后重试。",
+    "delayError": "无法完成延迟测试。详细信息请查看日志。",
+    "serversError": "无法加载服务器。请在诊断中检查内核。",
+    "trafficStats": "流量统计",
+    "download": "下载",
+    "upload": "上传",
+    "perSecond": "/s",
+    "totalTraffic": "总计",
+    "subscriptionTraffic": "订阅流量",
+    "unknownLimit": "未提供流量上限",
+    "subscriptionHint": "粘贴服务商提供的订阅链接，Abysse 会在这里添加其服务器。",
+    "subscriptionActivationError": "订阅已保存，但无法启用。请重试启用，或在“订阅”中检查。",
+    "subscriptionPasteError": "无法读取剪贴板。请用 Ctrl+V 粘贴链接。",
+    "subscriptionRetryActivation": "重试启用",
+    "servers": "服务器",
+    "interrupted": "VPN 连接已中断",
+    "slowConnect": "连接时间比平时更长",
+    "of": "/",
+    "validUntil": "有效期至 {{date}}",
+    "protection": {
+      "applied": "Kill switch 已开启：服务已确认直接连接被阻止。",
+      "off": "Kill switch 已关闭：没有内核时，应用会直接访问互联网。",
+      "unknown": "正在检查保护状态。"
+    },
+    "modeNote": {
+      "global": "所有流量都经过服务器。订阅规则和模块目前不适用。",
+      "direct": "直连。即使 VPN 已连接，流量也会绕过服务器。",
+      "change": "更改"
+    },
+    "globe": {
+      "you": "你",
+      "againConnect": "再点一次以连接",
+      "againSwitch": "再点一次以切换",
+      "againPick": "再点一次以选择",
+      "already": "已连接",
+      "servers": "服务器：{{count}}",
+      "liveDeclared": "连接数：{{count}} · 出口国家由订阅声明",
+      "liveMeasured": "连接数：{{count}} · 出口国家按 IP 测得",
+      "unknownExit": "经由国家未知节点的连接数：{{count}}"
+    },
+    "pickerHints": {
+      "pick": "选择",
+      "connect": "连接",
+      "close": "关闭"
+    },
+    "network": {
+      "you": "你的地址",
+      "youNote": "直接查询，不经过 VPN",
+      "serverNote": "出口地址，经此服务器查询",
+      "isp": "运营商",
+      "organization": "组织",
+      "location": "位置",
+      "timezone": "时区",
+      "ip": "IP 地址",
+      "showIp": "显示 IP 地址",
+      "hideIp": "隐藏 IP 地址",
+      "refresh": "刷新",
+      "loading": "正在查询…",
+      "declared": "服务器名称标注的是另一个国家：{{country}}",
+      "failures": {
+        "notActiveProfile": "该服务器不属于正在运行的订阅。",
+        "coreUnavailable": "内核没有响应。",
+        "routeUnavailable": "检查路由尚未就绪，请重新连接。",
+        "nodeUnavailable": "内核目前无法使用这台服务器。",
+        "routeNotConfirmed": "内核未确认经过这台服务器的路由。",
+        "busy": "正在进行区域检查，稍后再查询。",
+        "noAnswer": "地理位置服务均未响应。"
+      },
+      "never": "尚未查询：添加订阅后会查询一次。点击刷新可立即查询。",
+      "refreshFailed": "刷新失败。{{reason}}显示的是之前的结果。"
+    },
+    "deep": {
+      "title": "深度检测：依次通过列表中的每台服务器下载 1 MB",
+      "running": "检测中…",
+      "passed": "{{seconds}} 秒下载 1 MB",
+      "stalled": "在 {{size}} KB 处中断",
+      "stalledHint": "服务器有响应，但传输在 1 MB 中的 {{size}} KB 处停止——这是俄罗斯 DPI 的阻断方式。它的延迟可能看起来正常，但无法使用。",
+      "noAnswer": "无响应",
+      "busy": "忙碌",
+      "unavailable": "未检测"
+    },
+    "check": {
+      "noSubscription": {
+        "title": "没有订阅：流量直连",
+        "note": "VPN 已开启，但没有可用的服务器转发流量。请添加订阅或断开连接。"
+      },
+      "noServer": {
+        "title": "未选择服务器：流量直连",
+        "note": "请在下方选择服务器，或断开连接"
+      },
+      "offline": {
+        "title": "没有网络",
+        "note": "此电脑未连接到网络：请检查网线或 Wi-Fi。网络恢复后，VPN 会自动恢复。"
+      },
+      "timeout": {
+        "title": "服务器无响应",
+        "note": "8 秒内没有响应：服务器已关闭或被封锁。Abysse 会继续检查，你也可以选择其他服务器。"
+      },
+      "rejected": {
+        "title": "服务器拒绝了连接",
+        "note": "服务器不接受订阅中的密钥。请更新订阅或选择其他服务器。"
+      },
+      "failed": {
+        "title": "无法连接到服务器",
+        "note": "与服务器的连接不断中断。请选择其他服务器；详情见“日志”。"
+      }
+    },
+    "proxyOnly": "系统代理不会让所有程序都走 VPN：游戏、通话和其他 UDP 流量将直连"
+  },
+  "serviceOnboarding": {
+    "welcome": "欢迎使用 Abysse",
+    "heading": "服务安装",
+    "description": "TUN 模式和“无 VPN 时阻止联网”都需要 Abysse 系统服务。有了它，无需以管理员身份运行应用。",
+    "permission": "系统会请求管理员授权",
+    "restart": "Abysse 随后通过服务重启",
+    "manual": "然后 TUN 模式会自动开启",
+    "install": "安装服务",
+    "retry": "重试",
+    "checkTitle": "服务检查",
+    "checking": "正在检查服务…",
+    "installing": "正在安装服务…",
+    "starting": "正在启动内核…",
+    "connecting": "正在开启 TUN…",
+    "restarting": "正在重启 Abysse…",
+    "failed": "设置未能完成，可以重试。",
+    "stateUnavailable": "无法检查服务状态，请重新检查。",
+    "serviceNotReady": "服务尚未就绪。检查通过之前，Abysse 不会重启。",
+    "coreNotReady": "服务已就绪，但内核尚未启动。请重新检查，无需重启应用。",
+    "tunNotReady": "服务已安装，但未能开启 TUN，请重试。",
+    "restartIncomplete": "服务已就绪，但重启未完成。请重试，或从托盘完全退出 Abysse 后重新打开。",
+    "permissionDeclined": "管理员授权请求已被拒绝，服务尚未设置。请点击“重试”并确认该请求。"
+  }
+}

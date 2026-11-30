@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "有効なサブスクリプションのサーバーがホーム画面に表示されます。",
+      "introEmpty": "サブスクリプションを追加するとサーバーが表示されます。",
+      "updateAll": "すべて更新",
+      "fromFile": "ファイルから",
+      "add": "サブスクリプションを追加",
+      "tools": "その他の操作",
+      "importPlaceholder": "プロバイダーのサブスクリプションリンクを貼り付け",
+      "importing": "インポート中…",
+      "pasteFailed": "クリップボードを読み取れませんでした。Ctrl+V でリンクを貼り付けてください。",
+      "emptyTitle": "サブスクリプションはまだありません",
+      "emptyHint": "プロバイダーのリンクを貼り付けると、サーバーがホーム画面と惑星に表示されます。設定ファイルがある場合は「ファイルから」で追加してください。",
+      "loading": "サブスクリプションを読み込み中…",
+      "readFailed": "サブスクリプション一覧を取得できませんでした。",
+      "retry": "再試行",
+      "list": "その他のサブスクリプション",
+      "extensions": "すべてのサブスクリプション向け拡張",
+      "extensionsHint": "各サブスクリプション自身の拡張の後に適用されます",
+      "merge": "グローバル Merge",
+      "mergeHint": "設定を補う YAML：独自のルール、DNS、ポート",
+      "script": "グローバル Script",
+      "scriptHint": "コア起動前に最終設定を変更する JavaScript",
+      "edit": "編集",
+      "openFile": "ファイルを開く",
+      "extensionMore": "その他の操作：{{name}}",
+      "scriptLogError": "スクリプトでエラーが発生しました。コンソールを開いてください",
+      "create": "新しいプロファイル",
+      "createNote": "名前とダウンロード設定付きのリンクまたはファイル",
+      "batchNote": "複数選択して削除・並べ替え",
+      "runtimeNote": "コアが使用している最終ファイル",
+      "batchSelected": "選択中：{{count}}",
+      "batchHint": "ハンドルをドラッグして順序を変更できます。",
+      "deleteSelection": "選択したサブスクリプション（{{count}}）を削除しますか？この操作は元に戻せません。"
+    },
+    "actions": {
+      "updateAll": "すべてのプロファイルを更新",
+      "viewRuntimeConfig": "実行時のプロファイルを表示",
+      "reactivate": "プロファイルを再アクティブ化",
+      "import": "インポート"
+    },
+    "batch": {
+      "actions": {
+        "delete": "選択したプロファイルを削除",
+        "selectAll": "すべて選択",
+        "deselectAll": "すべての選択を解除",
+        "done": "完了"
+      },
+      "summary": {
+        "selected": "選択済み",
+        "items": "アイテム"
+      },
+      "title": "バッチ操作"
+    },
+    "importForm": {
+      "placeholder": "プロファイルファイルのURL",
+      "actions": {
+        "paste": "貼り付け",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Invalid profile URL. Please enter a URL starting with http:// or https://",
+        "onlyYaml": "YAMLファイルのみサポートされています。",
+        "createFailed": "プロファイルの作成に失敗しました",
+        "deleteFailed": "プロファイルの削除に失敗しました",
+        "enhanceFailed": "プロファイルの再適用に失敗しました",
+        "importFailed": "プロファイルのインポートに失敗しました",
+        "openFailed": "プロファイルを開けませんでした",
+        "readFailed": "プロファイルの読み込みに失敗しました",
+        "reorderFailed": "プロファイルの並べ替えに失敗しました",
+        "switchFailed": "プロファイルの切り替えに失敗しました",
+        "updateFailed": "プロファイルの更新に失敗しました",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Clashプロキシを使用してもインポートに失敗しました。",
+        "importNeedsRefresh": "Profile imported but may need manual refresh",
+        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "profileSwitched": "プロファイルが切り替えられました。",
+        "profileReactivated": "プロファイルが再アクティブ化されました。",
+        "switchBusy": "Profile switch is already in progress",
+        "batchDeleted": "選択したプロファイルが正常に削除されました",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Force refresh completed",
+        "discardedKeys": "拡張設定またはスクリプトが、アプリ設定で管理される {{keys}} を書き込んだため、その値は破棄されました",
+        "emergencyRefreshFailed": "Emergency refresh failed: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "プロファイルデータが利用できません。クリックして強制的に更新します"
+      }
+    },
+    "title": "プロファイル",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "使用中",
+      "file": "ファイル",
+      "expired": "期限切れ",
+      "use": "使用する",
+      "switching": "切り替え中…",
+      "update": "更新",
+      "directNote": "Once, without the VPN",
+      "copyLink": "リンクをコピー",
+      "copied": "サブスクリプションのリンクをコピーしました",
+      "copyFailed": "リンクをコピーできませんでした",
+      "edit": "編集",
+      "editFor": "「{{name}}」を編集",
+      "more": "その他",
+      "moreFor": "「{{name}}」のその他の操作",
+      "updateFor": "「{{name}}」を更新",
+      "reload": "ファイルを再読み込み",
+      "modules": "モジュール",
+      "modulesNote": "各サービスの通信の送り先",
+      "qr": "QR コードを表示",
+      "qrNote": "スマートフォンにサブスクリプションを追加するため",
+      "home": "プロバイダーのサイト",
+      "rules": "サブスクリプションのルール",
+      "proxies": "サブスクリプションのサーバー",
+      "groups": "サブスクリプションのグループ",
+      "merge": "Merge 拡張",
+      "script": "Script 拡張",
+      "editFile": "プロファイルファイルを編集",
+      "openFile": "プロファイルファイルを開く",
+      "runtime": "現在の設定",
+      "reactivate": "プロファイルを再起動",
+      "reactivateNote": "開いている接続は閉じられます",
+      "delete": "サブスクリプションを削除",
+      "deleteMessage": "「{{name}}」を削除しますか？この操作は元に戻せません。",
+      "select": "「{{name}}」を選択",
+      "order": "「{{name}}」を移動",
+      "fileSource": "ファイル {{name}}",
+      "of": "/ {{total}}",
+      "remaining": "残り {{amount}}",
+      "noLimit": "上限の指定なし",
+      "usedOf": "{{used}} / {{total}}",
+      "usedNoLimit": "{{used}}、上限の指定なし",
+      "localNote": "このプロファイルはリンクからダウンロードされません。ファイルを更新して「ファイルを再読み込み」を押してください。",
+      "servers": "サーバー",
+      "expires": "有効期限",
+      "notProvided": "指定なし",
+      "updated": "最終更新",
+      "autoUpdate": "自動更新",
+      "updateRoute": "更新経路",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "データなし",
+      "autoLocal": "不要（ローカルファイル）",
+      "autoOffSettings": "設定でオフ",
+      "autoOffProfile": "このサブスクリプションではオフ",
+      "autoNone": "スケジュールなし",
+      "everyHours": "{{hours}} 時間ごと",
+      "everyMinutes": "{{minutes}} 分ごと",
+      "inTime": "{{time}}後",
+      "nextTime": "次回は{{time}}後",
+      "missed": "前回は失敗",
+      "hours": "{{hours}} 時間",
+      "minutes": "{{minutes}} 分",
+      "hoursMinutes": "{{hours}} 時間 {{minutes}} 分",
+      "hwidSent": "HTTPS で送信",
+      "hwidWithheld": "送信しない",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "クリックしてサブスクリプションをインポート"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "ファイルを選択"
+    },
+    "menu": {
+      "home": "ホーム",
+      "select": "使用する",
+      "shareQrCode": "Share QR Code",
+      "editInfo": "情報を編集",
+      "editFile": "ファイルを編集",
+      "editRules": "ルールを編集",
+      "editProxies": "ノードを編集",
+      "editGroups": "プロキシグループを編集",
+      "extendConfig": "拡張上書き設定",
+      "extendScript": "拡張スクリプト",
+      "openFile": "ファイルを開く",
+      "update": "更新",
+      "updateViaProxy": "Update via proxy"
+    },
+    "more": {
+      "global": {
+        "merge": "Global Extend Config",
+        "script": "Global Extend Script"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Click to show last update time",
+        "showNext": "Click to show next update"
+      },
+      "status": {
+        "lastUpdateFailed": "前回の更新に失敗しました。",
+        "nextUp": "次回の更新",
+        "noSchedule": "予定がありません。",
+        "unknown": "不明",
+        "autoUpdateDisabled": "自動更新が無効になっています。"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "新規プロファイルを作成",
+        "edit": "プロファイルを編集"
+      },
+      "fields": {
+        "type": "タイプ",
+        "description": "説明",
+        "subscriptionUrl": "サブスクリプションURL",
+        "userAgent": "ユーザーエージェント",
+        "httpTimeout": "HTTP Request Timeout",
+        "updateInterval": "更新間隔",
+        "acceptInvalidCerts": "Allows Invalid Certificates (Danger)",
+        "allowAutoUpdate": "Allow Auto Update"
+      },
+      "types": {
+        "remote": "リモート",
+        "local": "ローカル"
+      },
+      "errors": {
+        "typeRequired": "プロファイルの種類を選択してください",
+        "urlRequired": "サブスクリプションURLを入力してください",
+        "uidMissing": "プロファイル識別子がありません",
+        "saveFailed": "プロファイルの保存に失敗しました"
+      },
+      "warnings": {
+        "frequentUpdate": "間隔が短いとその頻度でコアが再読み込みされ、既存の接続が切断されます。{{minutes}} 分（24 時間）を推奨します。"
+      }
+    },
+    "proxiesEditor": {
+      "title": "ノードを編集",
+      "placeholders": {
+        "multiUri": "複数のURIは改行で区切ってください（Base64エンコードに対応）"
+      },
+      "actions": {
+        "prepend": "前置プロキシノードを追加",
+        "append": "後置プロキシノードを追加"
+      }
+    },
+    "groupsEditor": {
+      "title": "プロキシグループを編集",
+      "errors": {
+        "nameRequired": "プロキシグループ名は必須です",
+        "nameExists": "プロキシグループ名はすでに存在します"
+      },
+      "fields": {
+        "type": "プロキシグループタイプ",
+        "name": "プロキシグループ名",
+        "icon": "プロキシグループアイコン",
+        "proxies": "プロキシを導入",
+        "provider": "プロキシプロバイダーを導入",
+        "healthCheckUrl": "ヘルスチェックURL",
+        "expectedStatus": "期待するステータスコード",
+        "interval": "チェック間隔",
+        "maxFailedTimes": "最大失敗回数",
+        "interfaceName": "出力インターフェース",
+        "routingMark": "ルーティングマーク",
+        "filter": "ノードをフィルタリング",
+        "excludeFilter": "除外ノード",
+        "excludeType": "除外ノードタイプ",
+        "includeAll": "すべての出力プロキシ、プロキシプロバイダーを導入",
+        "includeAllProxies": "すべての出力プロキシを導入",
+        "includeAllProviders": "すべてのプロキシプロバイダーを導入"
+      },
+      "toggles": {
+        "lazy": "遅延モード",
+        "disableUdp": "UDPを無効にする",
+        "hidden": "プロキシグループを隠す"
+      },
+      "actions": {
+        "prepend": "前置プロキシグループを追加",
+        "append": "後置プロキシグループを追加"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "文書を整形する"
+      },
+      "messages": {
+        "readOnly": "読み取り専用モードでは編集できません。"
+      },
+      "enhance": {
+        "globalMerge": "すべてのプロファイルに適用され、アプリ設定の後にマージされます。後続のグローバルスクリプト、プロファイル拡張設定・スクリプトで結果を変更できます。",
+        "globalScript": "すべてのプロファイルに適用され、グローバル拡張設定のマージ結果を受け取ります。後続のプロファイル拡張設定・スクリプトで結果を変更できます。",
+        "profileMerge": "このプロファイルのみに適用され、グローバル拡張設定・スクリプトの後にマージされます。後続のプロファイルスクリプトで結果を変更できます。",
+        "profileScript": "このプロファイルのみに適用され、プロファイル拡張設定のマージ結果を受け取ります。アプリ設定が再適用される前の最後の拡張ステップです。",
+        "order": "実行順序：元のプロファイル → アプリ設定 → <globalMerge>グローバル拡張設定</globalMerge> → <globalScript>グローバル拡張スクリプト</globalScript> → <profileMerge>プロファイル拡張設定</profileMerge> → <profileScript>プロファイル拡張スクリプト</profileScript> → アプリ設定の再適用",
+        "settingsPriority": "注意：アプリ設定が管理するフィールドは、最終的にアプリ設定の値が優先されます。拡張設定やスクリプトでこれらのフィールドを変更しても反映されません。"
+      }
+    },
+    "confirmDelete": {
+      "title": "削除を確認",
+      "message": "この操作は元に戻せません"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "スクリプトコンソール出力"
+    },
+    "qrViewer": {
+      "title": "Subscription QR Code"
+    }
+  }
+}

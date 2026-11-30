@@ -1,0 +1,317 @@
+{
+  "page": {
+    "tooltips": {
+      "lightweightMode": "Hafif Mod",
+      "manual": "Kılavuz",
+      "settings": "Ana Sayfa Ayarları"
+    },
+    "cards": {
+      "trafficStats": "Trafik İstatistikleri",
+      "networkSettings": "Ağ Ayarları",
+      "proxyMode": "Vekil Modu"
+    },
+    "settings": {
+      "cards": {
+        "profile": "Profil Kartı",
+        "currentProxy": "Geçerli Vekil Kartı",
+        "network": "Ağ Ayarları Kartı",
+        "proxyMode": "Vekil Modu Kartı",
+        "traffic": "Trafik İstatistikleri Kartı",
+        "tests": "Web Sitesi Testleri Kartı",
+        "ip": "IP Bilgi Kartı",
+        "clashInfo": "Clash Bilgi Kartları",
+        "systemInfo": "Sistem Bilgi Kartları"
+      },
+      "title": "Ana Sayfa Ayarları"
+    },
+    "title": "Ana Sayfa"
+  },
+  "components": {
+    "proxyTun": {
+      "status": {
+        "systemProxyEnabled": "Sistem vekil'i etkinleştirildi, uygulamalarınız vekil üzerinden ağa erişecek",
+        "systemProxyDisabled": "Sistem vekil'i devre dışı, çoğu kullanıcı için bu seçeneği açmanız önerilir",
+        "tunModeServiceRequired": "TUN modu hizmet modu gerektirir, lütfen önce hizmeti kurun",
+        "tunModeEnabled": "TUN modu etkinleştirildi, uygulamalar sanal ağ kartı üzerinden ağa erişecek",
+        "tunModeDisabled": "TUN modu devre dışı, özel uygulamalar için uygundur"
+      },
+      "tooltips": {
+        "systemProxy": "İşletim sisteminin vekil ayarlarını değiştirmek için etkinleştirin. Etkinleştirme başarısız olursa, işletim sisteminin proxy ayarlarını manuel olarak değiştirin",
+        "tunMode": "TUN modu tüm uygulama trafiğini ele alabilir, sistem vekil ayarlarını takip etmeyen özel uygulamalar için uygundur"
+      }
+    },
+    "clashInfo": {
+      "title": "Clash Bilgisi",
+      "fields": {
+        "coreVersion": "Çekirdek Sürümü",
+        "systemProxyAddress": "Sistem Vekil Adresi",
+        "mixedPort": "Karma Port",
+        "uptime": "Çalışma Süresi",
+        "rulesCount": "Kural Sayısı"
+      }
+    },
+    "systemInfo": {
+      "title": "Sistem Bilgisi",
+      "fields": {
+        "osInfo": "İşletim Sistemi Bilgisi",
+        "autoLaunch": "Otomatik Başlatma",
+        "runningMode": "Çalışma Modu",
+        "lastCheckUpdate": "Son Güncelleme Kontrolü",
+        "vergeVersion": "Abysse Sürümü"
+      },
+      "actions": {
+        "settings": "Ayarlar"
+      },
+      "badges": {
+        "notRunning": "Çekirdek çalışmıyor",
+        "adminMode": "Yönetici Modu",
+        "serviceMode": "Hizmet Modu",
+        "sidecarMode": "Kullanıcı Modu",
+        "adminServiceMode": "Yönetici + Hizmet Modu"
+      }
+    },
+    "ipInfo": {
+      "title": "IP Bilgisi",
+      "labels": {
+        "ip": "IP",
+        "asn": "ASN",
+        "isp": "ISP",
+        "org": "Kuruluş",
+        "location": "Konum",
+        "timezone": "Saat Dilimi",
+        "autoRefresh": "Otomatik yenile",
+        "unknown": "Bilinmiyor"
+      },
+      "errors": {
+        "load": "IP bilgisi alınamadı",
+        "loadWithDetails": "IP bilgisi alınamadı: {{message}}",
+        "noServices": "Kullanılabilir IP algılama hizmeti yok"
+      }
+    },
+    "currentProxy": {
+      "title": "Geçerli Düğüm",
+      "actions": {
+        "refreshDelay": "Gecikme kontrolü"
+      },
+      "labels": {
+        "globalMode": "Küresel Mod",
+        "directMode": "Doğrudan Mod",
+        "group": "Grup",
+        "proxy": "Vekil",
+        "noActiveNode": "Aktif vekil düğümü yok"
+      },
+      "status": {
+        "testing": "Test ediliyor",
+        "untested": "Test edilmedi",
+        "error": "Hata",
+        "timeout": "Zaman aşımı",
+        "latencyHigh": "Yüksek gecikme",
+        "latencyMedium": "Orta gecikme",
+        "latencyGood": "İyi gecikme",
+        "latencyExcellent": "Mükemmel gecikme",
+        "uninitialized": "Başlatılmadı",
+        "noProxyNode": "Proxy düğümü yok"
+      }
+    },
+    "tests": {
+      "title": "Web Sitesi Testleri"
+    },
+    "traffic": {
+      "metrics": {
+        "uploadSpeed": "Yükleme Hızı",
+        "downloadSpeed": "İndirme Hızı",
+        "activeConnections": "Aktif Bağlantılar",
+        "memoryUsage": "Çekirdek Kullanımı"
+      },
+      "legends": {
+        "upload": "Yükleme",
+        "download": "İndirme"
+      },
+      "patterns": {
+        "minutes": "{{time}} Dakika"
+      },
+      "unknownTime": "Bilinmeyen zaman",
+      "chartStyles": {
+        "smooth": "Yumuşak",
+        "linear": "Doğrusal"
+      },
+      "diagnostics": "Nokta: {{points}} | Sıkıştırılmış: {{compressed}} | FPS: {{fps}}"
+    },
+    "clashMode": {
+      "errors": {
+        "communication": "Çekirdek iletişim hatası, lütfen bilgisayarınızı yeniden başlatıp tekrar deneyin"
+      },
+      "labels": {
+        "rule": "Kural Modu",
+        "global": "Küresel Mod",
+        "direct": "Doğrudan Mod"
+      },
+      "descriptions": {
+        "rule": "Vekilleri kural kümesine göre otomatik olarak seçer.",
+        "global": "Tüm ağ isteklerini seçili vekil üzerinden iletir.",
+        "direct": "Vekili atlar ve internete doğrudan bağlanır."
+      }
+    }
+  },
+  "abysse": {
+    "loading": "Checking connection…",
+    "connecting": "Connecting…",
+    "disconnecting": "Disconnecting…",
+    "connected": "Connected",
+    "disconnected": "Not connected",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "server": "Server",
+    "chooseServer": "Choose a server",
+    "getStarted": "Start with a subscription",
+    "addSubscription": "Add a subscription",
+    "byDelay": "By latency",
+    "defaultOrder": "Default order",
+    "testDelay": "Latency",
+    "searchServer": "Find a country or server",
+    "directMode": "Direct mode is enabled. Change the mode in advanced settings.",
+    "ms": "ms",
+    "testing": "Measuring latency",
+    "noMeasurement": "No measurement — the server may still work",
+    "noServers": "No servers found",
+    "tagline": "PRIVATE CONNECTION",
+    "connectionSection": "Connection",
+    "appSection": "Application",
+    "diagnostics": "Diagnostics",
+    "advanced": "Advanced",
+    "minimize": "Minimize",
+    "maximize": "Maximize / restore",
+    "connectionError": "Could not change the connection. Details are available in the application logs.",
+    "selectionError": "Could not finish switching servers. Check the selection and try again.",
+    "delayError": "Could not complete the latency test. Details are available in the logs.",
+    "serversError": "Could not load servers. Check the core in Diagnostics.",
+    "trafficStats": "Traffic statistics",
+    "download": "Download",
+    "upload": "Upload",
+    "perSecond": "/s",
+    "totalTraffic": "Total",
+    "subscriptionTraffic": "Subscription traffic",
+    "unknownLimit": "Limit not provided",
+    "subscriptionHint": "Paste the subscription link from your provider. Abysse will add its servers here.",
+    "subscriptionActivationError": "The subscription is saved, but could not be activated. Retry activation or check it in Subscriptions.",
+    "subscriptionPasteError": "Could not read the clipboard. Paste the link using Ctrl+V.",
+    "subscriptionRetryActivation": "Retry activation",
+    "servers": "Sunucular",
+    "interrupted": "VPN bağlantısı kesildi",
+    "slowConnect": "Bağlanmak her zamankinden uzun sürüyor",
+    "of": "/",
+    "validUntil": "{{date}} tarihine kadar geçerli",
+    "protection": {
+      "applied": "Kill switch açık: hizmet doğrudan bağlantıların engellendiğini onayladı.",
+      "off": "Kill switch kapalı: çekirdek olmadan uygulamalar internete doğrudan erişir.",
+      "unknown": "Koruma durumu kontrol ediliyor."
+    },
+    "modeNote": {
+      "global": "Her şey sunucudan geçer. Abonelik kuralları ve modüller şu anda geçerli değil.",
+      "direct": "Doğrudan. VPN bağlıyken bile trafik sunucuları atlar.",
+      "change": "Değiştir"
+    },
+    "globe": {
+      "you": "Siz",
+      "againConnect": "bağlanmak için bir kez daha",
+      "againSwitch": "geçmek için bir kez daha",
+      "againPick": "seçmek için bir kez daha",
+      "already": "zaten bağlı",
+      "servers": "Servers: {{count}}",
+      "liveDeclared": "Bağlantılar: {{count}} · çıkış ülkesini abonelik bildiriyor",
+      "liveMeasured": "Bağlantılar: {{count}} · çıkış ülkesi IP ile ölçüldü",
+      "unknownExit": "Ülkesi bilinmeyen düğümler üzerinden bağlantılar: {{count}}"
+    },
+    "pickerHints": {
+      "pick": "seç",
+      "connect": "bağlan",
+      "close": "kapat"
+    },
+    "network": {
+      "you": "Your address",
+      "youNote": "Asked directly, past the VPN",
+      "serverNote": "Exit address, asked through this server",
+      "isp": "Provider",
+      "organization": "Organization",
+      "location": "Location",
+      "timezone": "Time zone",
+      "ip": "IP address",
+      "showIp": "Show the IP address",
+      "hideIp": "Hide the IP address",
+      "refresh": "Refresh",
+      "loading": "Looking up…",
+      "declared": "The server's name declares another country: {{country}}",
+      "failures": {
+        "notActiveProfile": "The server is not in the running subscription.",
+        "coreUnavailable": "The core does not answer.",
+        "routeUnavailable": "The check route is not ready yet. Reconnect.",
+        "nodeUnavailable": "The core cannot use this server now.",
+        "routeNotConfirmed": "The core did not confirm the route through this server.",
+        "busy": "A region check is running; asking again shortly.",
+        "noAnswer": "No geolocation service answered."
+      },
+      "never": "Not looked up yet: it is looked up once, after a subscription is added. Press refresh to look it up now.",
+      "refreshFailed": "Could not refresh. {{reason}} The earlier answer is shown."
+    },
+    "deep": {
+      "title": "Deep check: download 1 MB through each listed server in turn",
+      "running": "checking…",
+      "passed": "1 MB in {{seconds}} s",
+      "stalled": "cut at {{size}} KB",
+      "stalledHint": "The server answered, but the transfer stopped at {{size}} KB of 1 MB, the way Russian DPI cuts connections. Its delay can look fine, but it won't work.",
+      "noAnswer": "no answer",
+      "busy": "busy",
+      "unavailable": "not checked"
+    },
+    "check": {
+      "noSubscription": {
+        "title": "No subscription: traffic goes direct",
+        "note": "The VPN is on, but there is no server to send traffic through. Add a subscription or disconnect."
+      },
+      "noServer": {
+        "title": "No server selected: traffic goes direct",
+        "note": "Choose a server below or disconnect."
+      },
+      "offline": {
+        "title": "No network",
+        "note": "This computer is not connected to a network: check the cable or Wi-Fi. The VPN comes back by itself once the network returns."
+      },
+      "timeout": {
+        "title": "The server isn't responding",
+        "note": "No answer in 8 seconds: the server is down or blocked. Abysse keeps checking; you can choose another server."
+      },
+      "rejected": {
+        "title": "The server refused the connection",
+        "note": "The server didn't accept the subscription's keys. Update the subscription or choose another server."
+      },
+      "failed": {
+        "title": "Can't connect to the server",
+        "note": "The connection to the server keeps breaking off. Choose another server; details are in Logs."
+      }
+    },
+    "proxyOnly": "The system proxy doesn't carry every program through the VPN: games, calls and other UDP go direct."
+  },
+  "serviceOnboarding": {
+    "welcome": "Welcome to Abysse",
+    "heading": "Set up TUN",
+    "description": "TUN needs the Abysse system service. It lets you connect without running the app as an administrator.",
+    "permission": "Your system will ask for administrator approval.",
+    "restart": "Abysse will restart automatically after installation.",
+    "manual": "TUN will turn on automatically after installation.",
+    "install": "Install service",
+    "retry": "Try again",
+    "checkTitle": "Service check",
+    "checking": "Checking service…",
+    "installing": "Installing service…",
+    "starting": "Waiting for the core to start…",
+    "connecting": "Enabling TUN…",
+    "restarting": "Restarting Abysse…",
+    "failed": "Setup could not finish. You can try again.",
+    "stateUnavailable": "Could not check the service. Try checking again.",
+    "serviceNotReady": "The service is not ready yet. Abysse will only restart after verification succeeds.",
+    "coreNotReady": "The service is ready, but the core has not started yet. Try checking again; no app restart is needed.",
+    "tunNotReady": "The service is installed, but TUN could not be enabled. Try again.",
+    "restartIncomplete": "The service is ready, but the restart did not finish. Try again, or quit Abysse from the tray and reopen it.",
+    "permissionDeclined": "The administrator approval was declined, so the service isn't set up. Try again and confirm the request."
+  }
+}

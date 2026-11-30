@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 122">
+  <title>Abysse</title>
+  <style>
+    @media (max-width: 120px) {
+      path[stroke-width] { stroke-width: 2.1px; }
+    }
+  </style>
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".82" d="M8 91C16 74 37 59 69 65c18 4 27 15 19 21-8 7-29 4-36-4"/>
+    <path stroke-width=".9" d="M23 80c5 10 20 12 35 2 23-15 55-54 86-70 6-3 10-4 14-4"/>
+    <path stroke-width=".78" d="M112 34C96 25 80 26 61 37 43 48 33 64 40 67c8 4 28-7 43-18 21-16 37-31 56-38 10-4 19-6 24-5"/>
+    <path fill="white" stroke="none" d="M157 7c-3 4-12 17-21 31l-16 26c-5 8-9 15-7 17 2 4 8 1 16-7-7 9-16 14-20 10-4-4 .5-13 6-23l17-26c8-13 17-23 25-28Z"/>
+    <path stroke-width=".82" d="M75 62c12-10 28-13 43-11 9 2 19 3 27 0"/>
+    <path stroke-width=".85" d="M123 80c14-12 30-25 45-43 9-11 13-20 10-21-5-2-17 9-26 22"/>
+    <path fill="white" stroke="none" d="M175 19c-9 8-16 20-24 33l-15 23c-2 3-3 5-3 8l-4 2c-1-3 1-9 4-14l17-26c9-13 18-22 25-26Z"/>
+    <path stroke-width=".9" d="M130 84c9-11 19-22 27-25 7-3 9 2 5 8-6 10-20 19-27 18-3 0-4-1-4-3"/>
+    <path fill="white" stroke="none" d="M160 59c6-2 6 3 2 9-3 5-9 10-15 14-4 2-7 3-10 3 6-2 11-5 16-11 6-6 12-15 7-15Z"/>
+    <path stroke-width=".78" d="M154 76c5 3 11-1 17-7l10-10"/>
+    <path fill="white" stroke="none" d="M182 57c-5 6-11 15-15 22-2 4 0 6 3 5 6-2 16-12 22-19-5 8-16 19-22 21-7 2-9-3-5-11l9-14Z"/>
+    <path fill="white" stroke="none" d="M199 57l5-1c-7 10-13 20-19 31-7 11-17 22-27 27-4 2-7 2-8 2 10-3 20-14 28-27 8-14 14-23 21-32Z"/>
+    <path stroke-width=".85" d="M158 113c-9 5-19 4-15-4 4-9 16-16 35-22 14-6 23-16 37-30"/>
+    <g id="ess">
+      <path stroke-width=".82" d="M202 72c5-6 12-11 17-18 2-3 3-5 3-6"/>
+      <path fill="white" stroke="none" d="M222 47c0 7-2 13-5 19-4 9-7 16-13 19-4 3-9 2-10-1 2 2 6 1 9-2 5-4 9-14 12-20 3-5 6-10 7-15Z"/>
+      <path stroke-width=".82" d="M201 75c-6 1-10 6-7 9 5 5 15 1 23-4 7-5 11-9 18-16"/>
+    </g>
+    <use href="#ess" transform="translate(23)"/>
+    <path stroke-width=".92" d="M250 74c9-4 20-12 17-15-4-4-16 3-23 11"/>
+    <path fill="white" stroke="none" d="M260 59c-8 5-16 15-18 21-2 5 2 7 7 5 8-2 16-8 23-15-6 8-15 15-24 17-7 2-12-1-11-6 1-8 12-19 23-22Z"/>
+    <path stroke-width=".83" d="M248 86c10-1 22-13 32-20 15-10 31-14 45-11"/>
+  </g>
+</svg>

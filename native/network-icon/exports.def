@@ -1,0 +1,4 @@
+LIBRARY abysse-network-icon
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

@@ -1,0 +1,1152 @@
+{
+  "page": {
+    "actions": {
+      "manual": "Bedienungsanleitung",
+      "telegram": "Telegram-Kanal",
+      "github": "GitHub-Projektadresse"
+    },
+    "actionsGroupLabel": "Einstellungslinks",
+    "title": "Einstellungen",
+    "categories": {
+      "system": "System",
+      "appearance": "Interface",
+      "core": "Core & network",
+      "advanced": "Advanced"
+    }
+  },
+  "sections": {
+    "system": {
+      "title": "Systemeinstellungen",
+      "toggles": {
+        "tunMode": "Virtual Network Interface-Modus",
+        "systemProxy": "Systemproxy"
+      },
+      "tooltips": {
+        "silentStart": "Die Anwendung wird im Hintergrund gestartet, ohne dass das Programmfenster angezeigt wird.",
+        "logProtection": "Checks limits on startup and every 30 seconds; this is not a retention period. Above 50 MB or 128 files in the app log folder, removes the oldest archives while keeping current logs. Files are not deleted by age. Individual logs and entries are also size-limited; core and service logs rotate separately. Turning this off restores standard cleanup and rotation.",
+        "subscriptionHwid": "When adding or updating subscriptions, send their server a stable hash of the system device identifier and OS version information. Used for device binding. The original device identifier is not sent. This data is sent only over HTTPS and only to the server named in the subscription address."
+      },
+      "fields": {
+        "autoLaunch": "Automatischer Start",
+        "silentStart": "Leiser Start",
+        "logProtection": "Limit log storage",
+        "subscriptionHwid": "Send HWID to subscriptions"
+      },
+      "notifications": {
+        "tunMode": {
+          "autoDisabled": "TUN-Modus automatisch deaktiviert, weil der Dienst nicht verfügbar ist",
+          "autoDisableFailed": "TUN-Modus konnte nicht automatisch deaktiviert werden"
+        }
+      }
+    },
+    "proxyControl": {
+      "tooltips": {
+        "systemProxy": "Ändern Sie die Proxy-Einstellungen des Betriebssystems. Wenn die Aktivierung fehlschlägt, können Sie die Proxy-Einstellungen des Betriebssystems manuell ändern.",
+        "tunMode": "Der TUN-Modus (Virtual Network Interface) übernimmt den gesamten Systemverkehr. Wenn dieser Modus aktiviert ist, muss der Systemproxy nicht geöffnet werden.",
+        "tunUnavailable": "TUN-Modus erfordert Service-Modus oder Administrator-Modus"
+      },
+      "actions": {
+        "installService": "Service installieren",
+        "uninstallService": "Dienst deinstallieren",
+        "switchToServiceMode": "In den Dienstmodus wechseln"
+      },
+      "fields": {
+        "systemProxy": "Systemproxy",
+        "tunMode": "Virtual Network Interface-Modus"
+      },
+      "messages": {
+        "installedCheckProxy": "Der Dienst ist installiert und der Kern läuft über ihn. Prüfen Sie den Systemproxy-Schalter und wiederholen Sie Ihre Änderung, falls sie nicht übernommen wurde.",
+        "installedCoreNotOnService": "Der Dienst ist installiert, der Kern läuft aber nicht über ihn. Prüfen Sie den Kern und versuchen Sie es erneut.",
+        "installedProxyRestored": "Der Dienst ist installiert, der Kern läuft darüber, und Ihre Systemproxy-Änderung wurde angewendet."
+      }
+    },
+    "externalController": {
+      "title": "Adresse des externen Controllers",
+      "fields": {
+        "enable": "Externen Controller aktivieren",
+        "address": "Adresse des externen Controllers",
+        "secret": "API-Zugangsschlüssel"
+      },
+      "placeholders": {
+        "address": "Erforderlich",
+        "secret": "Empfohlene Einstellung"
+      },
+      "tooltips": {
+        "copy": "In die Zwischenablage kopieren"
+      },
+      "messages": {
+        "addressRequired": "Die Controller-Adresse darf nicht leer sein",
+        "secretRequired": "Der API-Zugangsschlüssel darf nicht leer sein",
+        "copyFailed": "Kopieren fehlgeschlagen",
+        "controllerCopied": "API-Port in die Zwischenablage kopiert",
+        "secretCopied": "API-Schlüssel in die Zwischenablage kopiert"
+      }
+    },
+    "externalCors": {
+      "title": "Externe CORS-Konfiguration",
+      "fields": {
+        "allowPrivateNetwork": "Zugriff auf privates Netzwerk erlauben",
+        "allowedOrigins": "Erlaubte Ursprünge"
+      },
+      "placeholders": {
+        "origin": "Bitte eine gültige URL eingeben"
+      },
+      "actions": {
+        "add": "Hinzufügen"
+      },
+      "messages": {
+        "alwaysIncluded": "Immer enthaltene Ursprünge: {{urls}}"
+      },
+      "tooltips": {
+        "open": "Einstellungen für externe CORS"
+      }
+    },
+    "appearance": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "clash": {
+      "title": "Clash-Einstellungen",
+      "form": {
+        "fields": {
+          "allowLan": "Netzwerkverbindung im lokalen Netzwerk zulassen",
+          "dnsOverwrite": "DNS-Überschreibung",
+          "ipv6": "IPv6",
+          "unifiedDelay": "Einheitliche Latenz",
+          "logLevel": "Protokolliergrad",
+          "portConfig": "Port-Konfiguration",
+          "external": "Externe Steuerung",
+          "webUI": "Web-Oberfläche",
+          "clashCore": "Clash-Kern",
+          "updateGeoData": "Geo-Daten aktualisieren",
+          "tunnels": {
+            "title": "Tunnel-Verwaltung",
+            "localAddr": "Lokale Abhöradresse",
+            "localPort": "Lokaler Abhörport",
+            "targetAddr": "Zieladresse",
+            "targetPort": "Zielport",
+            "proxyGroup": "Proxy-Gruppe",
+            "proxyNode": "Proxy-Knoten",
+            "protocols": "Protokoll",
+            "existing": "Vorhandene Tunnel",
+            "default": "Aktueller Konfiguration folgen",
+            "optional": "Optional",
+            "messages": {
+              "incomplete": "Bitte alle erforderlichen Tunnel-Felder ausfüllen",
+              "invalidLocalAddr": "Ungültige lokale Abhöradresse",
+              "invalidLocalPort": "Ungültiger lokaler Abhörport",
+              "invalidTargetAddr": "Ungültige Zieladresse",
+              "invalidTargetPort": "Ungültiger Zielport"
+            },
+            "actions": {
+              "add": "Hinzufügen",
+              "addNew": "Neuen Tunnel hinzufügen"
+            }
+          },
+          "realityMlkem": "Post-quantum key exchange in Reality (recommended)"
+        },
+        "tooltips": {
+          "networkInterface": "Netzwerkschnittstelle",
+          "unifiedDelay": "Wenn die einheitliche Latenz aktiviert ist, werden zwei Latenztests durchgeführt, um die Latenzunterschiede zwischen verschiedenen Knotentypen aufgrund von Verbindungsaufbau und anderen Faktoren zu eliminieren.",
+          "logLevel": "Dies wirkt sich nur auf die Kernprotokolldateien im Verzeichnis Service im Protokollverzeichnis aus.",
+          "realityMlkem": "Reality nodes whose subscription doesn't decide this offer the server the X25519MLKEM768 key exchange, as browsers and Xray clients do. Recent Xray servers refuse Mihomo without it. Turn it off only if an old server stops connecting."
+        },
+        "options": {
+          "logLevel": {
+            "debug": "Debug",
+            "info": "Info",
+            "warning": "Warn",
+            "error": "Error",
+            "silent": "Silent"
+          }
+        }
+      }
+    },
+    "coreUpdates": {
+      "title": "Core updates",
+      "stable": "Stable",
+      "description": "Official MetaCubeX/mihomo releases. Updates are checked and installed only when you choose.",
+      "current": "Installed version",
+      "previous": "Rollback version",
+      "noBackup": "Available after an update",
+      "available": "Mihomo {{version}} is available",
+      "upToDate": "There are no newer stable updates.",
+      "notChecked": "Updates have not been checked yet",
+      "installed": "Mihomo {{version}} is installed.",
+      "rolledBack": "Mihomo {{version}} has been restored.",
+      "check": "Check for updates",
+      "install": "Install {{version}}",
+      "rollback": "Restore {{version}}",
+      "refresh": "Refresh status",
+      "interruption": "Installing or restoring the core briefly interrupts the connection while Mihomo restarts.",
+      "confirmInstall": "Update Mihomo",
+      "confirmRollback": "Restore the previous core",
+      "installNotice": "Install {{to}}? The current version {{from}} will be saved so you can restore it if problems occur.",
+      "rollbackNotice": "Restore the saved version {{version}}? Your profiles and settings will be kept.",
+      "windowsApproval": "Your system may ask for administrator approval to update the Abysse service core. Keep the application open until the operation finishes.",
+      "locationHint": "Install stable core updates and restore the previous version in Settings → System.",
+      "errors": {
+        "load": "Could not read the core status",
+        "check": "Could not check for updates",
+        "install": "Core update failed",
+        "rollback": "Could not restore the previous core"
+      },
+      "progress": {
+        "load": "Reading the core status…",
+        "check": "Checking the official releases…",
+        "install": "Downloading, checking and installing the core…",
+        "rollback": "Restoring and starting the previous core…",
+        "busy": "A core operation is in progress…"
+      }
+    },
+    "serverCheck": {
+      "title": "Server checks",
+      "about": {
+        "button": "About Abysse Ping",
+        "how": "Checks servers one at a time through the proxy, with a limited request rate. The response must match the expected HTTP status. “Check failed” does not mean the server is blocked and does not prevent connecting.",
+        "schedule": "One server at a time · 1 s pause · 8 s timeout · retry after 10 s. The auto-check runs once when the app starts and after a new subscription is added and activated.",
+        "groups": "In this mode, Fastest, fallback and load-balancing groups use manual selection. Turning it off restores the subscription settings."
+      },
+      "measurement": "Measurement",
+      "measurementHint": "Both options send a HEAD request through the server being checked. Unified delay measures a repeat request within the same test.",
+      "standardHttp": "Standard HTTP",
+      "unifiedDefault": "Unified delay (default)",
+      "url": "Check URL",
+      "urlHintPing": "By default, a lightweight HTTPS request to Cloudflare.",
+      "urlHintStandard": "Standard mode uses the group URL first, then the shared URL, then the standard HTTP address.",
+      "defaultUrl": "Default",
+      "cloudflareHttp": "Cloudflare · HTTP 204 (standard)",
+      "customUrl": "Custom address…",
+      "customUrlLabel": "Custom check URL",
+      "expectedStatus": "Expected HTTP status",
+      "expectedStatusStandard": "Standard addresses accept only 204 No Content.",
+      "expectedStatusCustom": "A check passes only with this response code, usually 200 or 204.",
+      "timeout": "Timeout, ms",
+      "timeoutLabel": "Check timeout",
+      "timeoutPing": "Fixed at 8000 ms in Abysse Ping.",
+      "timeoutStandard": "The standard value is 10000 ms.",
+      "autoCheck": "Standard auto-check",
+      "autoCheckPing": "Paused while Abysse Ping is on. Your saved choice returns when you turn it off.",
+      "autoCheckStandard": "Periodically checks the current server.",
+      "autoCheckInterval": "Auto-check interval, min",
+      "autoCheckIntervalLabel": "Auto-check interval",
+      "progress": "Checking {{completed}}/{{total}}",
+      "retryIn": "Retry in {{seconds}} s",
+      "failed": "Check failed",
+      "errors": {
+        "busy": "Wait for the current check to finish",
+        "integerRange": "Enter a whole number from {{min}} to {{max}}",
+        "invalidUrl": "Enter a valid HTTP or HTTPS address"
+      },
+      "deep": {
+        "title": "Deep check button",
+        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
+      }
+    },
+    "geoData": {
+      "title": "GEO database updates",
+      "description": "IP and domain GEO databases update separately from subscriptions and provider rule lists.",
+      "lastUpdate": "Last successful update",
+      "unknown": "No successful update recorded yet",
+      "history": "The last successful GEO update operation through Abysse, manually or on schedule. Subscription and rule-provider updates do not change this date. Bundled databases and earlier updates are not counted as a new update.",
+      "update": "Update GEO databases",
+      "updating": "Updating…",
+      "loading": "Checking update date…",
+      "success": "GEO databases updated",
+      "loadFailed": "Could not read the last update date",
+      "updateFailed": "Could not complete the GEO database update",
+      "retry": "Check again",
+      "autoUpdate": "Update GEO databases automatically",
+      "autoUpdateInfo": "Background updates at the selected interval while Abysse is running. The schedule persists across launches. Failed updates retry after the selected interval; manual updates remain available. Turning this off allows an in-progress download to finish.",
+      "interval": "Update interval",
+      "intervalLabel": "GEO update interval",
+      "intervalInfo": "Default means every 24 hours, counted from the last successful update, including manual updates. Downloads run after the core starts without delaying the VPN connection."
+    },
+    "networkIcon": {
+      "label": "Wi-Fi icon with VPN",
+      "tooltip": "When TUN is on, Windows shows a wired-network icon even if the computer is on Wi-Fi. This setting draws the Wi-Fi icon over it when the internet comes only through Wi-Fi; with any other connection the usual icon stays. Clicking the icon opens the usual Windows menu. This is an experiment: Abysse builds itself into the Windows taskbar (File Explorer), so your antivirus may take notice. After you turn it off the usual icon is back at once, and the module leaves File Explorer when File Explorer or the computer restarts.",
+      "statusFailed": "Could not get the module state",
+      "checking": "Checking the module state…",
+      "states": {
+        "disabled": "Experiment: builds into the Windows taskbar, your antivirus may take notice",
+        "waitingTun": "Waiting for TUN to run",
+        "active": "System icon replaced with Wi-Fi",
+        "waitingIcon": "Standard icon · waiting for the wired network icon",
+        "ethernet": "Connected through another adapter · standard icon",
+        "ambiguous": "Several active adapters · standard icon",
+        "offline": "No physical connection · standard icon",
+        "unknown": "Could not detect the connection · standard icon",
+        "signalUnavailable": "Windows does not report the Wi-Fi signal · standard icon",
+        "waitingExplorer": "Waiting for the Windows taskbar",
+        "layoutUnsupported": "This taskbar is not supported · standard icon",
+        "unsupportedWindows": "This version of Windows is not supported",
+        "attachFailed": "Could not attach to the taskbar · standard icon",
+        "moduleError": "Module error · restart File Explorer to retry",
+        "helperStopped": "Module stopped · turn the setting off and on again to retry",
+        "moduleMissing": "The module is missing from this build",
+        "alreadyRunning": "Another copy of Abysse is already running the module",
+        "moduleUnavailable": "Module unavailable · standard icon"
+      },
+      "switchFailed": "Could not switch the Wi-Fi icon"
+    },
+    "taskbarClock": {
+      "label": "Taskbar clock in another time zone",
+      "tooltip": "The taskbar clock and date show the chosen zone's time while Windows keeps its own time zone: for example, Windows runs on London time and the taskbar shows Tokyo time. The format is the system's, and Windows itself applies daylight saving time. The calendar that opens from the clock, its tooltip and the rest of Windows stay in the system time zone. This is an experiment: Abysse builds itself into the Windows taskbar (File Explorer), so your antivirus may take notice. If the clock's layout or format is not recognised, the usual clock stays. Turning it off or quitting Abysse brings the usual clock back at once.",
+      "zone": "Time zone",
+      "zonePlaceholder": "Choose a time zone",
+      "preview": "It's {{time}} there now",
+      "switchFailed": "Could not switch the taskbar clock",
+      "states": {
+        "disabled": "Experiment: builds into the Windows taskbar, your antivirus may take notice",
+        "noZone": "Choose a time zone below",
+        "waitingClock": "Waiting for the taskbar clock",
+        "active": "The taskbar clock shows the chosen zone's time",
+        "layoutUnsupported": "This clock is not recognised · usual time",
+        "formatUnsupported": "The clock format is not recognised · usual time",
+        "zoneUnknown": "Windows does not know this time zone · usual time",
+        "attachFailed": "Could not attach to the taskbar · usual time"
+      }
+    }
+  },
+  "components": {
+    "verge": {
+      "basic": {
+        "title": "Abysse-Grundeinstellungen",
+        "actions": {
+          "browse": "Durchsuchen"
+        },
+        "trayOptions": {
+          "showMainWindow": "Hauptfenster anzeigen",
+          "showTrayMenu": "Tray-Menü anzeigen",
+          "disable": "Deaktivieren"
+        },
+        "fields": {
+          "language": "Spracheinstellungen",
+          "themeMode": "Thema",
+          "trayClickEvent": "Tray-Klickereignis",
+          "copyEnvType": "Umgebungsvariablentyp kopieren",
+          "startPage": "Startseite",
+          "startupScript": "Startskript",
+          "themeSetting": "Thema-Einstellungen",
+          "layoutSetting": "Layout-Einstellungen",
+          "misc": "Sonstige Einstellungen",
+          "hotkeySetting": "Tastenkombinationseinstellungen"
+        }
+      },
+      "advanced": {
+        "title": "Abysse-Erweiterte Einstellungen",
+        "tooltips": {
+          "backupInfo": "Unterstützt die Sicherung von Konfigurationsdateien über WebDAV",
+          "openConfDir": "Wenn die Software fehlerhaft funktioniert, !sichern Sie! alle Dateien in diesem Verzeichnis, löschen Sie sie und starten Sie die Software neu.",
+          "liteMode": "GUI-Oberfläche schließen, nur den Kern laufen lassen",
+          "autoCheckUpdates": "After the start and every 6 hours"
+        },
+        "actions": {
+          "copyVersion": "Version kopieren"
+        },
+        "notifications": {
+          "latestVersion": "Sie verwenden bereits die neueste Version",
+          "versionCopied": "Version in die Zwischenablage kopiert",
+          "updateChecking": "Checking…",
+          "updateLatest": "You have the latest version · checked {{time}}",
+          "updateNeverChecked": "Not checked yet",
+          "updateAvailable": "Version {{version}} is available",
+          "updateReady": "Version {{version}} is downloaded and waits to be installed"
+        },
+        "fields": {
+          "backupSetting": "Sicherungseinstellungen",
+          "runtimeConfig": "Aktuelle Konfiguration",
+          "openConfDir": "Konfigurationsverzeichnis",
+          "openCoreDir": "Kernverzeichnis",
+          "openLogsDir": "Protokollverzeichnis",
+          "checkUpdates": "Auf Updates prüfen",
+          "openDevTools": "Entwicklertools öffnen",
+          "liteModeSettings": "Einstellungen für den Leichtgewichtigen Modus",
+          "exit": "Beenden",
+          "exportDiagnostics": "Diagnoseinformationen exportieren",
+          "vergeVersion": "Abysse-Version",
+          "upstreamProject": "Based on Clash Verge Rev 2.5.9",
+          "autoCheckUpdates": "Check for updates automatically"
+        }
+      },
+      "theme": {
+        "title": "Thema-Einstellungen",
+        "fields": {
+          "primaryColor": "Hauptfarbe",
+          "secondaryColor": "Sekundärfarbe",
+          "primaryText": "Haupttextfarbe",
+          "secondaryText": "Sekundärtextfarbe",
+          "infoColor": "Informationsfarbe",
+          "warningColor": "Warnfarbe",
+          "errorColor": "Fehlerfarbe",
+          "successColor": "Erfolgsfarbe",
+          "fontFamily": "Schriftfamilie",
+          "cssInjection": "CSS-Einbindung"
+        },
+        "actions": {
+          "editCss": "CSS bearbeiten"
+        },
+        "dialogs": {
+          "editCssTitle": "CSS bearbeiten"
+        }
+      },
+      "layout": {
+        "title": "Layout-Einstellungen",
+        "fields": {
+          "preferSystemTitlebar": "System-Titelleiste bevorzugen",
+          "trafficGraph": "Verkehrsdiagramm",
+          "memoryUsage": "Kern-Speichernutzung",
+          "proxyGroupIcon": "Proxy-Gruppen-Symbol",
+          "toastPosition": "Toast-Position",
+          "hoverNavigator": "Buchstaben-Navigation beim Darüberfahren",
+          "hoverNavigatorDelay": "Verzögerung der Buchstaben-Navigation",
+          "navIcon": "Navigationsleiste-Symbol",
+          "collapseNavBar": "Navigationsleiste einklappen",
+          "trayIcon": "Tray-Symbol",
+          "proxyGroupsDisplayMode": "Anzeigemodus der Proxy-Gruppen",
+          "showOutboundModesInline": "Ausgangsmodi direkt im Tray-Menü anzeigen",
+          "commonTrayIcon": "Standard-Tray-Symbol",
+          "systemProxyTrayIcon": "Systemproxy-Tray-Symbol",
+          "tunTrayIcon": "TUN-Modus-Tray-Symbol",
+          "enableTrayIcon": "Tray-Symbol aktivieren",
+          "enableTraySpeed": "Tray-Geschwindigkeit aktivieren",
+          "pauseRenderTrafficStatsOnBlur": "Rendering der Verkehrsstatistiken bei Fokusverlust pausieren"
+        },
+        "tooltips": {
+          "hoverNavigator": "Beim Darüberfahren mit der Maus über die Buchstaben automatisch zur passenden Proxy-Gruppe scrollen",
+          "hoverNavigatorDelay": "Wartezeit vor dem automatischen Scrollen beim Darüberfahren, in Millisekunden"
+        },
+        "options": {
+          "icon": {
+            "monochrome": "Monochromes Symbol",
+            "colorful": "Farbiges Symbol",
+            "disable": "Deaktivieren"
+          },
+          "toastPosition": {
+            "topLeft": "Oben links",
+            "topRight": "Oben rechts",
+            "bottomLeft": "Unten links",
+            "bottomRight": "Unten rechts"
+          },
+          "proxyGroupsDisplayMode": {
+            "default": "Standard",
+            "inline": "Inline",
+            "disable": "Deaktiviert"
+          }
+        }
+      }
+    }
+  },
+  "modals": {
+    "clashPort": {
+      "title": "Port-Konfiguration",
+      "fields": {
+        "mixed": "Mischter Proxy-Port",
+        "socks": "SOCKS-Proxy-Port",
+        "http": "HTTP(S)-Proxy-Port",
+        "redir": "Redir-Transparenter Proxy-Port",
+        "tproxy": "TPROXY-Transparenter Proxy-Port"
+      },
+      "actions": {
+        "random": "Zufälliger Port"
+      },
+      "messages": {
+        "portInUse": "Port {{port}} wird bereits verwendet",
+        "runningPort": "Aktuell verwendeter Port: {{port}}",
+        "duplicatePort": "Aktivierte Listener müssen unterschiedliche Ports verwenden",
+        "invalidPort": "Geben Sie einen Port zwischen 1 und 65535 ein",
+        "saved": "Port-Einstellungen gespeichert",
+        "saveFailed": "Port-Einstellungen konnten nicht gespeichert werden",
+        "automaticFallback": "Port {{oldPort}} ist belegt, daher läuft diese Sitzung auf {{newPort}}. Die Einstellung bleibt unverändert und {{oldPort}} wird beim nächsten Start erneut versucht.",
+        "automaticFallbackFailed": "Der automatische Wechsel des gemischten Proxy-Ports ist fehlgeschlagen: {{error}}",
+        "portTooLow": "Der Port muss mindestens 1000 sein",
+        "portTooHigh": "Der Port darf höchstens 65535 sein"
+      }
+    },
+    "clashCore": {
+      "variants": {
+        "release": "Stabile Version",
+        "alpha": "Alpha-Version"
+      }
+    },
+    "liteMode": {
+      "title": "Einstellungen für den Leichtgewichtigen Modus",
+      "actions": {
+        "enterNow": "Sofort in den Leichtgewichtigen Modus wechseln"
+      },
+      "toggles": {
+        "autoEnter": "Automatisch in den Leichtgewichtigen Modus wechseln"
+      },
+      "tooltips": {
+        "autoEnter": "Wenn diese Option aktiviert ist, wird der Leichtgewichtige Modus automatisch aktiviert, nachdem das Fenster für eine bestimmte Zeit geschlossen wurde."
+      },
+      "fields": {
+        "delay": "Verzögerung beim automatischen Wechsel in den Leichtgewichtigen Modus"
+      },
+      "messages": {
+        "autoEnterHint": "Nach dem Schließen des Fensters wird der Leichtgewichtige Modus automatisch nach {{n}} Minuten aktiviert."
+      }
+    },
+    "backup": {
+      "title": "Sicherungseinstellungen",
+      "tabs": {
+        "local": "Lokale Sicherung",
+        "webdav": "WebDAV-Sicherung"
+      },
+      "actions": {
+        "selectTarget": "Sicherungsziel auswählen",
+        "backup": "Sichern",
+        "export": "Exportieren",
+        "exportBackup": "Sicherung exportieren",
+        "importBackup": "Sicherung importieren",
+        "deleteBackup": "Sicherung löschen",
+        "restore": "Wiederherstellen",
+        "restoreBackup": "Sicherung wiederherstellen",
+        "viewHistory": "Verlauf anzeigen"
+      },
+      "fields": {
+        "webdavUrl": "WebDAV-Serveradresse http(s)://",
+        "username": "Benutzername",
+        "info": "Sicherungen werden lokal im Datenverzeichnis der App gespeichert. Über die Liste unten können Sie sie wiederherstellen oder löschen."
+      },
+      "messages": {
+        "webdavUrlRequired": "Die WebDAV-Serveradresse darf nicht leer sein",
+        "invalidWebdavUrl": "Ungültiges Format für die WebDAV-Serveradresse",
+        "usernameRequired": "Der Benutzername darf nicht leer sein",
+        "passwordRequired": "Das Passwort darf nicht leer sein",
+        "webdavConfigSaved": "WebDAV-Konfiguration erfolgreich gespeichert",
+        "webdavConfigSaveFailed": "Speichern der WebDAV-Konfiguration fehlgeschlagen: {{error}}",
+        "backupCreated": "Sicherung erfolgreich erstellt",
+        "backupFailed": "Sicherung fehlgeschlagen: {{error}}",
+        "localBackupCreated": "Lokale Sicherung erfolgreich erstellt",
+        "localBackupFailed": "Lokale Sicherung fehlgeschlagen",
+        "restoreSuccess": "Wiederherstellung erfolgreich. Die App wird in 1 Sekunde neu starten.",
+        "localBackupExported": "Lokale Sicherung erfolgreich exportiert",
+        "localBackupExportFailed": "Lokale Sicherung konnte nicht exportiert werden",
+        "localBackupImported": "Lokale Sicherung erfolgreich importiert",
+        "localBackupImportFailed": "Lokale Sicherung konnte nicht importiert werden: {{error}}",
+        "webdavRefreshSuccess": "WebDAV erfolgreich aktualisiert",
+        "webdavRefreshFailed": "WebDAV-Aktualisierung fehlgeschlagen: {{error}}",
+        "confirmDelete": "Diese Sicherungsdatei wirklich löschen?",
+        "confirmRestore": "Diese Sicherungsdatei wirklich wiederherstellen?"
+      },
+      "auto": {
+        "title": "Automatische Sicherung",
+        "scheduleLabel": "Geplante Sicherung aktivieren",
+        "scheduleHelper": "Erstellt im eingestellten Abstand lokale Sicherungen im Hintergrund.",
+        "intervalLabel": "Sicherungsintervall",
+        "changeLabel": "Bei wichtigen Änderungen sichern",
+        "changeHelper": "Sichert automatisch, wenn sich die globale Konfig-Erweiterung oder das globale Erweiterungsskript ändert.",
+        "options": {
+          "hours": "Alle {{n}} Stunden",
+          "days": "Alle {{n}} Tage"
+        }
+      },
+      "manual": {
+        "title": "Manuelle Sicherung",
+        "local": "Erstellt einen Snapshot auf diesem Gerät, gespeichert im Datenverzeichnis der App.",
+        "webdav": "Lädt einen Snapshot auf Ihren WebDAV-Server hoch, sobald die Zugangsdaten eingetragen sind.",
+        "configureWebdav": "WebDAV einrichten"
+      },
+      "history": {
+        "title": "Sicherungsverlauf",
+        "summary": "{{count}} Sicherungen • neueste {{recent}}",
+        "empty": "Keine Sicherungen vorhanden",
+        "unknownPlatform": "unbekannt",
+        "unknownTime": "Unbekannte Zeit"
+      },
+      "webdav": {
+        "title": "WebDAV-Einstellungen"
+      },
+      "table": {
+        "filename": "Dateiname",
+        "backupTime": "Sicherungszeit",
+        "actions": "Aktionen",
+        "noBackups": "Keine Sicherungen vorhanden",
+        "rowsPerPage": "Zeilen pro Seite"
+      }
+    },
+    "misc": {
+      "title": "Sonstige Einstellungen",
+      "fields": {
+        "appLogLevel": "Anwendungs-Protokolliergrad",
+        "appLogMaxSize": "Maximale Größe des Anwendungsprotokolls",
+        "appLogMaxCount": "Maximale Anzahl der Anwendungsprotokolle",
+        "autoCloseConnections": "Verbindungen automatisch schließen",
+        "autoCheckUpdate": "Automatisch auf Updates prüfen",
+        "enableBuiltinEnhanced": "Eingebaute Verbesserungen aktivieren",
+        "proxyLayoutColumns": "Anzahl der Spalten im Proxy-Layout",
+        "autoLogClean": "Protokolle automatisch bereinigen",
+        "autoDelayDetection": "Automatische Latenzprüfung",
+        "autoDelayDetectionInterval": "Intervall für automatische Latenzprüfung",
+        "defaultLatencyTest": "Standard-Testlink",
+        "defaultLatencyTimeout": "Test-Timeout"
+      },
+      "tooltips": {
+        "autoCloseConnections": "Wenn der ausgewählte Knoten in der Proxy-Gruppe oder der Proxy-Modus geändert wird, werden die bestehenden Verbindungen geschlossen.",
+        "enableBuiltinEnhanced": "Kompatibilitätsbehandlung der Konfigurationsdatei",
+        "autoDelayDetection": "Überprüft regelmäßig im Hintergrund die Latenz des aktuellen Knotens",
+        "defaultLatencyTest": "Dies wird nur für HTTP-Client-Anfragentests verwendet und hat keine Auswirkungen auf die Konfigurationsdatei."
+      },
+      "options": {
+        "proxyLayoutColumns": {
+          "auto": "Automatische Anzahl der Spalten"
+        },
+        "autoLogClean": {
+          "never": "Nie bereinigen",
+          "retainDays": "{{n}} Tage behalten"
+        },
+        "appLogLevel": {
+          "trace": "Trace",
+          "debug": "Debug",
+          "info": "Info",
+          "warn": "Warnings",
+          "error": "Errors",
+          "silent": "Off"
+        }
+      }
+    },
+    "update": {
+      "title": "Neue Version v{{version}}",
+      "actions": {
+        "goToRelease": "Zur Veröffentlichungsseite gehen",
+        "update": "Aktualisieren"
+      },
+      "messages": {
+        "breakChangeError": "Dies ist eine wichtige Aktualisierung. Die In-App-Aktualisierung wird nicht unterstützt. Bitte deinstallieren Sie die Software und laden Sie die neue Version manuell herunter und installieren Sie sie.",
+        "available": "Eine neue Version ist verfügbar"
+      },
+      "alerts": {
+        "note": "Hinweis",
+        "tip": "Tipp",
+        "important": "Wichtig",
+        "warning": "Warnung",
+        "caution": "Achtung"
+      }
+    },
+    "sysproxy": {
+      "title": "Systemproxy-Einstellungen",
+      "fieldsets": {
+        "currentStatus": "Aktueller Systemproxy"
+      },
+      "fields": {
+        "enableStatus": "Aktivierungsstatus: ",
+        "serverAddr": "Serveradresse: ",
+        "pacUrl": "PAC-Adresse: ",
+        "proxyHost": "Proxy-Host",
+        "usePacMode": "PAC-Modus verwenden",
+        "proxyGuard": "Systemproxy-Schutz",
+        "guardDuration": "Proxy-Schutz-Intervall",
+        "alwaysUseDefaultBypass": "Immer die Standard-Umgehung verwenden",
+        "enableBypassCheck": "Proxy-Bypass-Format prüfen",
+        "proxyBypass": "Proxy-Umgehungseinstellungen: ",
+        "bypass": "Aktuelle Umgehung: ",
+        "pacScriptContent": "PAC-Skriptinhalt"
+      },
+      "tooltips": {
+        "proxyGuard": "Aktivieren Sie diese Option, um zu verhindern, dass andere Software die Proxy-Einstellungen des Betriebssystems ändert."
+      },
+      "messages": {
+        "durationTooShort": "Das Intervall des Proxy-Daemons darf nicht weniger als 1 Sekunde betragen.",
+        "invalidBypass": "Ungültiges Format für die Proxy-Umgehung",
+        "invalidProxyHost": "Ungültiges Format für den Proxy-Host"
+      },
+      "actions": {
+        "editPac": "Bearbeiten PAC"
+      }
+    },
+    "tun": {
+      "title": "Virtual Network Interface-Modus",
+      "fields": {
+        "stack": "TUN-Modus-Stack",
+        "device": "Gerätename",
+        "autoRoute": "Globale Routing automatisch einstellen",
+        "routeExcludeAddress": "Routen-Ausnahmeadressen",
+        "strictRoute": "Strenges Routing",
+        "autoDetectInterface": "Netzwerkschnittstelle automatisch auswählen",
+        "dnsHijack": "DNS-Hijacking",
+        "dnsMode": "DNS-Modus",
+        "mtu": "Maximale Übertragungseinheit",
+        "autoRedirect": "Automatische Umleitung"
+      },
+      "tooltips": {
+        "dnsHijack": "Mehrere DNS-Server durch Kommas trennen",
+        "dnsMode": "Auto behält das alte Verhalten bei; hijack erfordert Strenges Routing unter Windows oder Automatische Umleitung unter Linux",
+        "autoRedirect": "Richtet TCP-Umleitungen per nftables/iptables automatisch ein"
+      },
+      "messages": {
+        "applied": "Einstellungen angewendet",
+        "invalidRouteExcludeAddress": "Bitte geben Sie einen gültigen CIDR-Block ein",
+        "routeExcludeAddressHint": "Es werden nur IPv4-/IPv6-CIDR-Blöcke unterstützt, z. B. 192.168.0.0/16 oder fd00::/8",
+        "strictRouteHint": "Keeps DNS and IPv6 from going around the tunnel. IPv6 is then closed entirely, including the local address ::1.",
+        "strictRouteKillSwitch": "Off while the kill switch is on: it already keeps DNS and IPv6 inside the tunnel and leaves ::1 open. Your choice returns when protection is released."
+      }
+    },
+    "dns": {
+      "dialog": {
+        "title": "DNS-Überschreibung",
+        "profileScope": "Der DNS-Überschreibungsschalter wird für jedes Profil separat gespeichert und gilt nur für dieses Profil.",
+        "warning": "Wenn Sie sich nicht mit diesen Einstellungen auskennen, ändern Sie sie nicht und lassen Sie die DNS-Überschreibung deaktiviert."
+      },
+      "protection": {
+        "title": "DNS-Überschreibung aktivieren?",
+        "message": "Dieses Abonnement enthält eigene DNS-Einstellungen. Die DNS-Überschreibung kann sie ersetzen, sodass Knoten keine Verbindung herstellen oder manche Websites nicht laden. Trotzdem aktivieren?",
+        "enableAnyway": "Trotzdem aktivieren",
+        "keepDisabled": "Deaktiviert lassen",
+        "autoDisabled": "Die DNS-Überschreibung wurde deaktiviert, damit die eigenen DNS-Einstellungen des aktuellen Abonnements erhalten bleiben."
+      },
+      "sections": {
+        "general": "DNS-Einstellungen",
+        "fallbackFilter": "Rückfallfilter-Einstellungen",
+        "hosts": "Hosts-Einstellungen"
+      },
+      "fields": {
+        "enable": "DNS aktivieren",
+        "listen": "DNS-Lauschangabe",
+        "enhancedMode": "Erweiterter Modus",
+        "fakeIpRange": "Fake-IP-Bereich",
+        "fakeIpRange6": "Fake-IP-Bereich (IPv6)",
+        "fakeIpFilterMode": "Fake-IP-Filtermodus",
+        "ipv6": {
+          "label": "IPv6",
+          "description": "IPv6-DNS-Auflösung aktivieren"
+        },
+        "preferH3": {
+          "label": "HTTP/3 bevorzugen",
+          "description": "DNS DOH verwendet HTTP/3-Protokoll"
+        },
+        "respectRules": {
+          "label": "Routierungsregeln beachten",
+          "description": "DNS-Verbindungen folgen den Routierungsregeln"
+        },
+        "useHosts": {
+          "label": "Hosts verwenden",
+          "description": "Aktivieren Sie die Auflösung von Hosts über die hosts-Datei"
+        },
+        "useSystemHosts": {
+          "label": "System-Hosts verwenden",
+          "description": "Aktivieren Sie die Auflösung von Hosts über die System-hosts-Datei"
+        },
+        "directPolicy": {
+          "label": "Direkte Namenserver folgen der Strategie",
+          "description": "Ob die Namenserver-Strategie befolgt werden soll"
+        },
+        "defaultNameserver": {
+          "label": "Standard-Namenserver",
+          "description": "Standard-DNS-Server, die zum Auflösen von DNS-Servern verwendet werden"
+        },
+        "nameserver": {
+          "label": "Namenserver",
+          "description": "Liste der DNS-Server, getrennt durch Kommas"
+        },
+        "fallback": {
+          "label": "Rückfallserver",
+          "description": "Liste der Rückfall-DNS-Server, getrennt durch Kommas"
+        },
+        "proxy": {
+          "label": "Proxy-Server-Namenserver",
+          "description": "Proxy-Knoten-Namenserver, nur für die Auflösung der Domains von Proxy-Knoten verwendet, getrennt durch Kommas"
+        },
+        "directNameserver": {
+          "label": "Direkter Namenserver",
+          "description": "Direkter Ausgangs-Namenserver, unterstützt das Schlüsselwort system, getrennt durch Kommas"
+        },
+        "fakeIpFilter": {
+          "label": "Fake-IP-Filter",
+          "description": "Domains, die die Fake-IP-Auflösung überspringen, getrennt durch Kommas"
+        },
+        "nameserverPolicy": {
+          "label": "Namenserver-Strategie",
+          "description": "Domain-spezifischer DNS-Server, mehrere Server getrennt durch Semikolons, Format: domain=server1;server2"
+        },
+        "geoipFiltering": {
+          "label": "GeoIP-Filterung",
+          "description": "GeoIP-Rückfallfilterung aktivieren"
+        },
+        "geoipCode": "GeoIP-Ländercode",
+        "fallbackIpCidr": {
+          "label": "Rückfall-IP-CIDR",
+          "description": "IP-CIDRs, die keine Rückfallserver verwenden, getrennt durch Kommas"
+        },
+        "fallbackDomain": {
+          "label": "Rückfall-Domäne",
+          "description": "Domains, die Rückfallserver verwenden, getrennt durch Kommas"
+        },
+        "hosts": {
+          "label": "Hosts",
+          "description": "Benutzerdefinierte Zuordnung von Domains zu IPs oder Domains, getrennt durch Kommas"
+        }
+      },
+      "messages": {
+        "saved": "DNS-Einstellungen wurden gespeichert",
+        "configError": "Fehler in der DNS-Konfiguration:"
+      },
+      "errors": {
+        "invalid": "Ungültige Konfiguration",
+        "invalidYaml": "Ungültiges YAML-Format"
+      }
+    },
+    "webUI": {
+      "actions": {
+        "openUrl": "Link öffnen"
+      },
+      "title": "Web-Oberfläche",
+      "messages": {
+        "supportedPlaceholders": "Unterstützt %host, %port, %secret",
+        "placeholderInstruction": "Verwenden Sie %host, %port, %secret für Host, Port und Zugangsschlüssel"
+      },
+      "errors": {
+        "clashInfoUnavailable": "Verbindungsinformationen des Kerns sind nicht verfügbar",
+        "invalidServer": "Die Kern-Serveradresse „{{server}}“ ist ungültig",
+        "openFailed": "Web-UI konnte nicht geöffnet werden"
+      }
+    },
+    "hotkey": {
+      "toggles": {
+        "enableGlobal": "Globale Tastenkombinationen aktivieren"
+      },
+      "title": "Tastenkombinationseinstellungen",
+      "functions": {
+        "rule": "Regel-Modus",
+        "global": "Globaler Modus",
+        "openOrCloseDashboard": "Dashboard öffnen/schließen",
+        "toggleSystemProxy": "Systemproxy ein/ausschalten",
+        "toggleTunMode": "TUN-Modus ein/ausschalten",
+        "entryLightweightMode": "Leichtgewichtigen Modus betreten",
+        "direct": "Direktverbindungs-Modus",
+        "reactivateProfiles": "Abonnement erneut aktivieren"
+      }
+    },
+    "networkInterface": {
+      "title": "Netzwerkschnittstelle",
+      "fields": {
+        "ipAddress": "IP-Adresse",
+        "macAddress": "MAC-Adresse"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "clash": {
+        "configUpdateFailed": "Kernkonfiguration konnte nicht aktualisiert werden",
+        "modeUpdateFailed": "Proxy-Modus konnte nicht geändert werden",
+        "restartFailed": "Kern konnte nicht neu gestartet werden",
+        "startFailed": "Kern konnte nicht gestartet werden",
+        "serviceCoreStopped": "Der vom Dienst ausgeführte Kern wurde unerwartet beendet",
+        "stopFailed": "Kern konnte nicht gestoppt werden"
+      },
+      "clashService": {
+        "installFailed": "Dienst konnte nicht installiert werden",
+        "uninstallFailed": "Dienst konnte nicht deinstalliert werden",
+        "reinstallFailed": "Dienst konnte nicht neu installiert werden",
+        "repairFailed": "Dienst konnte nicht repariert werden",
+        "sidecarFailed": "Fortsetzung mit Sidecar fehlgeschlagen",
+        "coreAlreadyRunning": "Der Kern kann nicht gestartet werden: Ein Kernprozess läuft bereits. Beenden Sie die zugehörige App oder den verbliebenen Prozess und versuchen Sie es erneut. Wenn das Problem weiterhin besteht, starten Sie den Computer neu.",
+        "elevationDeclined": "The administrator approval was declined, so the service was left as it was.",
+        "killSwitchHeld": "The service can't be removed while blocking the internet without VPN (the kill switch) is on. Turn it off first."
+      },
+      "sysproxy": {
+        "privilegeRequired": "Systemproxy kann nicht gesetzt werden: macOS hat die Änderung mangels Berechtigung abgelehnt. Installieren Sie den Abysse-Dienst; als Administrator können Sie in den erweiterten Optionen unter Systemeinstellungen → Datenschutz & Sicherheit auch die Passwortpflicht für systemweite Einstellungen deaktivieren.",
+        "directFallback": "Systemproxy konnte nicht gesetzt werden; der Datenverkehr wurde auf eine direkte Verbindung zurückgesetzt.",
+        "guardStopped": "Der Systemproxy-Wächter wurde nach mehreren Fehlversuchen in Folge gestoppt. Der Systemproxy wird nicht mehr automatisch aufrechterhalten.",
+        "sidecarWhileServiceReady": "Der Systemproxy konnte nicht gesetzt werden: Der Abysse-Dienst ist bereit, der Kern läuft aber noch als Sidecar. Starten Sie den Kern neu, um in den Dienstmodus zu wechseln.",
+        "coreNotReady": "Der Systemproxy konnte nicht aktiviert werden, da der Kern nicht läuft. Starten Sie den Kern (oder installieren/reparieren Sie den Abysse-Dienst) und versuchen Sie es erneut.",
+        "systemCallFailed": "Der Systemproxy konnte nicht geschrieben werden, da ein Windows-Systemaufruf fehlschlug. Das ist meist vorübergehend, versuchen Sie es erneut."
+      }
+    },
+    "notifications": {
+      "clash": {
+        "restartSuccess": "Clash-Kern wurde neu gestartet",
+        "versionUpdated": "Kernversion wurde aktualisiert",
+        "alreadyLatestVersion": "Bereits die neueste Kernversion in Verwendung",
+        "changeSuccess": "Kern erfolgreich gewechselt",
+        "changeFailed": "Kernwechsel fehlgeschlagen",
+        "geoDataUpdated": "Geo-Daten wurden aktualisiert"
+      },
+      "clashService": {
+        "appDataNotOwned": "Der Dienst hat den Start des Kerns abgelehnt, weil der App-Datenordner auf dem Datenträger nicht Ihrem Konto gehört (häufig, wenn der Benutzerordner auf einem externen Laufwerk liegt). Eine Reparatur des Dienstes behebt das nicht. Führen Sie diesen Befehl im Terminal aus und starten Sie die App danach neu:",
+        "installSuccess": "Service erfolgreich installiert",
+        "permissionFallback": "{{reason}} Zum Sidecar-Modus gewechselt; TUN benötigt Administratorrechte. Reparieren Sie den Dienst gemäß Anleitung und installieren Sie ihn neu, oder starten Sie die App als Administrator ohne Dienstinstallation.",
+        "permissionWritableReason": "Normale Konten können Kerndateien oder übergeordnete Ordner ändern. Daher verweigert der Dienst die Ausführung mit erhöhten Rechten.",
+        "permissionRejectedReason": "Der Dienst konnte nicht bestätigen, dass die Kerndateien und Ordner für die Ausführung mit erhöhten Rechten sicher sind.",
+        "permissionRepairGuide": "Reparaturanleitung öffnen",
+        "sidecarFallback": "Der Dienst konnte den Kern nicht starten. Die Anwendung läuft im Sidecar-Modus weiter; der Dienst bleibt nicht verfügbar.",
+        "uninstallSuccess": "Service erfolgreich deinstalliert"
+      },
+      "updater": {
+        "withClashProxySuccess": "Aktualisierung mit Clash-Proxy erfolgreich",
+        "withClashProxyFailed": "Aktualisierung auch mit Clash-Proxy fehlgeschlagen"
+      }
+    }
+  },
+  "statuses": {
+    "clash": {
+      "stopping": "Kern wird gestoppt...",
+      "restarting": "Kern wird neu gestartet..."
+    },
+    "clashService": {
+      "installing": "Service wird installiert...",
+      "uninstalling": "Service wird deinstalliert..."
+    }
+  },
+  "subscriptionUpdates": {
+    "proxyFailed": "Couldn't update through the VPN. The subscription stays as it was, and nothing was sent without the VPN.",
+    "directOnce": "Update directly",
+    "directWarning": "The subscription updates once without the VPN, and your internet provider sees where it comes from. The setting stays as it is.",
+    "directSuccess": "Direct update completed",
+    "title": "Subscription updates",
+    "enabled": "Update subscriptions and providers automatically",
+    "description": "Update subscriptions and HTTP proxy providers on a shared schedule. Subscriptions with auto-update individually disabled are skipped. Turning this off stops periodic updates, not the initial download of missing data.",
+    "interval": "Update interval",
+    "hours": "h",
+    "range": "Between 1 and 168 hours",
+    "default": "Default",
+    "halfHour": "30 minutes",
+    "oneHour": "1 hour",
+    "twoHours": "2 hours",
+    "sixHours": "6 hours",
+    "twelveHours": "12 hours",
+    "day": "24 hours",
+    "minutes": "min",
+    "inheritDescription": "Default uses the subscription's interval and each HTTP provider's own interval. A missing or zero interval disables periodic updates for that subscription or provider.",
+    "managed": "The shared interval is configured in Settings → General → Subscription updates.",
+    "disabled": "Auto-update is disabled in app settings",
+    "copyHwid": "Copy HWID",
+    "hwidUnavailable": "unavailable",
+    "route": "How subscriptions are updated",
+    "routeDescription": "Applies to all subscriptions and the servers they load.",
+    "routes": {
+      "vpnFirst": "VPN first, then directly",
+      "vpnFirstNote": "Your subscription updates even when its servers stop working.",
+      "vpnOnly": "VPN only",
+      "vpnOnlyNote": "Your internet provider can't see where the subscription comes from, but it won't update without a working server.",
+      "direct": "Direct only",
+      "directNote": "The subscription updates without the VPN, and your internet provider can see it."
+    }
+  },
+  "killSwitch": {
+    "headline": "Internet ohne VPN blockieren",
+    "summary": "Wenn der Kern stoppt, verhindert der Abysse-Dienst direkte Internetverbindungen von Apps, bis das VPN wieder läuft oder Sie den Schutz aufheben.",
+    "conditions": {
+      "title": "Voraussetzungen zum Einschalten",
+      "service": {
+        "compatible": "Der Abysse-Dienst unterstützt den Schutz",
+        "incompatible": "Der installierte Abysse-Dienst unterstützt den Schutz nicht. Installieren Sie den Dienst neu.",
+        "unavailable": "Der Abysse-Dienst antwortet nicht",
+        "statusUnavailable": "Der Dienst hat den Zustand für diesen Benutzer nicht gemeldet",
+        "unsupportedPlatform": "Der Schutz ist nur unter Windows verfügbar"
+      },
+      "tunRequested": {
+        "on": "Der TUN-Modus ist eingeschaltet",
+        "off": "Schalten Sie den TUN-Modus ein"
+      },
+      "tun": {
+        "ready": "TUN leitet den gesamten Datenverkehr automatisch",
+        "disabled": "TUN ist in der laufenden Konfiguration noch nicht aktiv",
+        "autoRouteRequired": "Schalten Sie in den TUN-Einstellungen das automatische Routing (auto-route) ein",
+        "interfaceRequired": "Der TUN-Adapter hat in der Konfiguration keinen Namen",
+        "unknown": "Die laufende Konfiguration wurde noch nicht gelesen"
+      },
+      "core": {
+        "serviceRunning": "Der Kern läuft über den Dienst",
+        "serviceStopped": "Der Kern ist angehalten",
+        "sidecarRunning": "Der Kern läuft ohne den Dienst; der Schutz braucht den Dienst",
+        "noOwnedServiceCore": "Der Dienst führt keinen Kern für diesen Benutzer aus",
+        "unknown": "Der Zustand des Kerns ist unbekannt"
+      },
+      "session": "Der Dienst hat die aktuelle Kernsitzung noch nicht bestätigt"
+    },
+    "state": {
+      "saved": "Gespeicherte Auswahl",
+      "savedOn": "Ein",
+      "savedOff": "Aus",
+      "lastOperation": "Letzter Vorgang des Dienstes",
+      "applied": "Sperre gesetzt",
+      "released": "Sperre aufgehoben",
+      "unknown": "Keine Bestätigung",
+      "unreachable": "Unbekannt: keine Antwort",
+      "reading": "Wird geprüft…",
+      "applying": "Wird angewendet…"
+    },
+    "evidence": "Das ist das Letzte, was der Dienst bestätigt hat. Abysse misst nicht, ob Pakete durchkommen.",
+    "recovery": {
+      "stillApplied": "Die Sperre ist noch gesetzt, obwohl der Schutz oder TUN aus ist. Heben Sie sie auf, um den normalen Zugang wiederherzustellen.",
+      "notConfirmed": "Der Schutz ist ausgewählt, aber der Dienst hat ihn nicht bestätigt. Schalten Sie ihn erneut ein oder heben Sie ihn auf.",
+      "pending": "Ein früherer Schutzvorgang wurde nicht bestätigt. Heben Sie den Schutz auf, um ihn abzuschließen."
+    },
+    "unreachable": "Abysse kann den Schutzzustand gerade nicht lesen, er ist daher unbekannt.",
+    "release": {
+      "title": "Normaler Internetzugang",
+      "hint": "Hebt die Sperre auf. Funktioniert auch bei angehaltenem Kern.",
+      "action": "Schutz aufheben"
+    },
+    "errors": {
+      "enable": "Der Schutz wurde nicht eingeschaltet: {{detail}}",
+      "release": "Der Schutz wurde nicht aufgehoben: {{detail}}",
+      "localNetwork": "Local network access was not changed: {{detail}}"
+    },
+    "localNetwork": {
+      "title": "Allow local network",
+      "hint": "Your router, printers, shared folders and other devices on your network stay reachable while protection is on. DNS requests to the router stay blocked so they cannot leak.",
+      "inactive": "Applies only while protection is on."
+    }
+  },
+  "orbita": {
+    "summary": "Änderungen werden sofort gespeichert.",
+    "tabsLabel": "Einstellungsbereiche",
+    "tabs": {
+      "general": "Allgemein",
+      "network": "Netzwerk",
+      "look": "Darstellung",
+      "core": "Kern",
+      "tools": "Werkzeuge"
+    },
+    "groups": {
+      "traffic": "Wie der Datenverkehr zu Abysse gelangt",
+      "lan": "Lokales Netzwerk, Ports und DNS",
+      "window": "Fenster und Tray",
+      "core": "Kern",
+      "sections": "Bereiche",
+      "backup": "Sicherung",
+      "files": "Dateien",
+      "about": "Info",
+      "journals": "Journale",
+      "extra": "Mehr"
+    },
+    "mode": {
+      "title": "Betriebsmodus",
+      "hint": "Abonnementregeln entscheiden, welcher Datenverkehr über den Server und welcher direkt läuft. Module funktionieren nur im Modus „Regeln“.",
+      "rule": "Regeln",
+      "global": "Alles über den Server",
+      "direct": "Direkt"
+    },
+    "tools": {
+      "proxies": {
+        "title": "Proxy-Gruppen",
+        "hint": "Abonnementgruppen, der in einer Gruppe gewählte Server, Latenzprüfungen und Anbieter-Updates."
+      },
+      "rules": {
+        "title": "Regeln",
+        "hint": "Regeln der Reihe nach: zuerst aus Modulen, dann aus dem Abonnement. Aktualisierung von Regelsätzen."
+      },
+      "unlock": {
+        "title": "Zugriff auf Dienste",
+        "hint": "Prüft, ob sich Dienste über den aktuellen Server öffnen."
+      },
+      "diagnostics": {
+        "title": "Diagnose",
+        "hint": "Der Zustand der App, des Kerns und des Dienstes zur Fehlersuche."
+      }
+    },
+    "region": {
+      "title": "Sprache und Region",
+      "country": "Land auf dem Globus",
+      "windows": "Windows-Einstellungen",
+      "windowsHint": "Abysse zeigt sie nur an. Sprache, Region und Zeitzone ändern Sie in den Windows-Einstellungen.",
+      "openRegion": "Sprache und Region",
+      "openTime": "Datum und Uhrzeit",
+      "uiLanguage": "Windows-Anzeigesprache",
+      "format": "Regionales Format",
+      "windowsCountry": "Land oder Region",
+      "timeZone": "Zeitzone",
+      "auto": "Automatic — by IP",
+      "autoDetecting": "Finding where you are from your provider's address…",
+      "autoFound": "By your provider's address: {{place}}. The lookup goes directly, past the VPN.",
+      "manualHint": "Chosen by hand. Automatic puts the point where you really are.",
+      "redetect": "Find again",
+      "everyConnect": "Look up my address on every connection",
+      "everyConnectHint": "Off: the address is looked up once, after the first subscription is added. On: each time the proxy starts, directly, past the VPN.",
+      "autoNever": "Your address is looked up once, after a subscription is added; until then the globe shows no point for you.",
+      "autoFailed": "Your location could not be found, so the globe shows no point for you."
+    },
+    "planet": {
+      "title": "Planet",
+      "hint": "Wie die Erde auf dem Startbildschirm aussieht.",
+      "atlas": "Atlas",
+      "atlasHint": "Kontinente, Ozeane und Stadtlichter",
+      "night": "Nachtnetz",
+      "nightHint": "Eine dunkle Oberfläche und Lichter",
+      "contour": "Kontur",
+      "contourHint": "Küstenlinien und ein Gitter"
+    },
+    "look": {
+      "color": "Interface color",
+      "colorHint": "One hue for controls, selection and the cosmic background.",
+      "presets": "Preset colors",
+      "amethyst": "Amethyst",
+      "ice": "Ice",
+      "roseQuartz": "Rose quartz",
+      "amber": "Amber",
+      "emerald": "Emerald",
+      "cobalt": "Cobalt",
+      "lightness": "Color brightness",
+      "lightnessHint": "From a rich accent to a soft pastel.",
+      "cosmic": "Cosmic background and animations",
+      "cosmicHint": "Living space, camera flights between sections and smooth scrolling.",
+      "depth": "Space depth",
+      "depthHint": "How far the layers of space part when the mouse moves.",
+      "cursor": "Abysse cursor",
+      "cursorHint": "A rounded pointer in the theme color instead of the system one.",
+      "glass": {
+        "tune": "Fine-tune the glass",
+        "tuneHint": "Glass density, blur, highlights and refraction, in a side panel.",
+        "title": "Glass tuning",
+        "subtitle": "Changes apply across the app at once and are kept on this computer.",
+        "section": "Glass",
+        "density": "Panel density",
+        "blur": "Blur under the glass",
+        "spec": "Edge highlights",
+        "refract": "Refraction (button, server and list)",
+        "backdrop": "Background",
+        "dim": "Background dimming on tabs",
+        "copy": "Copy values",
+        "copied": "Copied",
+        "copyManual": "Copy the text and send it along with your notes.",
+        "reset": "Reset",
+        "close": "Close panel",
+        "report": "Abysse Orbita — glass"
+      },
+      "sidebar": {
+        "title": "Sidebar",
+        "hint": "Matte glass with space showing through, or the former solid column.",
+        "glass": "Glass",
+        "solid": "Solid"
+      }
+    },
+    "mainSwitch": {
+      "label": "Main button action",
+      "hint": "What the button on Home turns on. The system proxy works without the Abysse service, but only programs that follow the system proxy settings go through the VPN: games, calls and other UDP go direct. Microsoft Store apps do not go through the VPN either: turn on TUN for them."
+    }
+  },
+  "localPort": {
+    "title": "Local port {{port}}",
+    "state": {
+      "closed": "Closed",
+      "password": "With password",
+      "open": "Open",
+      "unavailable": "Not open"
+    },
+    "hint": {
+      "closed": "Nothing needs the port: with TUN the traffic goes through the tunnel, and while disconnected it goes directly. While it's closed, programs on this computer can't use it to learn the server's address.",
+      "password": "The port opens only to programs that know the password. UDP through it is off.",
+      "open": "The system proxy announces this port to every program, and Windows and macOS can't pass a password. So while it is on, the port is open without a password, but only to programs on this computer: it can't be reached from the local network.",
+      "passwordLan": "The port is open with a password to this computer and to devices on the local network. UDP through it is off.",
+      "privateNetwork": "Windows lets other devices reach it only on a network marked Private.",
+      "unavailable": "The port should be open, but nothing answers on it: the core isn't running or another program holds the port. Reconnect, or choose another port."
+    },
+    "open": {
+      "title": "Open for programs set up by hand",
+      "hint": "A browser extension, Telegram, Docker, WSL. The port opens with a password and without UDP.",
+      "unavailable": "While the system proxy is on, the port is open without a password to this computer only. Turn the system proxy off to open the port with a password, also for the local network."
+    },
+    "credentials": {
+      "title": "Login and password",
+      "show": "Show",
+      "hide": "Hide",
+      "copy": "Copy address",
+      "change": "Change password"
+    },
+    "terminalClosed": "The local port is closed. In TUN mode the terminal needs no proxy: the traffic already goes through the tunnel. To get a proxy address, open the local port in Network."
+  }
+}

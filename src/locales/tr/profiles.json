@@ -1,0 +1,348 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "Etkin aboneliğin sunucuları ana ekranda görünür.",
+      "introEmpty": "Sunucuların görünmesi için bir abonelik ekleyin.",
+      "updateAll": "Tümünü güncelle",
+      "fromFile": "Dosyadan",
+      "add": "Abonelik ekle",
+      "tools": "Diğer işlemler",
+      "importPlaceholder": "Sağlayıcınızın abonelik bağlantısını yapıştırın",
+      "importing": "İçe aktarılıyor…",
+      "pasteFailed": "Pano okunamadı. Bağlantıyı Ctrl+V ile yapıştırın.",
+      "emptyTitle": "Henüz abonelik yok",
+      "emptyHint": "Sağlayıcınızdan bir bağlantı yapıştırın: sunucular ana ekranda ve gezegende görünür. Yapılandırma dosyanız mı var? \"Dosyadan\" düğmesiyle ekleyin.",
+      "loading": "Abonelikler yükleniyor…",
+      "readFailed": "Abonelik listesi alınamadı.",
+      "retry": "Yeniden dene",
+      "list": "Diğer abonelikler",
+      "extensions": "Tüm abonelikler için uzantılar",
+      "extensionsHint": "Her aboneliğin üzerine, kendi uzantılarından sonra uygulanır",
+      "merge": "Genel Merge",
+      "mergeHint": "Yapılandırmayı tamamlayan YAML: kendi kurallarınız, DNS, bağlantı noktaları",
+      "script": "Genel Script",
+      "scriptHint": "Çekirdek başlamadan önce son yapılandırmayı değiştiren JavaScript",
+      "edit": "Düzenle",
+      "openFile": "Dosyayı aç",
+      "extensionMore": "Diğer işlemler: {{name}}",
+      "scriptLogError": "Betik hata verdi — konsolu açın",
+      "create": "Yeni profil",
+      "createNote": "Ad ve indirme ayarlarıyla bağlantı veya dosya",
+      "batchNote": "Silmek veya sıralamak için birden çok seçin",
+      "runtimeNote": "Çekirdeğin çalıştığı son dosya",
+      "batchSelected": "Seçilen: {{count}}",
+      "batchHint": "Sırayı değiştirmek için abonelikleri tutamaçtan sürükleyin.",
+      "deleteSelection": "Seçilen abonelikler silinsin mi ({{count}})? Bu işlem geri alınamaz."
+    },
+    "actions": {
+      "updateAll": "Tüm Profilleri Güncelle",
+      "viewRuntimeConfig": "Çalışma Zamanı Yapılandırmasını Görüntüle",
+      "reactivate": "Profilleri Yeniden Etkinleştir",
+      "import": "İçe Aktar"
+    },
+    "batch": {
+      "actions": {
+        "delete": "Seçili Profilleri Sil",
+        "selectAll": "Tümünü Seç",
+        "deselectAll": "Tüm Seçimi Kaldır",
+        "done": "Tamam"
+      },
+      "summary": {
+        "selected": "Seçildi",
+        "items": "öğeler"
+      },
+      "title": "Toplu İşlemler"
+    },
+    "importForm": {
+      "placeholder": "Profil URL'si",
+      "actions": {
+        "paste": "Yapıştır",
+        "add": "Add",
+        "local": "Local profile"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "Geçersiz profil URL'si. Lütfen http:// veya https:// ile başlayan bir URL girin",
+        "onlyYaml": "Yalnızca YAML Dosyaları Desteklenir",
+        "createFailed": "Profil oluşturulamadı",
+        "deleteFailed": "Profil silinemedi",
+        "enhanceFailed": "Profiller yeniden etkinleştirilemedi",
+        "importFailed": "Profil içe aktarılamadı",
+        "openFailed": "Profil açılamadı",
+        "readFailed": "Profil okunamadı",
+        "reorderFailed": "Profiller yeniden sıralanamadı",
+        "switchFailed": "Profil değiştirilemedi",
+        "updateFailed": "Profil güncellenemedi",
+        "invalidFormat": "The server returned an unsupported subscription format. A Clash/Mihomo configuration is required. Check the profile URL and User-Agent.",
+        "hwidLimit": "The subscription server reports a device limit. Remove an old device in your account or contact the subscription provider. Your current profile has been preserved.",
+        "hwidRequired": "The subscription server requires HWID. Enable “Send HWID to subscriptions” in System settings and retry. HWID is sent only over HTTPS: if the subscription address starts with http://, change it to https://. If that does not help, contact the subscription provider.",
+        "hwidUnavailable": "Could not read the system device identifier for HWID. Try again or disable HWID if your subscription does not require it.",
+        "unreachable": "The subscription server answers neither through the VPN nor directly: the link or the provider's server is not working right now.",
+        "unreachableVpn": "The subscription server does not answer through the VPN: the link or the provider's server is not working right now. Nothing was sent without the VPN.",
+        "unreachableDirect": "The subscription server does not answer directly: the link or the provider's server is not working right now."
+      },
+      "notifications": {
+        "importFail": "Clash vekil ile bile içe aktarma başarısız oldu",
+        "importNeedsRefresh": "Profil içe aktarıldı ancak elle yenilemek gerekebilir",
+        "importSuccess": "Profil başarıyla içe aktarıldı, görünmüyorsa lütfen yeniden başlatın",
+        "profileSwitched": "Profil Değiştirildi",
+        "profileReactivated": "Profil Yeniden Etkinleştirildi",
+        "switchBusy": "Profil değiştirme işlemi zaten devam ediyor",
+        "batchDeleted": "Seçili profiller başarıyla silindi",
+        "profileUpdated": "Subscription “{{name}}” updated",
+        "profilesUpdated": "Subscriptions updated: {{count}}",
+        "updatesFailed": "Updated: {{succeeded}}. Failed: {{failed}}. {{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "Zorunlu yenileme tamamlandı",
+        "discardedKeys": "Uzantılar, Ayarlar tarafından yönetilen {{keys}} alanlarını yazdığı için bu değerler yok sayıldı",
+        "emergencyRefreshFailed": "Acil yenileme başarısız oldu: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "Profil verileri kullanılamıyor; zorla yenilemek için tıklayın"
+      }
+    },
+    "title": "Profiller",
+    "abysse": {
+      "intro": "Your subscriptions and local configurations in one place.",
+      "list": "My subscriptions",
+      "emptyTitle": "Add your first subscription",
+      "emptyHint": "Paste a link above or import a local file.",
+      "extensions": "Configuration extensions",
+      "active": "Active",
+      "local": "Local file",
+      "actions": "Subscription actions"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "Kullanımda",
+      "file": "Dosya",
+      "expired": "Süresi doldu",
+      "use": "Kullan",
+      "switching": "Geçiliyor…",
+      "update": "Güncelle",
+      "directNote": "Once, without the VPN",
+      "copyLink": "Bağlantıyı kopyala",
+      "copied": "Abonelik bağlantısı kopyalandı",
+      "copyFailed": "Bağlantı kopyalanamadı",
+      "edit": "Düzenle",
+      "editFor": "\"{{name}}\" aboneliğini düzenle",
+      "more": "Daha fazla",
+      "moreFor": "\"{{name}}\" için diğer işlemler",
+      "updateFor": "\"{{name}}\" aboneliğini güncelle",
+      "reload": "Dosyayı yeniden oku",
+      "modules": "Modüller",
+      "modulesNote": "Hizmetlerin trafiği nereye gidecek",
+      "qr": "QR kodunu göster",
+      "qrNote": "Aboneliği telefona eklemek için",
+      "home": "Sağlayıcının sitesi",
+      "rules": "Abonelik kuralları",
+      "proxies": "Abonelik sunucuları",
+      "groups": "Abonelik grupları",
+      "merge": "Merge uzantısı",
+      "script": "Script uzantısı",
+      "editFile": "Profil dosyasını düzenle",
+      "openFile": "Profil dosyasını aç",
+      "runtime": "Geçerli yapılandırma",
+      "reactivate": "Profili yeniden başlat",
+      "reactivateNote": "Açık bağlantılar kapanır",
+      "delete": "Aboneliği sil",
+      "deleteMessage": "\"{{name}}\" silinsin mi? Bu işlem geri alınamaz.",
+      "select": "\"{{name}}\" seç",
+      "order": "\"{{name}}\" taşı",
+      "fileSource": "Dosya {{name}}",
+      "of": "/ {{total}}",
+      "remaining": "Kalan {{amount}}",
+      "noLimit": "Limit belirtilmemiş",
+      "usedOf": "{{used}} / {{total}}",
+      "usedNoLimit": "{{used}}, limit belirtilmemiş",
+      "localNote": "Bu profil bağlantıdan indirilmez: dosyayı güncelleyip \"Dosyayı yeniden oku\" düğmesine basın.",
+      "servers": "Sunucular",
+      "expires": "Geçerlilik sonu",
+      "notProvided": "Belirtilmemiş",
+      "updated": "Güncellendi",
+      "autoUpdate": "Otomatik güncelleme",
+      "updateRoute": "Güncelleme yolu",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "Veri yok",
+      "autoLocal": "Gerekmez — yerel dosya",
+      "autoOffSettings": "Ayarlarda kapalı",
+      "autoOffProfile": "Bu abonelik için kapalı",
+      "autoNone": "Zamanlama yok",
+      "everyHours": "Her {{hours}} saatte bir",
+      "everyMinutes": "Her {{minutes}} dakikada bir",
+      "inTime": "{{time}} sonra",
+      "nextTime": "Sonraki: {{time}} sonra",
+      "missed": "sonuncusu başarısız",
+      "hours": "{{hours}} sa",
+      "minutes": "{{minutes}} dk",
+      "hoursMinutes": "{{hours}} sa {{minutes}} dk",
+      "hwidSent": "HTTPS ile gönderilir",
+      "hwidWithheld": "Gönderilmez",
+      "updatedPastVpn": "Last time the subscription updated without the VPN: it didn't work through the VPN.",
+      "rowPastVpn": "without the VPN: it didn't work through it",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinNote": "Pinned ones come first in the list",
+      "pinned": "Pinned"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "Abonelik içe aktarmak için tıklayın"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "Dosya Seç"
+    },
+    "menu": {
+      "home": "Ana Sayfa",
+      "select": "Seç",
+      "shareQrCode": "QR Kodu Paylaş",
+      "editInfo": "Bilgileri Düzenle",
+      "editFile": "Dosyayı Düzenle",
+      "editRules": "Kuralları Düzenle",
+      "editProxies": "Vekil'leri Düzenle",
+      "editGroups": "Vekil Gruplarını Düzenle",
+      "extendConfig": "Yapılandırma Genişletme",
+      "extendScript": "Betik Genişletme",
+      "openFile": "Dosyayı Aç",
+      "update": "Güncelle",
+      "updateViaProxy": "Vekil üzerinden güncelle"
+    },
+    "more": {
+      "global": {
+        "merge": "Küresel Yapılandırma Genişletme",
+        "script": "Küresel Betik Genişletme"
+      },
+      "chips": {
+        "merge": "Birleştirme",
+        "script": "Betik"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "Son güncelleme zamanını göstermek için tıklayın",
+        "showNext": "Sonraki güncellemeyi göstermek için tıklayın"
+      },
+      "status": {
+        "lastUpdateFailed": "Son güncelleme başarısız oldu",
+        "nextUp": "Sıradaki",
+        "noSchedule": "Program yok",
+        "unknown": "Bilinmiyor",
+        "autoUpdateDisabled": "Otomatik güncelleme devre dışı"
+      }
+    },
+    "editor": {
+      "restore": "Restore"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "Profil Oluştur",
+        "edit": "Profili Düzenle"
+      },
+      "fields": {
+        "type": "Tip",
+        "description": "Açıklamalar",
+        "subscriptionUrl": "Abonelik URL'si",
+        "userAgent": "Kullanıcı Aracısı",
+        "httpTimeout": "HTTP İsteği Zaman Aşımı",
+        "updateInterval": "Güncelleme Aralığı",
+        "acceptInvalidCerts": "Geçersiz Sertifikalara İzin Ver (Tehlikeli)",
+        "allowAutoUpdate": "Otomatik Güncellemeye İzin Ver"
+      },
+      "types": {
+        "remote": "Uzak",
+        "local": "Yerel"
+      },
+      "errors": {
+        "typeRequired": "Bir profil türü seçin",
+        "urlRequired": "Bir abonelik URL’si girin",
+        "uidMissing": "Profil tanımlayıcısı eksik",
+        "saveFailed": "Profil kaydedilemedi"
+      },
+      "warnings": {
+        "frequentUpdate": "Kısa bir aralık çekirdeği o sıklıkta yeniden yükler ve mevcut bağlantıları koparır. {{minutes}} dakika (24 saat) önerilir."
+      }
+    },
+    "proxiesEditor": {
+      "title": "Vekil'leri Düzenle",
+      "placeholders": {
+        "multiUri": "Birden fazla URI için yeni satırlar kullanın (Base64 kodlaması desteklenir)"
+      },
+      "actions": {
+        "prepend": "Vekil'in Başına Ekle",
+        "append": "Vekil'in Sonuna Ekle"
+      }
+    },
+    "groupsEditor": {
+      "title": "Vekil Gruplarını Düzenle",
+      "errors": {
+        "nameRequired": "Grup Adı Gerekli",
+        "nameExists": "Grup Adı Zaten Var"
+      },
+      "fields": {
+        "type": "Grup Tipi",
+        "name": "Grup Adı",
+        "icon": "Vekil Grup Simgesi",
+        "proxies": "Vekil'leri Kullan",
+        "provider": "Sağlayıcı Kullan",
+        "healthCheckUrl": "Sağlık Kontrolü URL'si",
+        "expectedStatus": "Beklenen Durum",
+        "interval": "Aralık",
+        "maxFailedTimes": "Maksimum Başarısız Deneme",
+        "interfaceName": "Arayüz Adı",
+        "routingMark": "Yönlendirme İşareti",
+        "filter": "Filtre",
+        "excludeFilter": "Hariç Tutma Filtresi",
+        "excludeType": "Hariç Tutma Tipi",
+        "includeAll": "Tüm Vekil'leri ve Sağlayıcıları Dahil Et",
+        "includeAllProxies": "Tüm Vekil'leri Dahil Et",
+        "includeAllProviders": "Tüm Sağlayıcıları Dahil Et"
+      },
+      "toggles": {
+        "lazy": "Tembel",
+        "disableUdp": "UDP'yi Devre Dışı Bırak",
+        "hidden": "Gizli"
+      },
+      "actions": {
+        "prepend": "Grubun Başına Ekle",
+        "append": "Grubun Sonuna Ekle"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "Belgeyi biçimlendir"
+      },
+      "messages": {
+        "readOnly": "Salt okunur düzenleyicide düzenlenemez"
+      },
+      "enhance": {
+        "globalMerge": "Uygulama ayarlarından sonra tüm profillere uygulanır. Genel betik, profil yapılandırması ve profil betiği sonucu hâlâ değiştirebilir.",
+        "globalScript": "Genel yapılandırmanın birleştirilmiş sonucunu kullanarak tüm profillere uygulanır. Profil yapılandırması ve profil betiği sonucu hâlâ değiştirebilir.",
+        "profileMerge": "Genel yapılandırma ve genel betikten sonra yalnızca bu profile uygulanır. Profil betiği sonucu hâlâ değiştirebilir.",
+        "profileScript": "Profil yapılandırmasının birleştirilmiş sonucunu kullanarak yalnızca bu profile uygulanır. Uygulama ayarları yeniden uygulanmadan önceki son genişletme adımıdır.",
+        "order": "Sıra: Özgün profil → Uygulama ayarları → <globalMerge>Genel genişletme yapılandırması</globalMerge> → <globalScript>Genel genişletme betiği</globalScript> → <profileMerge>Profil genişletme yapılandırması</profileMerge> → <profileScript>Profil genişletme betiği</profileScript> → Uygulama ayarlarının yeniden uygulanması",
+        "settingsPriority": "Not: Uygulama ayarları tarafından yönetilen alanlar, son yapılandırmada her zaman bu ayarların değerlerini kullanır. Bu alanları genişletmelerde değiştirmenin etkisi yoktur."
+      }
+    },
+    "confirmDelete": {
+      "title": "Silmeyi Onayla",
+      "message": "Bu işlem geri alınamaz"
+    },
+    "confirmImport": {
+      "title": "Import subscription?",
+      "message": "A link opened outside Abysse asks to add this subscription. Import it only if you trust the source of the link."
+    },
+    "logViewer": {
+      "title": "Betik Konsolu"
+    },
+    "qrViewer": {
+      "title": "Abonelik QR Kodu"
+    }
+  }
+}

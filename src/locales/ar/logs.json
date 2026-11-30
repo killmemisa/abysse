@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "السجلات"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "سجل النواة. تبقى المدخلات على هذا الكمبيوتر فقط.",
+    "search": "البحث في السجل",
+    "copyVisible": "نسخ المعروض",
+    "newLines": "مدخلات جديدة",
+    "journal": "السجل",
+    "emptyTitle": "السجل فارغ",
+    "emptyHint": "تظهر المدخلات عندما تبدأ النواة بالكتابة في السجل.",
+    "emptyPaused": "التدفق متوقف مؤقتًا. استأنفه لرؤية المدخلات الجديدة.",
+    "emptySearch": "لم يتم العثور على شيء. غيّر الاستعلام أو المستوى.",
+    "levels": {
+      "all": "الكل",
+      "info": "معلومات",
+      "warn": "تحذيرات",
+      "err": "أخطاء",
+      "debug": "تصحيح الأخطاء"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Verificação de região",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "Assinatura",
+    "profileHint": "Só a assinatura ativa pode ser verificada: o núcleo tem apenas os servidores dela.",
+    "node": "Servidor",
+    "nodeHint": "Cada solicitação de uma execução passa somente por este servidor, inclusive a resolução de nomes.",
+    "run": "Verificar",
+    "cancel": "Cancelar",
+    "running": "Verificando pelo servidor escolhido…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "A assinatura em execução não tem servidor que a verificação possa usar."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "Ative esta assinatura na tela Assinaturas para verificar seus servidores.",
+    "coreUnavailable": "O núcleo não está em execução. Conecte primeiro.",
+    "routeUnavailable": "A configuração em execução ainda não tem rota de verificação. Reconecte ou reinicie o núcleo.",
+    "nodeUnavailable": "Este servidor não está disponível na assinatura em execução.",
+    "routeNotConfirmed": "O núcleo não confirmou que a verificação passa por este servidor.",
+    "profileChanged": "a assinatura mudou durante a verificação.",
+    "routeChanged": "a rota da verificação passou para outro servidor durante a verificação.",
+    "cancelled": "a verificação foi cancelada.",
+    "alreadyRunning": "Outra verificação já está em andamento."
+  },
+  "evidence": {
+    "connectionObserved": "Rota confirmada: o núcleo listou uma conexão da verificação saindo por este servidor.",
+    "selectionOnly": "O núcleo confirmou este servidor para a verificação antes e depois dela; nenhuma conexão aberta foi captada na lista."
+  },
+  "result": {
+    "emptyTitle": "Nada verificado ainda",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "Verificado: {{node}} · {{time}}",
+    "unconfirmed": "As linhas não são atribuídas ao servidor: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "区域检查",
+    "summary": "流量经所选服务器出去时，网站和服务看到的信息。常规路由、模块和防护保持不变。"
+  },
+  "form": {
+    "profile": "订阅",
+    "profileHint": "只能检查活动订阅：内核只有它的服务器",
+    "node": "服务器",
+    "nodeHint": "一次检查的所有请求只经过这台服务器，包括域名解析",
+    "run": "检查",
+    "cancel": "取消",
+    "running": "正在通过所选服务器检查…",
+    "ready": "检查 ipregion 脚本中的全部服务（{{count}} 项）",
+    "noNodes": "正在运行的订阅中没有检查可以使用的服务器"
+  },
+  "columns": {
+    "service": "服务",
+    "result": "结果",
+    "details": "详情",
+    "noV6": "IPv6 — 无地址"
+  },
+  "groups": {
+    "geoIp": "GeoIP 数据库",
+    "platforms": "平台",
+    "cdn": "CDN",
+    "availability": "可用性",
+    "ai": "AI 服务"
+  },
+  "groupHints": {
+    "geoIp": "地理定位数据库给出口地址判定的国家",
+    "platforms": "各服务自己给该地址判定的国家",
+    "cdn": "内容分发网络从哪里为该地址提供服务：这是节点所在地，不是出口国家",
+    "availability": "各服务对该地址是否可用",
+    "ai": "AI 服务是否支持该地址所在的地区"
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "已确定",
+    "available": "可用",
+    "refusedByRegion": "该地区不可用",
+    "blockedForAddress": "封锁该地址",
+    "noAnswer": "无响应",
+    "unknown": "无法确定",
+    "pending": "检查中…",
+    "skipped": "未检查"
+  },
+  "reasons": {
+    "timeout": "超时",
+    "connection": "无法建立连接",
+    "tls": "TLS 错误",
+    "forbidden": "拒绝访问",
+    "rateLimited": "请求过多",
+    "serverError": "服务端错误",
+    "unexpected": "无法识别的响应",
+    "dailyLimit": "演示版今日次数已用完",
+    "noToken": "演示版未给出密钥",
+    "captcha": "需要验证码",
+    "videoAds": "视频中有广告",
+    "noIpv6": "服务器没有 IPv6",
+    "noAddress": "出口地址未知"
+  },
+  "notes": {
+    "byCountry": "国家：{{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "请在“订阅”界面将此订阅设为活动，以检查其服务器。",
+    "coreUnavailable": "内核未运行。请先连接。",
+    "routeUnavailable": "正在运行的配置还没有检查路由。请重新连接或重启内核。",
+    "nodeUnavailable": "此服务器在正在运行的订阅中不可用。",
+    "routeNotConfirmed": "内核未确认检查经过此服务器。",
+    "profileChanged": "检查期间订阅已更改。",
+    "routeChanged": "检查期间检查路由转移到了另一台服务器。",
+    "cancelled": "检查已取消。",
+    "alreadyRunning": "另一项检查已在运行。"
+  },
+  "evidence": {
+    "connectionObserved": "路由已确认：内核列出了检查的一个经由此服务器出口的连接",
+    "selectionOnly": "内核在检查前后都确认了此服务器；其列表中未捕获到打开的连接"
+  },
+  "result": {
+    "emptyTitle": "尚未检查",
+    "emptyHint": "选择服务器并点击“检查”。打开此页面不会发送任何请求。",
+    "seen": "网站看到的是：{{country}}",
+    "agreeing": "GeoIP 数据库和平台的 {{total}} 个结果中有 {{agreeing}} 个一致",
+    "progress": "已检查 {{done}} / {{total}}",
+    "noVerdict": "未得出结论",
+    "noCountry": "没有来源给出国家",
+    "checked": "已检查：{{node}} · {{time}}",
+    "unconfirmed": "这些行未归属到服务器：{{reason}}"
+  },
+  "tabs": {
+    "label": "检查内容",
+    "region": "地区",
+    "services": "服务访问"
+  },
+  "services": {
+    "title": "服务",
+    "hint": "逐个检查，结果会保留到下次检查"
+  }
+}

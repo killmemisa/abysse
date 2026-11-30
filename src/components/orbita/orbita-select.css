@@ -1,0 +1,385 @@
+/* OrbitaSelect: the mockup's .select field and the glass of its popovers.
+   The list is a top-layer popover that stays in the page's DOM, so inside
+   .orbita it reads the page's tokens; every value falls back to the Orbita
+   one for a select that sits outside .orbita (in a dialog). */
+
+.orbita-select {
+  --os-accent: var(--hue, var(--theme-hue, 300)) var(--sat, 100%)
+    var(--light, var(--theme-light, 82%));
+  --os-accent-hi: var(
+    --accent-hi,
+    hsl(var(--theme-hue, 300) 100% calc(var(--theme-light, 82%) + 13%))
+  );
+
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.orbita-select .ic {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- the field ---------- */
+.orbita-select .orbita-select-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 32px 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--surface, rgba(255, 255, 255, 0.028));
+  box-shadow: inset 0 0 0 1px var(--line, rgba(236, 226, 255, 0.075));
+  color: var(--ink, #f3eefa);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.orbita-select .orbita-select-field:hover:not(:disabled) {
+  background: var(--surface-2, rgba(255, 255, 255, 0.05));
+}
+
+/* One focus mark: the field lights its own edge and draws no outline. */
+.orbita-select .orbita-select-field:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--os-accent) / 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.orbita-select .orbita-select-field:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.orbita-select-value {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.orbita-select-value > span {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbita-select-value > [aria-hidden] {
+  height: 0;
+  visibility: hidden;
+}
+
+.orbita-select-value > .is-placeholder {
+  color: var(--ink-3, #8a83a0);
+}
+
+.orbita-select .orbita-select-field > .ic {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  color: var(--ink-3, #8a83a0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbita-select .orbita-select-field[aria-expanded="true"] > .ic {
+  transform: rotate(180deg);
+}
+
+/* Form rows and settings rows give the field its width, as they did the native one. */
+.f-row > .orbita-select {
+  width: 100%;
+}
+
+.f-row > .orbita-select .orbita-select-field {
+  height: 34px;
+}
+
+/* Every select in a settings row is one width, the MUI ones too, so the fields
+   line up down the page instead of each sizing to its longest option. */
+.srow-set {
+  --srow-select-w: 220px;
+}
+
+.srow-set .orbita-select,
+.srow-set .MuiInputBase-root.MuiSelect-root {
+  width: var(--srow-select-w);
+  max-width: 100%;
+}
+
+.srow-set .MuiSelect-root .MuiSelect-select {
+  padding-left: 12px;
+}
+
+/* ---------- the list ---------- */
+.orbita-select-pop {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(400px, calc(100vw - 24px));
+  margin: 0;
+  padding: 6px;
+  overflow: visible;
+  flex-direction: column;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink, #f3eefa);
+  font: 450 13px / 1.5 var(--font, "Abysse Inter", "Segoe UI", sans-serif);
+  font-feature-settings: "cv11", "ss03";
+  letter-spacing: 0;
+  text-align: left;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(31, 26, 46, 0.93),
+    rgba(15, 12, 23, 0.95)
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 30px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+/* Reveals are opacity only, on the glass itself, so the blur is there from the first frame. */
+.orbita-select-pop:popover-open {
+  display: flex;
+  animation: orbita-select-in 0.14s ease-out;
+}
+
+.orbita-select-pop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.07) 20%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(255, 255, 255, 0.02) 62%,
+    hsl(var(--os-accent) / 0.28) 90%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.orbita-select-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px 8px;
+}
+
+.orbita-select-head strong {
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.orbita-select-head small {
+  color: var(--ink-3, #8a83a0);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.orbita-select-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin: 0 0 6px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 1px var(--line, rgba(236, 226, 255, 0.075));
+  color: var(--ink-3, #8a83a0);
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+/* The box shows the focus; the input inside draws nothing of its own. */
+.orbita-select-search:focus-within {
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--os-accent) / 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ink-2, #b0a8c0);
+}
+
+.orbita-select-search .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.orbita-select-pop .orbita-select-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink, #f3eefa);
+  font: inherit;
+  font-size: 13px;
+  user-select: text;
+}
+
+.orbita-select-pop .orbita-select-search input:focus,
+.orbita-select-pop .orbita-select-search input:focus-visible {
+  outline: none;
+}
+
+.orbita-select-search input::placeholder {
+  color: var(--ink-3, #8a83a0);
+}
+
+.orbita-select-search input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(1.6);
+  opacity: 0.5;
+}
+
+.orbita-select-list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+}
+
+/* «Nothing found» sits right under the search box. */
+.orbita-select-list:empty {
+  flex: none;
+}
+
+.orbita-select-group {
+  padding: 8px 8px 4px;
+  color: var(--ink-3, #8a83a0);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.orbita-select-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--ink-2, #b0a8c0);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.orbita-select-opt.is-active {
+  color: var(--ink, #f3eefa);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.orbita-select-opt[aria-selected="true"] {
+  color: var(--ink, #f3eefa);
+  background: hsl(var(--os-accent) / 0.12);
+}
+
+.orbita-select-opt[aria-selected="true"].is-active {
+  background: hsl(var(--os-accent) / 0.17);
+}
+
+.orbita-select-opt[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.orbita-select-opt-ic {
+  width: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.orbita-select-opt-ic .ic {
+  width: 17px;
+  height: 17px;
+}
+
+.orbita-select-opt-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.orbita-select-opt-copy strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbita-select-opt-copy small {
+  color: var(--ink-3, #8a83a0);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.orbita-select-check {
+  width: 16px;
+  height: 16px;
+  color: var(--os-accent-hi);
+  visibility: hidden;
+}
+
+.orbita-select-opt[aria-selected="true"] .orbita-select-check {
+  visibility: visible;
+}
+
+.orbita-select-empty {
+  margin: 0;
+  padding: 16px 8px;
+  color: var(--ink-3, #8a83a0);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+@keyframes orbita-select-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "Connections",
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    },
+    "orbita": {
+      "total": "total",
+      "search": "Host or app",
+      "pause": "Pause updates",
+      "resume": "Resume updates",
+      "app": "App",
+      "speed": "Speed",
+      "time": "Duration",
+      "started": "Started",
+      "idle": "no traffic",
+      "emptyTitle": "No connections",
+      "emptyHint": "They appear when apps start sending data through Abysse",
+      "emptySearch": "Nothing found. Change the query.",
+      "emptyClosed": "Connections closed during this session appear here",
+      "thisComputer": "This computer",
+      "rule": "Rule {{rule}}",
+      "port": "Port {{port}}",
+      "duration": "Duration",
+      "network": "Network",
+      "closePanel": "Close panel",
+      "frozen": "Updates are paused"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "Host",
+      "dlSpeed": "DL Speed",
+      "ulSpeed": "UL Speed",
+      "chains": "Chains",
+      "rule": "Rule",
+      "process": "Process",
+      "time": "Time",
+      "source": "Source",
+      "destination": "Destination",
+      "destinationPort": "Destination Port",
+      "type": "Type"
+    },
+    "order": {
+      "default": "Default",
+      "uploadSpeed": "Upload Speed",
+      "downloadSpeed": "Download Speed"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "Close Connection",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "Columns",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

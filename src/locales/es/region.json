@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Comprobación de región",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "Suscripción",
+    "profileHint": "Solo se puede comprobar la suscripción activa: el núcleo solo tiene sus servidores.",
+    "node": "Servidor",
+    "nodeHint": "Todas las solicitudes de una ejecución pasan solo por este servidor, incluida la resolución de nombres.",
+    "run": "Comprobar",
+    "cancel": "Cancelar",
+    "running": "Comprobando a través del servidor elegido…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "La suscripción en ejecución no tiene ningún servidor al que pueda dirigirse la comprobación."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "Activa esta suscripción en la pantalla Suscripciones para comprobar sus servidores.",
+    "coreUnavailable": "El núcleo no está en ejecución. Conéctate primero.",
+    "routeUnavailable": "La configuración en ejecución aún no tiene ruta de comprobación. Vuelve a conectar o reinicia el núcleo.",
+    "nodeUnavailable": "Este servidor no está disponible en la suscripción en ejecución.",
+    "routeNotConfirmed": "El núcleo no confirmó que la comprobación pase por este servidor.",
+    "profileChanged": "la suscripción cambió durante la comprobación.",
+    "routeChanged": "la ruta de comprobación pasó a otro servidor durante la comprobación.",
+    "cancelled": "la comprobación se canceló.",
+    "alreadyRunning": "Ya hay otra comprobación en curso."
+  },
+  "evidence": {
+    "connectionObserved": "Ruta confirmada: el núcleo listó una conexión de la comprobación que sale por este servidor.",
+    "selectionOnly": "El núcleo confirmó este servidor para la comprobación antes y después; no se detectó ninguna conexión abierta en su lista."
+  },
+  "result": {
+    "emptyTitle": "Aún no se ha comprobado nada",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "Comprobado: {{node}} · {{time}}",
+    "unconfirmed": "Las filas no se atribuyen al servidor: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

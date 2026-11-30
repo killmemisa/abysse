@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Logs"
+  },
+  "actions": {
+    "showDescending": "Mais recentes primeiro",
+    "showAscending": "Mais antigos primeiro"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "O registro do núcleo. As entradas ficam apenas neste computador.",
+    "search": "Pesquisar no registro",
+    "copyVisible": "Copiar o que é exibido",
+    "newLines": "Novas entradas",
+    "journal": "Registro",
+    "emptyTitle": "O registro está vazio",
+    "emptyHint": "As entradas aparecem quando o núcleo começa a gravar no registro.",
+    "emptyPaused": "O fluxo está pausado. Retome-o para ver novas entradas.",
+    "emptySearch": "Nada encontrado. Altere a busca ou o nível.",
+    "levels": {
+      "all": "Todos",
+      "info": "Info",
+      "warn": "Avisos",
+      "err": "Erros",
+      "debug": "Depuração"
+    }
+  }
+}

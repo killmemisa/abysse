@@ -1,0 +1,349 @@
+{
+  "page": {
+    "orbita": {
+      "intro": "当前订阅的服务器会显示在主屏幕上",
+      "introEmpty": "添加订阅后即可看到服务器",
+      "updateAll": "全部更新",
+      "fromFile": "从文件",
+      "add": "添加订阅",
+      "tools": "更多操作",
+      "importPlaceholder": "粘贴服务商提供的订阅链接",
+      "importing": "正在导入…",
+      "pasteFailed": "无法读取剪贴板。请按 Ctrl+V 粘贴链接。",
+      "emptyTitle": "还没有订阅",
+      "emptyHint": "粘贴服务商提供的链接，服务器会出现在主屏幕和星球上。如果有配置文件，请用“从文件”添加。",
+      "loading": "正在加载订阅…",
+      "readFailed": "无法获取订阅列表。",
+      "retry": "重试",
+      "list": "其他订阅",
+      "extensions": "适用于所有订阅的扩展",
+      "extensionsHint": "在每个订阅自身的扩展之后叠加应用",
+      "merge": "全局 Merge",
+      "mergeHint": "补充配置的 YAML：自定义规则、DNS、端口",
+      "script": "全局 Script",
+      "scriptHint": "在内核启动前修改最终配置的 JavaScript",
+      "edit": "编辑",
+      "openFile": "打开文件",
+      "extensionMore": "更多操作：{{name}}",
+      "scriptLogError": "脚本出错，请打开控制台",
+      "create": "新建配置",
+      "createNote": "带名称和下载设置的链接或文件",
+      "batchNote": "选择多个以删除或排序",
+      "runtimeNote": "内核实际使用的最终文件",
+      "batchSelected": "已选择：{{count}}",
+      "batchHint": "拖动手柄可调整订阅顺序",
+      "deleteSelection": "删除所选订阅（{{count}}）？此操作无法撤销。"
+    },
+    "actions": {
+      "updateAll": "更新所有订阅",
+      "viewRuntimeConfig": "查看运行时订阅",
+      "reactivate": "重新激活订阅",
+      "import": "导入"
+    },
+    "batch": {
+      "actions": {
+        "delete": "删除选中订阅",
+        "selectAll": "全选",
+        "deselectAll": "取消全选",
+        "done": "完成"
+      },
+      "summary": {
+        "selected": "已选中",
+        "items": "项目"
+      },
+      "title": "批量操作"
+    },
+    "importForm": {
+      "placeholder": "订阅文件链接",
+      "actions": {
+        "paste": "粘贴",
+        "add": "添加",
+        "local": "本地配置"
+      }
+    },
+    "feedback": {
+      "errors": {
+        "invalidUrl": "无效的订阅链接，请输入以 http:// 或 https:// 开头的地址",
+        "onlyYaml": "仅支持 YAML 文件",
+        "createFailed": "创建订阅失败",
+        "deleteFailed": "删除订阅失败",
+        "enhanceFailed": "重新激活订阅失败",
+        "importFailed": "导入订阅失败",
+        "openFailed": "打开订阅失败",
+        "readFailed": "读取订阅失败",
+        "reorderFailed": "调整订阅顺序失败",
+        "switchFailed": "切换订阅失败",
+        "updateFailed": "更新订阅失败",
+        "invalidFormat": "服务器返回了不支持的订阅格式，需要 Clash/Mihomo 配置。请检查订阅地址和 User-Agent。",
+        "hwidLimit": "订阅服务器提示设备数量已达上限。请在账户中移除旧设备，或联系订阅服务商。当前订阅已保留。",
+        "hwidRequired": "订阅服务器要求 HWID。请在系统设置中开启“向订阅发送 HWID”后重试。HWID 只通过 HTTPS 发送：如果订阅地址以 http:// 开头，请改为 https://。如果仍无效，请联系订阅服务商。",
+        "hwidUnavailable": "无法读取用于 HWID 的系统设备标识。请重试；如果订阅不需要 HWID，可以将其关闭。",
+        "unreachable": "订阅服务器无论通过 VPN 还是直连都没有响应：链接或提供商的服务器目前无法使用。",
+        "unreachableVpn": "订阅服务器通过 VPN 没有响应：链接或提供商的服务器目前无法使用。没有在 VPN 之外发送任何内容。",
+        "unreachableDirect": "订阅服务器直连时没有响应：链接或提供商的服务器目前无法使用。"
+      },
+      "notifications": {
+        "importFail": "使用 Clash 代理导入订阅失败",
+        "importNeedsRefresh": "订阅已导入，但可能需要手动刷新",
+        "importSuccess": "订阅已成功导入，如未显示请重启应用",
+        "profileSwitched": "订阅已切换",
+        "profileReactivated": "订阅已激活",
+        "switchBusy": "正在切换订阅，请稍后重试",
+        "batchDeleted": "选中的订阅已成功删除",
+        "profileUpdated": "订阅“{{name}}”已更新",
+        "profilesUpdated": "已更新订阅：{{count}}",
+        "updatesFailed": "已更新：{{succeeded}}。失败：{{failed}}。{{errors}}"
+      },
+      "notices": {
+        "forceRefreshCompleted": "数据已强制刷新",
+        "discardedKeys": "扩展配置或脚本写入了由应用设置接管的字段 {{keys}}，这些值已被丢弃",
+        "emergencyRefreshFailed": "紧急刷新失败: {{message}}"
+      },
+      "tooltips": {
+        "forceRefreshStaleData": "订阅数据异常，点击强制刷新"
+      }
+    },
+    "title": "订阅",
+    "abysse": {
+      "intro": "你的订阅和本地配置都在这里",
+      "list": "我的订阅",
+      "emptyTitle": "添加第一个订阅",
+      "emptyHint": "在上方粘贴链接，或导入本地文件",
+      "extensions": "配置扩展",
+      "active": "使用中",
+      "local": "本地文件",
+      "actions": "订阅操作"
+    }
+  },
+  "components": {
+    "orbitaCard": {
+      "active": "使用中",
+      "file": "文件",
+      "expired": "已过期",
+      "use": "使用",
+      "switching": "正在切换…",
+      "update": "更新",
+      "directNote": "仅一次，不经过 VPN",
+      "copyLink": "复制链接",
+      "copied": "订阅链接已复制",
+      "copyFailed": "无法复制链接",
+      "edit": "编辑",
+      "editFor": "编辑“{{name}}”",
+      "more": "更多",
+      "moreFor": "“{{name}}”的更多操作",
+      "updateFor": "更新“{{name}}”",
+      "reload": "重新读取文件",
+      "modules": "模块",
+      "modulesNote": "各服务流量的去向",
+      "qr": "显示二维码",
+      "qrNote": "用于在手机上添加订阅",
+      "home": "服务商网站",
+      "support": "客服",
+      "rules": "订阅规则",
+      "proxies": "订阅服务器",
+      "groups": "订阅分组",
+      "merge": "Merge 扩展",
+      "script": "Script 扩展",
+      "editFile": "编辑配置文件",
+      "openFile": "打开配置文件",
+      "runtime": "当前配置",
+      "reactivate": "重启配置",
+      "reactivateNote": "已打开的连接将被关闭",
+      "delete": "删除订阅",
+      "deleteMessage": "删除“{{name}}”？此操作无法撤销。",
+      "select": "选择“{{name}}”",
+      "order": "移动“{{name}}”",
+      "fileSource": "文件 {{name}}",
+      "of": "/ {{total}}",
+      "remaining": "剩余 {{amount}}",
+      "noLimit": "未提供流量上限",
+      "usedOf": "{{used}} / {{total}}",
+      "usedNoLimit": "{{used}}，未提供上限",
+      "localNote": "此配置不通过链接下载：请更新文件后点击“重新读取文件”",
+      "servers": "服务器",
+      "expires": "有效期至",
+      "notProvided": "未提供",
+      "updated": "更新于",
+      "autoUpdate": "自动更新",
+      "updateRoute": "更新途径",
+      "rowSource": "{{source}} · {{ago}}",
+      "rowUpdated": "{{ago}}",
+      "unknown": "暂无数据",
+      "autoLocal": "无需更新（本地文件）",
+      "autoOffSettings": "已在设置中关闭",
+      "autoOffProfile": "此订阅已关闭",
+      "autoNone": "无计划",
+      "everyHours": "每 {{hours}} 小时",
+      "everyMinutes": "每 {{minutes}} 分钟",
+      "inTime": "{{time}}后",
+      "nextTime": "下次在 {{time}}后",
+      "missed": "上次失败",
+      "hours": "{{hours}} 小时",
+      "minutes": "{{minutes}} 分钟",
+      "hoursMinutes": "{{hours}} 小时 {{minutes}} 分钟",
+      "hwidSent": "通过 HTTPS 发送",
+      "hwidWithheld": "不发送",
+      "updatedPastVpn": "上次订阅未经过 VPN 更新：通过 VPN 没有成功",
+      "rowPastVpn": "未经过 VPN：通过 VPN 没有成功",
+      "pin": "置顶",
+      "unpin": "取消置顶",
+      "pinNote": "置顶的订阅排在列表最前",
+      "pinned": "已置顶"
+    },
+    "card": {
+      "labels": {
+        "clickToImport": "点击导入订阅"
+      }
+    },
+    "fileInput": {
+      "chooseFile": "选择文件"
+    },
+    "menu": {
+      "home": "首 页",
+      "select": "使用",
+      "shareQrCode": "分享二维码",
+      "editInfo": "编辑信息",
+      "editFile": "编辑文件",
+      "editRules": "编辑规则",
+      "editProxies": "编辑节点",
+      "editGroups": "编辑代理组",
+      "extendConfig": "扩展覆写配置",
+      "extendScript": "扩展脚本",
+      "openFile": "打开文件",
+      "update": "更新",
+      "updateViaProxy": "更新（代理）"
+    },
+    "more": {
+      "global": {
+        "merge": "全局扩展覆写配置",
+        "script": "全局扩展脚本"
+      },
+      "chips": {
+        "merge": "Merge",
+        "script": "Script"
+      }
+    },
+    "profileItem": {
+      "tooltips": {
+        "showLast": "点击查看上次更新时间",
+        "showNext": "点击查看下一次更新"
+      },
+      "status": {
+        "lastUpdateFailed": "上次更新失败",
+        "nextUp": "下次更新",
+        "noSchedule": "没有计划",
+        "unknown": "未知",
+        "autoUpdateDisabled": "自动更新已禁用"
+      }
+    },
+    "editor": {
+      "restore": "恢复"
+    }
+  },
+  "modals": {
+    "profileForm": {
+      "title": {
+        "create": "新建配置",
+        "edit": "编辑配置"
+      },
+      "fields": {
+        "type": "类型",
+        "description": "描述",
+        "subscriptionUrl": "订阅链接",
+        "userAgent": "用户代理",
+        "httpTimeout": "HTTP 请求超时",
+        "updateInterval": "更新间隔",
+        "acceptInvalidCerts": "允许无效证书（危险）",
+        "allowAutoUpdate": "允许自动更新"
+      },
+      "types": {
+        "remote": "远程",
+        "local": "本地"
+      },
+      "errors": {
+        "typeRequired": "请选择订阅类型",
+        "urlRequired": "请输入订阅链接",
+        "uidMissing": "缺少订阅标识",
+        "saveFailed": "保存订阅失败"
+      },
+      "warnings": {
+        "frequentUpdate": "间隔过短会频繁触发内核重载并中断现有连接，建议使用默认值 {{minutes}} 分钟（24 小时）"
+      }
+    },
+    "proxiesEditor": {
+      "title": "编辑节点",
+      "placeholders": {
+        "multiUri": "多条 URI 请使用换行分隔（支持 Base64 编码）"
+      },
+      "actions": {
+        "prepend": "添加前置代理节点",
+        "append": "添加后置代理节点"
+      }
+    },
+    "groupsEditor": {
+      "title": "编辑代理组",
+      "errors": {
+        "nameRequired": "代理组名称不能为空",
+        "nameExists": "代理组名称已存在"
+      },
+      "fields": {
+        "type": "代理组类型",
+        "name": "代理组组名",
+        "icon": "代理组图标",
+        "proxies": "引入代理",
+        "provider": "引入代理集合",
+        "healthCheckUrl": "健康检查测试地址",
+        "expectedStatus": "期望状态码",
+        "interval": "检查间隔",
+        "maxFailedTimes": "最大失败次数",
+        "interfaceName": "出站接口",
+        "routingMark": "路由标记",
+        "filter": "过滤节点",
+        "excludeFilter": "排除节点",
+        "excludeType": "排除节点类型",
+        "includeAll": "引入所有出站代理、代理集合",
+        "includeAllProxies": "引入所有出站代理",
+        "includeAllProviders": "引入所有代理集合"
+      },
+      "toggles": {
+        "lazy": "懒惰状态",
+        "disableUdp": "禁用 UDP",
+        "hidden": "隐藏代理组"
+      },
+      "actions": {
+        "prepend": "添加前置代理组",
+        "append": "添加后置代理组"
+      }
+    },
+    "editor": {
+      "actions": {
+        "format": "格式化文档"
+      },
+      "messages": {
+        "readOnly": "无法在只读模式下编辑"
+      },
+      "enhance": {
+        "globalMerge": "对所有订阅生效，在应用设置之后合并；后续的全局脚本、订阅扩展配置和订阅脚本仍可修改结果。",
+        "globalScript": "对所有订阅生效，接收全局扩展配置合并后的结果；后续的订阅扩展配置和订阅脚本仍可修改结果。",
+        "profileMerge": "仅对当前订阅生效，在全局扩展配置和全局脚本之后合并；后续的订阅脚本仍可修改结果。",
+        "profileScript": "仅对当前订阅生效，接收订阅扩展配置合并后的结果，是应用设置回写前的最后一个扩展步骤。",
+        "order": "执行顺序：订阅原文 → 应用设置 → <globalMerge>全局扩展配置</globalMerge> → <globalScript>全局扩展脚本</globalScript> → <profileMerge>订阅扩展配置</profileMerge> → <profileScript>订阅扩展脚本</profileScript> → 应用设置回写",
+        "settingsPriority": "注意：由应用设置接管的字段最终以应用设置为准，在扩展配置或脚本中修改这些字段不会生效。"
+      }
+    },
+    "confirmDelete": {
+      "title": "确认删除",
+      "message": "此操作不可逆"
+    },
+    "confirmImport": {
+      "title": "导入订阅？",
+      "message": "Abysse 之外打开的链接请求添加此订阅。只有在信任链接来源时才导入。"
+    },
+    "logViewer": {
+      "title": "脚本控制台输出"
+    },
+    "qrViewer": {
+      "title": "订阅二维码"
+    }
+  }
+}

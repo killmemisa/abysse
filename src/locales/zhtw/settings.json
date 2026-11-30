@@ -1,0 +1,1185 @@
+{
+  "page": {
+    "actions": {
+      "manual": "使用手冊",
+      "telegram": "Telegram 頻道",
+      "github": "GitHub 專案位址"
+    },
+    "actionsGroupLabel": "設定相關連結",
+    "title": "設定",
+    "categories": {
+      "system": "一般",
+      "appearance": "介面",
+      "core": "核心與網路",
+      "advanced": "工具"
+    }
+  },
+  "sections": {
+    "system": {
+      "title": "系統設定",
+      "toggles": {
+        "tunMode": "虛擬網路介面卡模式",
+        "systemProxy": "系統代理"
+      },
+      "tooltips": {
+        "silentStart": "程序啟動時以後台模式執行，不顯示程序面板",
+        "logProtection": "在啟動時及每 30 秒檢查一次限額，這不是保留期限。應用程式日誌資料夾超過 50 MB 或 128 個檔案時，會刪除最舊的封存檔，同時保留目前的日誌。不會依時間刪除檔案。單一日誌及日誌項目的大小也有限制；核心和服務日誌會分別輪替。關閉後會恢復標準的清理和輪替。",
+        "subscriptionHwid": "新增和更新訂閱時，向訂閱伺服器傳送裝置識別碼的固定雜湊值和作業系統版本資訊。用於將訂閱綁定到裝置。不會傳送裝置識別碼本身。這些資料僅透過 HTTPS 傳送，且只傳送給訂閱網址中的伺服器。"
+      },
+      "fields": {
+        "autoLaunch": "開機自啟",
+        "silentStart": "靜默啟動",
+        "logProtection": "限制日誌大小",
+        "subscriptionHwid": "向訂閱傳送 HWID"
+      },
+      "notifications": {
+        "tunMode": {
+          "autoDisabled": "由於服務不可使用，虛擬網路介面卡模式已自動停用",
+          "autoDisableFailed": "自動停用虛擬網路介面卡模式失敗"
+        }
+      }
+    },
+    "proxyControl": {
+      "tooltips": {
+        "systemProxy": "修改作業系統的代理設定，如果開啟失敗，可手動修改作業系統的代理設定",
+        "tunMode": "TUN（虛擬網路介面卡）模式接管系統所有流量，啟用時無需開啟系統代理",
+        "tunUnavailable": "虛擬網路介面卡模式需要安裝服務模式或以系統管理員身分執行"
+      },
+      "actions": {
+        "installService": "安裝服務",
+        "uninstallService": "解除安裝服務",
+        "switchToServiceMode": "切換到服務模式"
+      },
+      "fields": {
+        "systemProxy": "系統代理",
+        "tunMode": "虛擬網路介面卡模式（推薦）"
+      },
+      "messages": {
+        "installedCheckProxy": "服務已安裝，內核已透過服務執行。請檢查系統代理開關，若剛才的變更未生效請重新操作一次。",
+        "installedCoreNotOnService": "服務已安裝，但內核未透過服務執行。請檢查內核狀態後重試。",
+        "installedProxyRestored": "服務已安裝，核心已透過服務執行，剛才的系統代理變更已重新套用。"
+      }
+    },
+    "externalController": {
+      "title": "外部控制器監聽位址",
+      "fields": {
+        "enable": "啟用外部控制器",
+        "address": "外部控制器監聽位址",
+        "secret": "API 存取金鑰"
+      },
+      "placeholders": {
+        "address": "必填",
+        "secret": "建議設定"
+      },
+      "tooltips": {
+        "copy": "複製到剪貼簿"
+      },
+      "messages": {
+        "addressRequired": "控制器位址不能為空",
+        "secretRequired": "存取金鑰不能為空",
+        "copyFailed": "複製失敗",
+        "controllerCopied": "API 連接埠已複製到剪貼簿",
+        "secretCopied": "API 金鑰已複製到剪貼簿"
+      }
+    },
+    "externalCors": {
+      "title": "外部跨來源資源共享設定",
+      "fields": {
+        "allowPrivateNetwork": "允許專用網路存取",
+        "allowedOrigins": "允許的來源"
+      },
+      "placeholders": {
+        "origin": "請輸入有效的網址"
+      },
+      "actions": {
+        "add": "新增"
+      },
+      "messages": {
+        "alwaysIncluded": "始終包含來源：{{urls}}"
+      },
+      "tooltips": {
+        "open": "外部跨來源資源共享設定"
+      }
+    },
+    "appearance": {
+      "light": "淺色",
+      "dark": "深色",
+      "system": "系統"
+    },
+    "clash": {
+      "title": "Clash 設定",
+      "form": {
+        "fields": {
+          "allowLan": "區域網路連線",
+          "dnsOverwrite": "DNS 覆寫",
+          "ipv6": "IPv6",
+          "unifiedDelay": "統一延遲",
+          "logLevel": "日誌等級",
+          "portConfig": "連接埠設定",
+          "external": "外部控制",
+          "webUI": "網頁介面",
+          "clashCore": "Clash 內核",
+          "updateGeoData": "更新 GeoData",
+          "tunnels": {
+            "title": "流量隧道管理",
+            "localAddr": "本地監聽位址",
+            "localPort": "本地監聽連接埠",
+            "targetAddr": "目標地址",
+            "targetPort": "目標端口",
+            "proxyGroup": "代理群組",
+            "proxyNode": "代理節點",
+            "protocols": "協定",
+            "existing": "已設定的通道",
+            "default": "自動",
+            "optional": "可選",
+            "messages": {
+              "incomplete": "請完整填寫通道資訊",
+              "invalidLocalAddr": "無效的本地監聽位址",
+              "invalidLocalPort": "無效的本地監聽連接埠",
+              "invalidTargetAddr": "無效的目標地址",
+              "invalidTargetPort": "無效的目標端口"
+            },
+            "actions": {
+              "add": "新增",
+              "addNew": "新增通道"
+            }
+          },
+          "realityMlkem": "Reality 後量子金鑰交換（推薦）"
+        },
+        "tooltips": {
+          "networkInterface": "網路介面",
+          "unifiedDelay": "開啟統一延遲時，會進行兩次延遲測試，以消除連線握手等帶來的不同類型節點的延遲差異",
+          "logLevel": "僅對日誌目錄 Service 資料夾下的內核日誌檔案生效",
+          "realityMlkem": "訂閱未指定時，Reality 節點會像瀏覽器和 Xray 用戶端一樣向伺服器提供 X25519MLKEM768 金鑰交換。較新的 Xray 伺服器沒有它會拒絕 Mihomo。僅當舊伺服器無法連線時才關閉。"
+        },
+        "options": {
+          "logLevel": {
+            "debug": "偵錯",
+            "info": "資訊",
+            "warning": "警告",
+            "error": "錯誤",
+            "silent": "靜默"
+          }
+        }
+      }
+    },
+    "coreUpdates": {
+      "title": "核心更新",
+      "stable": "穩定版",
+      "description": "MetaCubeX/mihomo 官方發行版本。只有在你操作時才會檢查和安裝更新。",
+      "current": "已安裝版本",
+      "previous": "可還原版本",
+      "noBackup": "更新後可用",
+      "available": "可更新至 Mihomo {{version}}",
+      "upToDate": "沒有更新的穩定版本",
+      "notChecked": "尚未檢查更新",
+      "installed": "已安裝 Mihomo {{version}}。",
+      "rolledBack": "已還原 Mihomo {{version}}。",
+      "check": "檢查更新",
+      "install": "安裝 {{version}}",
+      "rollback": "還原 {{version}}",
+      "refresh": "重新整理狀態",
+      "interruption": "安裝或還原核心時 Mihomo 會重新啟動，連線將短暫中斷。",
+      "confirmInstall": "更新 Mihomo",
+      "confirmRollback": "還原先前的核心",
+      "installNotice": "要安裝 {{to}} 嗎？目前版本 {{from}} 會被保留，發生問題時可以還原。",
+      "rollbackNotice": "要還原已保留的版本 {{version}} 嗎？訂閱和設定將保持不變。",
+      "windowsApproval": "系統可能會要求管理員授權，以更新 Abysse 服務的核心。操作完成前請不要關閉應用程式。",
+      "locationHint": "穩定版核心更新的安裝和還原位於「設定 → 核心」",
+      "errors": {
+        "load": "無法讀取核心狀態",
+        "check": "無法檢查更新",
+        "install": "核心更新失敗",
+        "rollback": "無法還原先前的核心"
+      },
+      "progress": {
+        "load": "正在讀取核心狀態…",
+        "check": "正在檢查官方發行版本…",
+        "install": "正在下載、驗證並安裝核心…",
+        "rollback": "正在還原並啟動先前的核心…",
+        "busy": "正在進行核心操作…"
+      }
+    },
+    "serverCheck": {
+      "title": "伺服器檢測",
+      "about": {
+        "button": "關於 Abysse Ping",
+        "how": "透過代理逐一檢測伺服器，並限制請求頻率。回應必須符合預期的 HTTP 狀態碼。「檢測未通過」不代表伺服器遭到封鎖，也不會妨礙連線。",
+        "schedule": "每次一台伺服器 · 間隔 1 秒 · 逾時 8 秒 · 10 秒後重試。自動檢測會在應用程式啟動時，以及新增並啟用新訂閱後各執行一次。",
+        "groups": "此模式下，Fastest、容錯移轉和負載平衡群組會改為手動選擇。關閉後會恢復訂閱中的設定。"
+      },
+      "measurement": "測量方式",
+      "measurementHint": "兩種方式都會透過受檢測的伺服器傳送 HEAD 請求。「統一延遲」會測量同一次測試中的第二次請求。",
+      "standardHttp": "標準 HTTP",
+      "unifiedDefault": "統一延遲（預設）",
+      "url": "檢測網址",
+      "urlHintPing": "預設向 Cloudflare 傳送輕量的 HTTPS 請求",
+      "urlHintStandard": "標準模式會依序使用代理群組的網址、通用網址和標準 HTTP 位址",
+      "defaultUrl": "預設",
+      "cloudflareHttp": "Cloudflare · HTTP 204（標準）",
+      "customUrl": "自訂網址…",
+      "customUrlLabel": "自訂檢測網址",
+      "expectedStatus": "預期 HTTP 狀態碼",
+      "expectedStatusStandard": "標準網址只接受 204 No Content",
+      "expectedStatusCustom": "只有傳回此狀態碼才算通過，通常為 200 或 204。",
+      "timeout": "逾時（毫秒）",
+      "timeoutLabel": "檢測逾時",
+      "timeoutPing": "Abysse Ping 中固定為 8000 毫秒",
+      "timeoutStandard": "標準值為 10000 毫秒",
+      "autoCheck": "標準自動檢測",
+      "autoCheckPing": "Abysse Ping 開啟期間會暫停。關閉 Abysse Ping 後會恢復已儲存的選擇。",
+      "autoCheckStandard": "定期檢測目前的伺服器",
+      "autoCheckInterval": "自動檢測間隔（分鐘）",
+      "autoCheckIntervalLabel": "自動檢測間隔",
+      "progress": "正在檢測 {{completed}}/{{total}}",
+      "retryIn": "{{seconds}} 秒後可重試",
+      "failed": "檢測未通過",
+      "errors": {
+        "busy": "請等待目前的檢測完成",
+        "integerRange": "請輸入 {{min}} 到 {{max}} 之間的整數",
+        "invalidUrl": "請輸入有效的 HTTP 或 HTTPS 網址"
+      },
+      "deep": {
+        "title": "深度檢測按鈕",
+        "hint": "在伺服器清單中加入一個按鈕：依序透過每台列出的伺服器下載 1 MB。可以發現能通過延遲檢測、但在 16–20 KB 後中斷傳輸的伺服器——這是俄羅斯 DPI 的阻斷方式。每台伺服器約消耗 1 MB 流量。"
+      }
+    },
+    "geoData": {
+      "title": "GEO 資料庫更新",
+      "description": "IP 和網域的 GEO 資料庫獨立於訂閱和規則集合進行更新",
+      "lastUpdate": "上次成功更新",
+      "unknown": "尚無成功更新的記錄",
+      "history": "透過 Abysse 手動或依排程成功更新 GEO 資料庫的時間。更新訂閱及其規則集合不會改變此時間。安裝程式內建的資料庫和先前的更新不算作新的更新。",
+      "update": "更新 GEO 資料庫",
+      "updating": "正在更新…",
+      "loading": "正在檢查更新日期…",
+      "success": "GEO 資料庫已更新",
+      "loadFailed": "無法讀取上次更新時間",
+      "updateFailed": "未能完成 GEO 資料庫更新",
+      "retry": "重新檢查",
+      "autoUpdate": "自動更新 GEO 資料庫",
+      "autoUpdateInfo": "Abysse 執行期間會依所選間隔在背景更新。排程在重新啟動後仍會保留。更新失敗時，下一次自動嘗試會在所選間隔後進行；手動更新隨時可用。關閉此開關後，已開始的下載仍會完成。",
+      "interval": "更新間隔",
+      "intervalLabel": "GEO 資料庫更新間隔",
+      "intervalInfo": "「預設」為每 24 小時一次，從上次成功更新（包括手動更新）起計算。下載會在核心啟動後進行，不會延遲 VPN 連線。"
+    },
+    "networkIcon": {
+      "label": "使用 VPN 時顯示 Wi-Fi 圖示",
+      "windows11Mark": "僅限 Windows 11",
+      "windows11Only": "僅在 Windows 11 上可用",
+      "tooltip": "開啟 TUN 後，即使電腦透過 Wi-Fi 連線，Windows 也會顯示有線網路圖示。當網路僅透過 Wi-Fi 連線時，此設定會在其上顯示 Wi-Fi 圖示；使用其他連線時保留一般圖示。點選圖示會開啟一般的 Windows 選單。這是一項實驗功能：Abysse 會嵌入 Windows 工作列（檔案總管），因此防毒軟體可能會注意到它。關閉後會立即恢復一般圖示，模組會在檔案總管或電腦重新啟動後從檔案總管中卸載。",
+      "statusFailed": "無法取得模組狀態",
+      "checking": "正在檢查模組狀態…",
+      "states": {
+        "disabled": "實驗功能：嵌入 Windows 工作列，防毒軟體可能會注意到它",
+        "waitingTun": "等待 TUN 執行",
+        "active": "系統圖示已替換為 Wi-Fi",
+        "waitingIcon": "標準圖示 · 等待有線網路圖示",
+        "ethernet": "透過其他網路介面卡連線 · 標準圖示",
+        "ambiguous": "多個使用中的網路介面卡 · 標準圖示",
+        "offline": "沒有實體連線 · 標準圖示",
+        "unknown": "無法識別連線 · 標準圖示",
+        "signalUnavailable": "Windows 未回報 Wi-Fi 訊號 · 標準圖示",
+        "waitingExplorer": "等待 Windows 工作列",
+        "layoutUnsupported": "不支援此工作列 · 標準圖示",
+        "unsupportedWindows": "不支援此 Windows 版本",
+        "attachFailed": "無法附加到工作列 · 標準圖示",
+        "moduleError": "模組錯誤 · 重新啟動檔案總管後才能重試",
+        "helperStopped": "模組已停止 · 關閉並重新開啟此設定即可重試",
+        "moduleMissing": "此版本中缺少該模組",
+        "alreadyRunning": "另一個 Abysse 副本已在執行該模組",
+        "moduleUnavailable": "模組無法使用 · 標準圖示"
+      },
+      "switchFailed": "無法切換 Wi-Fi 圖示"
+    },
+    "taskbarClock": {
+      "label": "工作列時鐘使用其他時區",
+      "tooltip": "工作列的時間和日期會顯示所選時區的時間，而 Windows 的系統時區保持不變：例如 Windows 使用倫敦時間，工作列顯示東京時間。格式與系統一致，日光節約時間由 Windows 自行處理。點選時鐘開啟的行事曆、暫留提示以及 Windows 的其他位置仍使用系統時區。這是一項實驗功能：Abysse 會嵌入 Windows 工作列（檔案總管），因此防毒軟體可能會注意到它。如果無法辨識時鐘的版面配置或格式，則保留一般時鐘。關閉此功能或結束 Abysse 後會立即恢復一般時鐘。",
+      "zone": "時區",
+      "zonePlaceholder": "選擇時區",
+      "preview": "當地現在是 {{time}}",
+      "switchFailed": "無法切換工作列時鐘",
+      "states": {
+        "disabled": "實驗功能：嵌入 Windows 工作列，防毒軟體可能會注意到它",
+        "noZone": "請在下方選擇時區",
+        "waitingClock": "等待工作列時鐘",
+        "active": "工作列時鐘顯示所選時區的時間",
+        "layoutUnsupported": "無法辨識此時鐘 · 一般時間",
+        "formatUnsupported": "無法辨識時鐘格式 · 一般時間",
+        "zoneUnknown": "Windows 無法辨識此時區 · 一般時間",
+        "attachFailed": "無法附加到工作列 · 一般時間"
+      }
+    }
+  },
+  "components": {
+    "verge": {
+      "basic": {
+        "title": "Abysse 基礎設定",
+        "actions": {
+          "browse": "瀏覽",
+          "copy": "複製",
+          "chooseFile": "選擇檔案",
+          "change": "更換",
+          "remove": "移除"
+        },
+        "trayOptions": {
+          "showMainWindow": "顯示主視窗",
+          "showTrayMenu": "顯示系統匣選單",
+          "disable": "停用"
+        },
+        "fields": {
+          "language": "語言設定",
+          "themeMode": "主題模式",
+          "trayClickEvent": "系統匣點擊事件",
+          "copyEnvType": "終端代理",
+          "copyEnvTypeHint": "複製讓終端經由 Abysse 連線的指令，格式取決於所選的 Shell",
+          "startPage": "啟動頁面",
+          "startupScript": "啟動指令碼",
+          "startupScriptHint": "每次啟動 Abysse 時執行：.ps1、.bat 或 .sh 檔案。",
+          "themeSetting": "主題設定",
+          "layoutSetting": "介面設定",
+          "misc": "雜項設定",
+          "hotkeySetting": "快速鍵設定"
+        }
+      },
+      "advanced": {
+        "title": "Abysse 進階設定",
+        "tooltips": {
+          "backupInfo": "支援本機或 WebDAV 方式備份配置檔案",
+          "openConfDir": "如果軟體執行異常，請先備份，再刪除此資料夾下的所有檔案並重新啟動軟體",
+          "liteMode": "關閉圖形介面，僅保留內核執行",
+          "autoCheckUpdates": "啟動後以及每 6 小時一次"
+        },
+        "actions": {
+          "copyVersion": "複製Abysse版本號"
+        },
+        "notifications": {
+          "latestVersion": "目前已是最新版本",
+          "versionCopied": "Abysse版本已複製到剪貼簿",
+          "updateChecking": "正在檢查…",
+          "updateLatest": "已是最新版本 · 檢查於{{time}}",
+          "updateNeverChecked": "尚未檢查",
+          "updateAvailable": "有新版本 {{version}}",
+          "updateReady": "版本 {{version}} 已下載，等待安裝"
+        },
+        "fields": {
+          "backupSetting": "備份設定",
+          "runtimeConfig": "執行期設定",
+          "openConfDir": "配置目錄",
+          "openCoreDir": "內核目錄",
+          "openLogsDir": "日誌目錄",
+          "checkUpdates": "檢查更新",
+          "openDevTools": "開發人員工具",
+          "liteModeSettings": "輕量模式設定",
+          "exit": "離開",
+          "exportDiagnostics": "匯出診斷資訊",
+          "vergeVersion": "Abysse 版本",
+          "upstreamProject": "基於 Clash Verge Rev 2.5.9",
+          "autoCheckUpdates": "自動檢查更新"
+        }
+      },
+      "theme": {
+        "title": "主題設定",
+        "fields": {
+          "primaryColor": "主要顏色",
+          "secondaryColor": "次要顏色",
+          "primaryText": "文字主要顏色",
+          "secondaryText": "文字次要顏色",
+          "infoColor": "資訊顏色",
+          "warningColor": "警告顏色",
+          "errorColor": "錯誤顏色",
+          "successColor": "成功顏色",
+          "fontFamily": "字型系列",
+          "cssInjection": "CSS 注入"
+        },
+        "actions": {
+          "editCss": "編輯 CSS"
+        },
+        "dialogs": {
+          "editCssTitle": "編輯 CSS"
+        }
+      },
+      "layout": {
+        "title": "介面設定",
+        "fields": {
+          "preferSystemTitlebar": "優先使用系統標題欄",
+          "trafficGraph": "流量圖表",
+          "memoryUsage": "內核佔用",
+          "proxyGroupIcon": "代理組圖示",
+          "toastPosition": "通知位置",
+          "hoverNavigator": "懸浮跳轉導航",
+          "hoverNavigatorDelay": "懸浮跳轉導航延遲",
+          "navIcon": "導覽列圖示",
+          "collapseNavBar": "收起導覽列",
+          "trayIcon": "系統匣圖示",
+          "proxyGroupsDisplayMode": "系統匣代理組顯示模式",
+          "showOutboundModesInline": "將出站模式顯示在系統匣一級選單",
+          "commonTrayIcon": "一般系統匣圖示",
+          "systemProxyTrayIcon": "系統代理系統匣圖示",
+          "tunTrayIcon": "虛擬網路介面卡模式系統匣圖示",
+          "enableTrayIcon": "啟用系統匣圖示",
+          "enableTraySpeed": "啟用系統匣速率",
+          "pauseRenderTrafficStatsOnBlur": "失去焦點時暫停渲染流量統計"
+        },
+        "tooltips": {
+          "hoverNavigator": "滑鼠懸停在字母上時自動捲動到對應代理組",
+          "hoverNavigatorDelay": "滑鼠懸停後觸發自動跳轉前等待的毫秒數"
+        },
+        "options": {
+          "icon": {
+            "monochrome": "單色圖示",
+            "colorful": "彩色圖示",
+            "disable": "停用"
+          },
+          "toastPosition": {
+            "topLeft": "左上角",
+            "topRight": "右上角",
+            "bottomLeft": "左下角",
+            "bottomRight": "右下角"
+          },
+          "proxyGroupsDisplayMode": {
+            "default": "預設",
+            "inline": "一級選單",
+            "disable": "停用"
+          }
+        }
+      }
+    }
+  },
+  "modals": {
+    "clashPort": {
+      "title": "連接埠設定",
+      "fields": {
+        "mixed": "混合連接埠",
+        "socks": "SOCKS 連接埠",
+        "http": "HTTP(S) 連接埠",
+        "redir": "Redir 透明連接埠",
+        "tproxy": "Tproxy 連接埠"
+      },
+      "actions": {
+        "random": "隨機連接埠"
+      },
+      "messages": {
+        "portInUse": "連接埠 {{port}} 已被佔用",
+        "runningPort": "目前執行中的連接埠：{{port}}",
+        "duplicatePort": "已啟用的監聽連接埠不能重複",
+        "invalidPort": "請輸入 1 至 65535 之間的連接埠號碼",
+        "saved": "連結埠設定已儲存",
+        "saveFailed": "連結埠設定儲存失敗",
+        "automaticFallback": "連結埠 {{oldPort}} 已被佔用，本次執行改用 {{newPort}}。設定未變更，下次啟動會重新嘗試 {{oldPort}}。",
+        "automaticFallbackFailed": "混合代理連結埠自動切換失敗：{{error}}",
+        "portTooLow": "連結埠不能小於 1000",
+        "portTooHigh": "連結埠不能大於 65535"
+      }
+    },
+    "clashCore": {
+      "variants": {
+        "release": "正式版",
+        "alpha": "預覽版"
+      }
+    },
+    "liteMode": {
+      "title": "輕量模式設定",
+      "actions": {
+        "enterNow": "立即進入輕量模式"
+      },
+      "toggles": {
+        "autoEnter": "自動進入輕量模式"
+      },
+      "tooltips": {
+        "autoEnter": "啟用後，將在視窗關閉一段時間後自動啟用輕量模式"
+      },
+      "fields": {
+        "delay": "自動進入輕量模式延遲"
+      },
+      "messages": {
+        "autoEnterHint": "關閉視窗後，輕量模式將在 {{n}} 分鐘後自動啟用"
+      }
+    },
+    "backup": {
+      "title": "備份設定",
+      "tabs": {
+        "local": "本機備份",
+        "webdav": "WebDAV 備份"
+      },
+      "actions": {
+        "selectTarget": "選擇備份目標",
+        "backup": "備份",
+        "export": "匯出",
+        "exportBackup": "匯出備份",
+        "importBackup": "匯入備份",
+        "deleteBackup": "刪除備份",
+        "restore": "還原",
+        "restoreBackup": "還原備份",
+        "viewHistory": "檢視紀錄"
+      },
+      "fields": {
+        "webdavUrl": "WebDAV 伺服器位址 http(s)://",
+        "username": "使用者名稱",
+        "info": "在應用程式資料目錄中建立本機備份，您可以透過下方列表進行還原或刪除。"
+      },
+      "messages": {
+        "webdavUrlRequired": "WebDAV 伺服器位址不能為空",
+        "invalidWebdavUrl": "無效的 WebDAV 伺服器位址格式",
+        "usernameRequired": "使用者名稱不能為空",
+        "passwordRequired": "密碼不能為空",
+        "webdavConfigSaved": "WebDAV 配置儲存成功",
+        "webdavConfigSaveFailed": "儲存 WebDAV 設定檔失敗: {{error}}",
+        "backupCreated": "備份建立成功",
+        "backupFailed": "備份失敗: {{error}}",
+        "localBackupCreated": "本機備份建立成功",
+        "localBackupFailed": "本機備份失敗",
+        "restoreSuccess": "還原成功，應用程式將在 1 秒後重啟",
+        "localBackupExported": "本機備份匯出成功",
+        "localBackupExportFailed": "本機備份匯出失敗",
+        "localBackupImported": "本機備份匯入成功",
+        "localBackupImportFailed": "本機備份匯入失敗：{{error}}",
+        "webdavRefreshSuccess": "WebDAV 更新成功",
+        "webdavRefreshFailed": "WebDAV 更新失敗: {{error}}",
+        "confirmDelete": "確認是否刪除此備份檔案嗎？",
+        "confirmRestore": "確認還原此份檔案嗎？"
+      },
+      "auto": {
+        "title": "自動備份",
+        "scheduleLabel": "啟用定時備份",
+        "scheduleHelper": "依設定頻率在背景建立本機備份檔案",
+        "intervalLabel": "備份頻率",
+        "changeLabel": "關鍵變更時自動備份",
+        "changeHelper": "全域 Merge 或 Script 變更後自動備份",
+        "options": {
+          "hours": "每 {{n}} 小時",
+          "days": "每 {{n}} 天"
+        }
+      },
+      "manual": {
+        "title": "手動備份",
+        "local": "在本機應用資料資料夾建立備份檔",
+        "webdav": "設定 WebDAV 後，可直接上傳備份至伺服器",
+        "configureWebdav": "設定 WebDAV"
+      },
+      "history": {
+        "title": "備份紀錄",
+        "summary": "共 {{count}} 份備份 · 最近 {{recent}}",
+        "empty": "尚無備份紀錄",
+        "unknownPlatform": "未知",
+        "unknownTime": "未知時間"
+      },
+      "webdav": {
+        "title": "WebDAV 設定"
+      },
+      "table": {
+        "filename": "檔案名稱",
+        "backupTime": "備份時間",
+        "actions": "動作",
+        "noBackups": "暫無備份",
+        "rowsPerPage": "每頁列數"
+      }
+    },
+    "misc": {
+      "title": "雜項設定",
+      "fields": {
+        "appLogLevel": "應用程式日誌等級",
+        "appLogMaxSize": "應用程式日誌最大大小",
+        "appLogMaxCount": "應用程式日誌最大數量",
+        "autoCloseConnections": "自動關閉連線",
+        "autoCheckUpdate": "自動檢查更新",
+        "enableBuiltinEnhanced": "內建增強功能",
+        "proxyLayoutColumns": "代理頁面欄數",
+        "autoLogClean": "自動清理日誌",
+        "autoDelayDetection": "自動延遲偵測",
+        "autoDelayDetectionInterval": "自動延遲偵測間隔",
+        "defaultLatencyTest": "預設測試網址",
+        "defaultLatencyTimeout": "測試逾時"
+      },
+      "tooltips": {
+        "autoCloseConnections": "當代理組選中節點或代理模式變動時，關閉已建立的連線",
+        "enableBuiltinEnhanced": "配置檔案的相容性處理",
+        "autoDelayDetection": "在背景定時偵測目前節點延遲",
+        "defaultLatencyTest": "僅用於 HTTP 客戶端請求測試，不會對配置檔案產生影響"
+      },
+      "options": {
+        "proxyLayoutColumns": {
+          "auto": "自動欄數"
+        },
+        "autoLogClean": {
+          "never": "不清理",
+          "retainDays": "保留 {{n}} 天"
+        },
+        "appLogLevel": {
+          "trace": "追蹤",
+          "debug": "偵錯",
+          "info": "資訊",
+          "warn": "警告",
+          "error": "錯誤",
+          "silent": "不記錄"
+        }
+      }
+    },
+    "update": {
+      "title": "新版本 v{{version}}",
+      "actions": {
+        "goToRelease": "前往發佈頁面",
+        "update": "更新"
+      },
+      "messages": {
+        "breakChangeError": "此版本為重大更新，不支援應用程式內更新，請解除安裝後手動下載安裝",
+        "available": "有新版本可用"
+      },
+      "alerts": {
+        "note": "備註",
+        "tip": "提示",
+        "important": "重要",
+        "warning": "警告",
+        "caution": "注意"
+      }
+    },
+    "sysproxy": {
+      "title": "系統代理設定",
+      "fieldsets": {
+        "currentStatus": "目前系統代理"
+      },
+      "fields": {
+        "enableStatus": "啟用狀態：",
+        "serverAddr": "服務位址：",
+        "pacUrl": "PAC 位址：",
+        "proxyHost": "代理主機",
+        "usePacMode": "使用 PAC 模式",
+        "proxyGuard": "系統代理守護",
+        "guardDuration": "代理守護間隔",
+        "alwaysUseDefaultBypass": "始終使用預設繞過",
+        "enableBypassCheck": "驗證代理繞過格式",
+        "proxyBypass": "代理繞過設定：",
+        "bypass": "目前繞過：",
+        "pacScriptContent": "PAC 指令碼內容"
+      },
+      "tooltips": {
+        "proxyGuard": "開啟以防止其他軟體修改作業系統的代理設定"
+      },
+      "messages": {
+        "durationTooShort": "代理守護間隔時間不得低於 1 秒",
+        "invalidBypass": "無效的代理繞過格式",
+        "invalidProxyHost": "代理主機格式無效"
+      },
+      "actions": {
+        "editPac": "編輯 PAC"
+      }
+    },
+    "tun": {
+      "title": "虛擬網路介面卡模式",
+      "fields": {
+        "stack": "虛擬網路介面卡模式堆疊",
+        "device": "虛擬網路介面卡名稱",
+        "autoRoute": "自動設定全域路由",
+        "routeExcludeAddress": "排除自訂網段",
+        "strictRoute": "嚴格路由",
+        "autoDetectInterface": "自動偵測流量輸出介面",
+        "dnsHijack": "DNS 綁架",
+        "dnsMode": "DNS 模式",
+        "mtu": "最大傳輸單位",
+        "autoRedirect": "自動重導"
+      },
+      "tooltips": {
+        "dnsHijack": "請用半形逗號來區隔多個 DNS 伺服器",
+        "dnsMode": "Auto 保持舊行為；hijack 需 Windows 開啟嚴格路由或 Linux 開啟自動重導",
+        "autoRedirect": "自動配置 nftables/iptables 的 TCP 重導"
+      },
+      "messages": {
+        "applied": "設定已套用",
+        "invalidRouteExcludeAddress": "請輸入有效的 CIDR 網段",
+        "routeExcludeAddressHint": "僅支援 IPv4/IPv6 CIDR，例如 192.168.0.0/16 或 fd00::/8",
+        "strictRouteHint": "阻止 DNS 與 IPv6 繞過通道。此時 IPv6 會被完全關閉，包括本機位址 ::1。",
+        "strictRouteKillSwitch": "開啟 Kill switch 時關閉：它本身就會阻止 DNS 與 IPv6 繞過通道，並保留 ::1。解除保護後會恢復你的選擇。"
+      }
+    },
+    "dns": {
+      "dialog": {
+        "title": "DNS 覆寫",
+        "profileScope": "DNS 覆寫開關依訂閱分別儲存，僅對對應訂閱生效。",
+        "warning": "如果你不清楚這裡的設定請不要修改，並保持 DNS 覆寫關閉"
+      },
+      "protection": {
+        "title": "是否開啟 DNS 覆寫？",
+        "message": "目前訂閱包含自訂 DNS 設定。開啟 DNS 覆寫可能覆蓋這些設定，導致節點無法連線或部分網站無法存取。是否仍要開啟？",
+        "enableAnyway": "仍然開啟",
+        "keepDisabled": "保持關閉",
+        "autoDisabled": "偵測到目前訂閱包含自訂 DNS 設定，已自動關閉 DNS 覆寫。"
+      },
+      "sections": {
+        "general": "DNS 設定",
+        "fallbackFilter": "備援篩選設定",
+        "hosts": "Hosts 設定"
+      },
+      "fields": {
+        "enable": "啟用 DNS",
+        "listen": "DNS 監聽位址",
+        "enhancedMode": "增強模式",
+        "fakeIpRange": "Fake IP 範圍",
+        "fakeIpRange6": "Fake IP 範圍 (IPv6)",
+        "fakeIpFilterMode": "Fake IP 篩選模式",
+        "ipv6": {
+          "label": "IPv6",
+          "description": "啟用 IPv6 DNS 解析"
+        },
+        "preferH3": {
+          "label": "優先使用 HTTP/3",
+          "description": "DNS DOH 使用 HTTP/3 協定"
+        },
+        "respectRules": {
+          "label": "遵循路由規則",
+          "description": "DNS 連線遵循路由規則"
+        },
+        "useHosts": {
+          "label": "使用 Hosts",
+          "description": "啟用透過 hosts 檔案解析網域"
+        },
+        "useSystemHosts": {
+          "label": "使用系統 Hosts",
+          "description": "啟用透過系統 hosts 檔案解析網域"
+        },
+        "directPolicy": {
+          "label": "直連域名伺服器遵循策略",
+          "description": "是否遵循 nameserver-policy 設定"
+        },
+        "defaultNameserver": {
+          "label": "預設域名伺服器",
+          "description": "用於解析 DNS 伺服器的預設 DNS 伺服器"
+        },
+        "nameserver": {
+          "label": "域名伺服器",
+          "description": "DNS 伺服器列表，用逗號分隔"
+        },
+        "fallback": {
+          "label": "備援伺服器",
+          "description": "備援 DNS 伺服器列表，用逗號分隔"
+        },
+        "proxy": {
+          "label": "代理節點 DNS",
+          "description": "代理節點網域解析伺服器，僅用於解析代理節點的網域，用逗號分隔"
+        },
+        "directNameserver": {
+          "label": "直連域名伺服器",
+          "description": "直連輸出網域解析伺服器，支援 system 關鍵字，用逗號分隔"
+        },
+        "fakeIpFilter": {
+          "label": "Fake IP 篩選",
+          "description": "跳過 Fake IP 解析的網域，用逗號分隔"
+        },
+        "nameserverPolicy": {
+          "label": "域名伺服器策略",
+          "description": "特定網域的 DNS 伺服器，多個伺服器使用分號分隔，格式: domain=server1;server2"
+        },
+        "geoipFiltering": {
+          "label": "GeoIP 篩選",
+          "description": "啟用 GeoIP 備援篩選"
+        },
+        "geoipCode": "GeoIP 國家代碼",
+        "fallbackIpCidr": {
+          "label": "備援 IP CIDR",
+          "description": "不使用備援伺服器的 IP CIDR，用逗號分隔"
+        },
+        "fallbackDomain": {
+          "label": "備援網域",
+          "description": "使用備援伺服器的網域，用逗號分隔"
+        },
+        "hosts": {
+          "label": "Hosts",
+          "description": "自訂網域到 IP 或網域的映射，用逗號分隔"
+        }
+      },
+      "messages": {
+        "saved": "DNS 設定已儲存",
+        "configError": "DNS 設定錯誤："
+      },
+      "errors": {
+        "invalid": "無效的設定",
+        "invalidYaml": "YAML 格式無效"
+      }
+    },
+    "webUI": {
+      "actions": {
+        "openUrl": "開啟網址"
+      },
+      "title": "網頁介面",
+      "messages": {
+        "supportedPlaceholders": "支援 %host, %port, %secret",
+        "placeholderInstruction": "使用 %host, %port, %secret 表示 主機, 連接埠, 存取金鑰"
+      },
+      "errors": {
+        "clashInfoUnavailable": "內核連線資訊暫時無法取得",
+        "invalidServer": "內核伺服器位址「{{server}}」無效",
+        "openFailed": "開啟 Web UI 失敗"
+      }
+    },
+    "hotkey": {
+      "toggles": {
+        "enableGlobal": "啟用全域快速鍵"
+      },
+      "title": "快速鍵設定",
+      "functions": {
+        "rule": "規則模式",
+        "global": "全域模式",
+        "openOrCloseDashboard": "開啟/關閉儀表板",
+        "toggleSystemProxy": "開啟/關閉系統代理",
+        "toggleTunMode": "開啟/關閉 虛擬網路介面卡模式",
+        "entryLightweightMode": "進入輕量模式",
+        "direct": "直連模式",
+        "reactivateProfiles": "重新啟用訂閱"
+      }
+    },
+    "networkInterface": {
+      "title": "網路介面",
+      "fields": {
+        "ipAddress": "IP 位址",
+        "macAddress": "MAC 位址"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "clash": {
+        "configUpdateFailed": "更新內核設定失敗",
+        "modeUpdateFailed": "切換代理模式失敗",
+        "restartFailed": "重啟內核失敗",
+        "startFailed": "啟動內核失敗",
+        "serviceCoreStopped": "服務執行的內核意外停止",
+        "stopFailed": "停止內核失敗"
+      },
+      "clashService": {
+        "installFailed": "安裝服務失敗",
+        "uninstallFailed": "解除安裝服務失敗",
+        "reinstallFailed": "重新安裝服務失敗",
+        "repairFailed": "修復服務失敗",
+        "sidecarFailed": "繼續使用 Sidecar 失敗",
+        "coreAlreadyRunning": "無法啟動核心：已有核心程序正在執行。請結束相關應用程式或清理殘留程序後重試。若仍無法解決，請重新啟動電腦。",
+        "elevationDeclined": "管理員授權要求已遭拒絕，服務維持原狀。",
+        "killSwitchHeld": "已開啟「沒有 VPN 時封鎖網路」（Kill switch）時無法解除安裝服務。請先將其關閉。"
+      },
+      "sysproxy": {
+        "privilegeRequired": "無法設定系統代理：macOS 以權限不足為由拒絕了這次修改。請安裝 Abysse 服務；管理者也可以在系統設定 → 隱私權與安全性的進階選項中，關閉存取系統層級設定需要管理者密碼的要求。",
+        "directFallback": "系統代理設定失敗，已回退為直連。",
+        "guardStopped": "系統代理守衛連續多次失敗後已停止，系統代理不再被自動維持。",
+        "sidecarWhileServiceReady": "系統代理設定失敗：Abysse 服務已就緒，但內核仍以 Sidecar 執行。重新啟動內核即可切換到服務模式。",
+        "coreNotReady": "無法開啟系統代理：內核尚未執行。請先啟動內核（或安裝/修復 Abysse 服務）後重試。",
+        "systemCallFailed": "系統代理寫入失敗：Windows 系統呼叫未成功，通常是瞬時故障。請稍後重試。"
+      }
+    },
+    "notifications": {
+      "clash": {
+        "restartSuccess": "已重啟 Clash 內核",
+        "versionUpdated": "內核版本已更新",
+        "alreadyLatestVersion": "已經是最新內核版本",
+        "changeSuccess": "內核切換成功",
+        "changeFailed": "無法切換內核",
+        "geoDataUpdated": "已更新 GeoData"
+      },
+      "clashService": {
+        "appDataNotOwned": "服務拒絕啟動核心：磁碟上應用程式資料目錄的擁有者不是目前帳戶（常見於使用者目錄位於外接磁碟）。修復服務無法解決此問題，請在終端機執行以下命令，然後重新啟動軟體：",
+        "installSuccess": "已成功安裝服務",
+        "permissionFallback": "{{reason}} 已切換至一般模式（Sidecar），一般權限下無法使用 TUN。可依文件修復後重新安裝服務；不想或不會修復時，可直接以系統管理員身分執行軟體，無需安裝服務。",
+        "permissionWritableReason": "核心檔案或上層資料夾允許一般帳戶修改，服務為防止核心被替換而拒絕以高權限執行。",
+        "permissionRejectedReason": "服務無法確認核心檔案及所在目錄是否安全，已拒絕以高權限執行。",
+        "permissionRepairGuide": "查看修復方法",
+        "sidecarFallback": "服務無法啟動核心，已降級為 Sidecar 模式執行，服務仍無法使用。",
+        "uninstallSuccess": "已成功解除安裝服務"
+      },
+      "updater": {
+        "withClashProxySuccess": "使用 Clash 代理更新成功",
+        "withClashProxyFailed": "使用 Clash 代理更新也失敗"
+      }
+    }
+  },
+  "statuses": {
+    "clash": {
+      "stopping": "內核停止中…",
+      "restarting": "內核重啟中…"
+    },
+    "clashService": {
+      "installing": "安裝服務中…",
+      "uninstalling": "服務解除安裝中…"
+    }
+  },
+  "subscriptionUpdates": {
+    "proxyFailed": "透過 VPN 更新失敗。訂閱維持不變，也沒有繞過 VPN 傳送任何內容。",
+    "directOnce": "直接更新",
+    "directWarning": "訂閱將不經過 VPN 更新一次，網路服務供應商會看到它來自哪裡。設定維持不變。",
+    "directSuccess": "直接更新已完成",
+    "title": "訂閱更新",
+    "enabled": "自動更新訂閱和代理集合",
+    "description": "依統一排程更新訂閱和 HTTP 代理集合。個別關閉自動更新的訂閱會被略過。關閉後會停止定期更新，但不影響首次下載缺少的資料。",
+    "interval": "更新間隔",
+    "hours": "小時",
+    "range": "1 到 168 小時",
+    "default": "預設",
+    "halfHour": "30 分鐘",
+    "oneHour": "1 小時",
+    "twoHours": "2 小時",
+    "sixHours": "6 小時",
+    "twelveHours": "12 小時",
+    "day": "24 小時",
+    "minutes": "分鐘",
+    "inheritDescription": "「預設」使用訂閱本身的間隔，以及每個 HTTP 代理集合各自的 interval。未指定間隔或間隔為零時，不會定期更新該訂閱或代理集合。",
+    "managed": "統一間隔在「設定 → 一般 → 訂閱更新」中設定。",
+    "disabled": "已在應用程式設定中關閉自動更新",
+    "copyHwid": "複製 HWID",
+    "hwidUnavailable": "無法取得",
+    "route": "訂閱更新方式",
+    "routeDescription": "適用於所有訂閱及其載入的伺服器",
+    "routes": {
+      "vpnFirst": "先走 VPN，不行再直連",
+      "vpnFirstNote": "即使伺服器失效，訂閱也能更新",
+      "vpnOnly": "僅透過 VPN",
+      "vpnOnlyNote": "網路服務供應商看不到訂閱來自哪裡，但沒有可用的伺服器時訂閱不會更新",
+      "direct": "僅直連",
+      "directNote": "訂閱不經過 VPN 更新，網路服務供應商看得到"
+    }
+  },
+  "providerSettings": {
+    "allow": "允許訂閱設定 Abysse",
+    "allowDescription": "服務商可以隨訂閱下發主按鈕的作用、訂閱更新方式和模組路線。在您自行變更之前，此類設定使用訂閱的值，並標示「由訂閱設定」。訂閱不會覆寫您自己的選擇。"
+  },
+  "killSwitch": {
+    "headline": "沒有 VPN 時封鎖網路",
+    "summary": "核心停止時，Abysse 服務會阻止應用程式直接連上網際網路，直到 VPN 恢復或你解除保護",
+    "conditions": {
+      "title": "開啟條件",
+      "service": {
+        "compatible": "Abysse 服務支援保護",
+        "incompatible": "已安裝的 Abysse 服務不支援保護，請重新安裝服務。",
+        "unavailable": "Abysse 服務沒有回應",
+        "statusUnavailable": "服務未回報目前使用者的狀態",
+        "unsupportedPlatform": "保護僅適用於 Windows"
+      },
+      "tunRequested": {
+        "on": "TUN 模式已開啟",
+        "off": "請開啟 TUN 模式"
+      },
+      "tun": {
+        "ready": "TUN 自動路由所有流量",
+        "disabled": "TUN 尚未在執行中的設定裡生效",
+        "autoRouteRequired": "請在 TUN 設定中開啟自動路由（auto-route）",
+        "interfaceRequired": "設定中未指定 TUN 介面卡名稱",
+        "unknown": "尚未讀取執行中的設定"
+      },
+      "core": {
+        "serviceRunning": "核心透過服務執行",
+        "serviceStopped": "核心已停止",
+        "sidecarRunning": "核心未透過服務執行，而保護需要服務",
+        "noOwnedServiceCore": "服務沒有為目前使用者執行核心",
+        "unknown": "核心狀態未知"
+      },
+      "session": "服務尚未確認目前的核心工作階段"
+    },
+    "state": {
+      "saved": "已儲存的選擇",
+      "savedOn": "開啟",
+      "savedOff": "關閉",
+      "lastOperation": "服務最近一次操作",
+      "applied": "已設定封鎖",
+      "released": "已解除封鎖",
+      "unknown": "沒有確認",
+      "unreachable": "未知：沒有回應",
+      "reading": "正在確認…",
+      "applying": "正在套用…"
+    },
+    "evidence": "這是服務最近一次確認的結果。Abysse 不檢測封包是否實際通過。",
+    "recovery": {
+      "stillApplied": "保護或 TUN 已關閉，但封鎖仍然存在。請解除保護以恢復正常連線。",
+      "notConfirmed": "已選擇保護，但服務尚未確認。請重新開啟或解除保護。",
+      "pending": "先前的保護操作未獲確認。請解除保護以完成該操作。"
+    },
+    "unreachable": "Abysse 目前無法讀取保護狀態，因此狀態未知。",
+    "release": {
+      "title": "正常連上網際網路",
+      "hint": "解除封鎖。核心停止時同樣有效。",
+      "action": "解除保護"
+    },
+    "errors": {
+      "enable": "無法開啟保護：{{detail}}",
+      "release": "無法解除保護：{{detail}}",
+      "localNetwork": "無法變更區域網路存取：{{detail}}"
+    },
+    "localNetwork": {
+      "title": "允許存取區域網路",
+      "hint": "開啟保護時，路由器、印表機、共用資料夾和你網路中的其他裝置仍可存取。傳往路由器的 DNS 請求仍會被封鎖，以免洩漏。",
+      "inactive": "僅在開啟保護時生效"
+    }
+  },
+  "orbita": {
+    "summary": "變更會立即儲存",
+    "tabsLabel": "設定區段",
+    "tabs": {
+      "general": "一般",
+      "network": "網路",
+      "look": "外觀",
+      "core": "核心",
+      "tools": "工具",
+      "about": "關於"
+    },
+    "about": {
+      "update": "更新",
+      "whatsNew": "新內容、下載與安裝",
+      "project": "專案",
+      "source": "原始碼",
+      "license": "授權條款",
+      "privacy": "隱私",
+      "privacyHint": "Abysse 儲存與傳送的內容",
+      "security": "回報漏洞",
+      "securityHint": "透過 GitHub 的 Security 分頁私下回報"
+    },
+    "groups": {
+      "traffic": "流量如何抵達 Abysse",
+      "lan": "區域網路、連接埠和 DNS",
+      "window": "視窗和系統匣",
+      "core": "核心",
+      "sections": "區段",
+      "backup": "備份",
+      "files": "檔案",
+      "about": "關於",
+      "journals": "記錄",
+      "extra": "更多"
+    },
+    "mode": {
+      "title": "運作模式",
+      "hint": "訂閱規則決定哪些流量經過伺服器，哪些直接連線。模組僅在「規則」模式下運作。",
+      "rule": "規則",
+      "global": "全部經過伺服器",
+      "direct": "直接連線"
+    },
+    "tools": {
+      "proxies": {
+        "title": "代理群組",
+        "hint": "訂閱群組、群組內所選伺服器、延遲檢查和提供者更新"
+      },
+      "rules": {
+        "title": "規則",
+        "hint": "依序的規則：先是模組的，然後是訂閱的。規則集更新。"
+      },
+      "unlock": {
+        "title": "服務存取",
+        "hint": "檢查服務能否透過目前伺服器開啟"
+      },
+      "diagnostics": {
+        "title": "診斷",
+        "hint": "應用程式、核心和服務的狀態，用於疑難排解"
+      }
+    },
+    "region": {
+      "title": "語言和地區",
+      "country": "地球上的國家",
+      "windows": "Windows 設定",
+      "windowsHint": "Abysse 僅顯示這些設定。語言、地區和時區請在 Windows 設定中變更。",
+      "openRegion": "語言和地區",
+      "openTime": "日期和時間",
+      "uiLanguage": "Windows 顯示語言",
+      "format": "地區格式",
+      "windowsCountry": "國家或地區",
+      "timeZone": "時區",
+      "auto": "自動（依 IP）",
+      "autoDetecting": "正在依你在電信業者處的位址確定位置…",
+      "autoFound": "依你在電信業者處的位址：{{place}}。查詢直接發出，不經過 VPN。",
+      "manualHint": "已手動選擇。「自動」會把位置點放在你的實際所在地。",
+      "redetect": "重新確定",
+      "everyConnect": "每次連線時查詢我的位址",
+      "everyConnectHint": "關閉：新增第一個訂閱後查詢一次位址。開啟：每次啟動代理時直接查詢，不經過 VPN。",
+      "autoNever": "你的位址會在新增訂閱後查詢一次；在此之前地球上不顯示你的位置",
+      "autoFailed": "無法確定你的位置，地球上暫不顯示你的位置"
+    },
+    "planet": {
+      "title": "星球",
+      "hint": "地球在主畫面上的外觀",
+      "atlas": "地圖集",
+      "atlasHint": "大陸、海洋和城市燈光",
+      "night": "夜間網路",
+      "nightHint": "深色表面和燈光",
+      "contour": "輪廓",
+      "contourHint": "海岸線和格線"
+    },
+    "look": {
+      "style": {
+        "title": "介面風格",
+        "hint": "單色：白光與冰晶，配一抹強調色，另有淺色版本",
+        "standard": "標準",
+        "monochrome": "單色",
+        "monochromeLight": "單色（淺色）"
+      },
+      "color": "介面顏色",
+      "colorHint": "按鈕、選取項目和星空背景共用一個色調",
+      "accent": "強調色",
+      "accentHint": "場景中間調與暗部、光暈和選取控制項的顏色；高光保持白色",
+      "presets": "預設顏色",
+      "amethyst": "紫水晶",
+      "ice": "冰藍",
+      "roseQuartz": "玫瑰石英",
+      "amber": "琥珀",
+      "emerald": "祖母綠",
+      "cobalt": "鈷藍",
+      "lightness": "顏色亮度",
+      "lightnessHint": "從濃郁的強調色到柔和的粉彩色",
+      "cosmic": "星空背景與動畫",
+      "cosmicHint": "動態星空、頁面之間的鏡頭飛行和平滑捲動",
+      "depth": "星空縱深",
+      "depthHint": "移動滑鼠時星空各層分開的程度",
+      "cursor": "Abysse 游標",
+      "cursorHint": "使用主題色的圓角游標取代系統游標",
+      "glass": {
+        "tune": "精細調整玻璃",
+        "tuneHint": "在側邊面板中調整玻璃的密度、模糊、高光和折射",
+        "title": "玻璃調整",
+        "subtitle": "變更會立即套用到整個應用程式，並儲存在這台電腦上",
+        "section": "玻璃",
+        "density": "面板密度",
+        "blur": "玻璃下的模糊",
+        "spec": "邊緣高光",
+        "refract": "折射（按鈕、伺服器和清單）",
+        "backdrop": "背景",
+        "dim": "分頁上的背景變暗",
+        "copy": "複製數值",
+        "copied": "已複製",
+        "copyManual": "複製這段文字，連同意見一起傳送",
+        "reset": "重設",
+        "close": "關閉面板",
+        "report": "Abysse「Orbita」— 玻璃"
+      },
+      "sidebar": {
+        "title": "側邊欄",
+        "hint": "透出太空的霧面玻璃，或原本的純色欄",
+        "glass": "玻璃",
+        "solid": "純色"
+      }
+    },
+    "mainSwitch": {
+      "label": "主按鈕的作用",
+      "hint": "首頁上的按鈕開啟哪種方式。使用系統代理時，只有遵循系統代理設定的程式才會走 VPN：遊戲、通話和其他 UDP 流量將直連。Microsoft Store 應用程式也不會走 VPN，請為它們開啟 TUN 模式。"
+    }
+  },
+  "localPort": {
+    "title": "本機連接埠 {{port}}",
+    "state": {
+      "closed": "已關閉",
+      "password": "需要密碼",
+      "open": "開放",
+      "unavailable": "未開放"
+    },
+    "hint": {
+      "closed": "無需此連接埠：TUN 模式下流量通過通道，未連線時直接存取。連接埠關閉時，本機程式無法藉由它得知伺服器位址。",
+      "password": "連接埠只對知道密碼的程式開放。經由它的 UDP 已關閉。",
+      "open": "系統代理會把此連接埠告訴所有程式，而 Windows 和 macOS 無法傳遞密碼。因此開啟系統代理時，連接埠無需密碼即可使用，但僅限本機上的程式：區域網路無法存取它。",
+      "passwordLan": "連接埠憑密碼向本機和區域網路中的裝置開放。經由該連接埠的 UDP 已關閉。",
+      "privateNetwork": "Windows 僅在標記為「私人」的網路上允許其他裝置存取它。",
+      "unavailable": "連接埠本應開放，但沒有程式回應：核心未執行，或連接埠被其他程式占用。請重新連線，或更換連接埠。"
+    },
+    "open": {
+      "title": "為手動設定的程式開放",
+      "hint": "瀏覽器擴充功能、Telegram、Docker、WSL。連接埠將以密碼開放，且不經由它轉發 UDP。",
+      "unavailable": "開啟系統代理時，連接埠無需密碼，但僅限本機使用。如需憑密碼開放連接埠（包括向區域網路開放），請先關閉系統代理。"
+    },
+    "credentials": {
+      "title": "使用者名稱和密碼",
+      "show": "顯示",
+      "hide": "隱藏",
+      "copy": "複製位址",
+      "change": "更換密碼"
+    },
+    "terminalClosed": "本機連接埠已關閉。TUN 模式下終端機無需代理：流量已經通過通道。如需代理位址，請在「網路」中開放本機連接埠。"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "components": {
+    "navigation": {
+      "windowControls": "視窗控制項",
+      "restoreWindow": "還原視窗大小",
+      "tabs": {
+        "home": "首 頁",
+        "proxies": "代 理",
+        "profiles": "訂 閱",
+        "modules": "模組",
+        "connections": "連 線",
+        "rules": "規 則",
+        "logs": "日 誌",
+        "unlock": "解 鎖",
+        "settings": "設 定",
+        "region": "區域檢查"
+      },
+      "menu": {
+        "reorderMode": "選單排序模式",
+        "restoreDefaultOrder": "恢復預設排序",
+        "unlock": "解鎖選單排序",
+        "lock": "鎖定選單排序",
+        "collapseNavBar": "收起導覽列",
+        "expandNavBar": "展開導覽列"
+      }
+    },
+    "serviceMigration": {
+      "locationRefusedMessage": "系統服務的安裝路徑或目錄權限未通過安全檢查，無法啟動核心。請重新安裝服務以還原服務檔案和權限，然後重試。Windows 可能會要求管理員授權。",
+      "notAutoStartedMessage": "Abysse 系統服務的啟動類型已被改為手動或停用（常見於最佳化軟體的開機加速功能），開機後不會自動執行，本次已改用 Sidecar。請重新安裝服務以恢復自動啟動。Windows 可能會要求管理員授權。",
+      "title": "需要更新系統服務",
+      "message": "Abysse 系統服務版本與目前應用程式要求不符。請選擇「重新安裝服務」移除現有服務並安裝所需版本，也可以僅在本次工作階段繼續使用 Sidecar。",
+      "checkingMessage": "正在確認系統服務狀態及目前執行模式，請稍候……",
+      "unavailableMessage": "所需的 Abysse 系統服務目前不可用。你可以安裝或修復服務，或僅在本次工作階段繼續使用 Sidecar。",
+      "reinstall": "重新安裝服務",
+      "repair": "修復服務",
+      "continueSidecar": "繼續使用 Sidecar",
+      "success": "Abysse 系統服務已更新",
+      "errors": {
+        "actionFailed": "服務操作失敗",
+        "stateRefreshFailed": "重新整理服務狀態失敗",
+        "restartFailed": "重啟內核失敗",
+        "revalidationFailed": "重新整理執行狀態失敗",
+        "sidecarFailed": "繼續使用 Sidecar 失敗"
+      }
+    },
+    "sysproxyPrivilege": {
+      "title": "無法設定系統代理",
+      "message": "macOS 以權限不足為由拒絕了這次修改。安裝 Abysse 系統服務後，代理設定將由服務以管理員身分完成，之後不會再出現這個提示。",
+      "serviceReadyMessage": "Abysse 系統服務已就緒，但核心仍以 Sidecar 執行，因此設定系統代理時被拒絕。切換到服務模式即可解決，無需重新安裝。",
+      "alternative": "另一種辦法：在系統設定 → 隱私權與安全性 → 進階中，關閉「存取系統範圍設定需要管理員密碼」。",
+      "later": "稍後再說",
+      "installing": "正在安裝系統服務，可能會要求管理員密碼，請稍候……",
+      "restarting": "服務已安裝，正在透過服務重新啟動核心……",
+      "applying": "正在重新套用系統代理……",
+      "tunTitle": "TUN 模式需要系統服務",
+      "tunMessage": "TUN 模式需要 Abysse 系統服務才能接管網路流量。安裝完成後會自動為你開啟 TUN 模式。"
+    },
+    "appUpdate": {
+      "card": {
+        "available": "更新 {{version}}",
+        "availableHint": "查看更新內容並更新",
+        "failed": "未成功，查看詳情",
+        "downloading": "正在下載 {{version}}",
+        "percent": "{{percent}}%",
+        "starting": "正在開始",
+        "ready": "更新已就緒",
+        "readyHint": "安裝 {{version}}",
+        "installing": "正在安裝 {{version}}",
+        "installingHint": "Abysse 將重新啟動"
+      },
+      "dialog": {
+        "title": "有新版本 {{version}}",
+        "readyTitle": "版本 {{version}} 已可安裝",
+        "meta": "目前 {{current}} · 發布於 {{date}}",
+        "metaNoDate": "目前 {{current}}",
+        "notes": "更新內容",
+        "noNotes": "此版本未附更新說明",
+        "update": "更新",
+        "later": "稍後",
+        "stopDownload": "停止下載",
+        "downloading": "下載進度",
+        "progress": "已下載 {{received}}，共 {{total}}",
+        "progressUnknown": "已下載 {{received}}",
+        "install": "重新啟動並安裝",
+        "installHintWindows": "Abysse 將關閉，安裝程式更新後會重新啟動它。Windows 可能會要求授權",
+        "installHintMac": "Abysse 將替換為新版本並重新啟動。macOS 可能會要求輸入密碼"
+      },
+      "failure": {
+        "notConfigured": "此版本未設定更新",
+        "vpnRequired": "Kill switch 只允許流量經由 VPN 送出，而 VPN 目前未執行。請連線後重試",
+        "unreachable": "更新伺服器沒有回應。請檢查網路連線後重試",
+        "check": "無法讀取新版本資訊",
+        "download": "無法下載更新",
+        "signature": "更新檔案未通過簽章驗證，將不會安裝",
+        "coreStop": "核心未能停止，因此 Abysse 沒有重新啟動。請重試",
+        "install": "無法安裝更新"
+      }
+    }
+  },
+  "feedback": {
+    "errors": {
+      "restartCoreStopFailed": "無法安全停止內核，已取消重啟",
+      "quitCoreStopFailed": "無法安全停止內核，已取消結束"
+    }
+  }
+}

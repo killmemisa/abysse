@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Логлар"
+  },
+  "actions": {
+    "showDescending": "Newest first",
+    "showAscending": "Oldest first"
+  },
+  "columns": {
+    "time": "Time",
+    "level": "Level",
+    "message": "Message"
+  },
+  "orbita": {
+    "summary": "Үзәк журналы. Язмалар бары тик бу компьютерда кала.",
+    "search": "Журналдан эзләү",
+    "copyVisible": "Күрсәтелгәнне күчереп алу",
+    "newLines": "Яңа язмалар",
+    "journal": "Журнал",
+    "emptyTitle": "Журнал буш",
+    "emptyHint": "Үзәк журналга яза башлагач, язмалар монда күренә.",
+    "emptyPaused": "Агым туктатылган. Яңа язмаларны күрер өчен дәвам итегез.",
+    "emptySearch": "Берни дә табылмады. Эзләүне яки дәрәҗәне үзгәртегез.",
+    "levels": {
+      "all": "Барысы",
+      "info": "Мәгълүмат",
+      "warn": "Кисәтүләр",
+      "err": "Хаталар",
+      "debug": "Төзәтү"
+    }
+  }
+}

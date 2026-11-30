@@ -1,0 +1,66 @@
+{
+  "page": {
+    "title": "接続",
+    "orbita": {
+      "total": "合計",
+      "search": "ホストまたはアプリ",
+      "pause": "更新を一時停止",
+      "resume": "更新を再開",
+      "app": "アプリ",
+      "speed": "速度",
+      "time": "時間",
+      "started": "開始",
+      "idle": "アイドル",
+      "emptyTitle": "接続はありません",
+      "emptyHint": "アプリが Abysse 経由でデータを送り始めると、ここに表示されます。",
+      "emptySearch": "見つかりませんでした。検索条件を変更してください。",
+      "emptyClosed": "このセッション中に閉じた接続がここに表示されます。",
+      "thisComputer": "このコンピューター",
+      "rule": "ルール {{rule}}",
+      "port": "ポート {{port}}",
+      "duration": "継続時間",
+      "network": "ネットワーク",
+      "closePanel": "パネルを閉じる",
+      "frozen": "更新は一時停止中です"
+    },
+    "abysse": {
+      "sort": "Connection order",
+      "destination": "Address / application",
+      "route": "Route",
+      "download": "Download",
+      "upload": "Upload"
+    }
+  },
+  "components": {
+    "fields": {
+      "host": "ホスト",
+      "dlSpeed": "ダウンロード速度",
+      "ulSpeed": "アップロード速度",
+      "chains": "チェーン",
+      "rule": "ルール",
+      "process": "プロセス",
+      "time": "接続時間",
+      "source": "送信元アドレス",
+      "destination": "宛先アドレス",
+      "destinationPort": "宛先ポート",
+      "type": "タイプ"
+    },
+    "order": {
+      "default": "Default",
+      "uploadSpeed": "アップロード速度",
+      "downloadSpeed": "ダウンロード速度"
+    },
+    "actions": {
+      "active": "Active",
+      "closed": "Closed",
+      "closeConnection": "接続を閉じる",
+      "copyHost": "Copy host",
+      "details": "Connection details"
+    },
+    "columnManager": {
+      "title": "列",
+      "dragHandle": "Drag handle"
+    },
+    "interactionHint": "Click to copy host · Right-click for details"
+  }
+}

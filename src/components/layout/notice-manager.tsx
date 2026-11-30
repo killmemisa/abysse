@@ -1,0 +1,358 @@
+import { Snackbar, Alert, IconButton, Link, Box } from '@mui/material'
+import React, { useCallback, useSyncExternalStore } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { StudioIcon } from '@/components/abysse/studio-icon'
+import {
+  boundNoticeText,
+  subscribeNotices,
+  hideNotice,
+  getSnapshotNotices,
+  showNotice,
+} from '@/services/notice-service'
+import type { TranslationKey } from '@/types/generated/i18n-keys'
+import { openExternalUrl } from '@/utils/open-external-url'
+
+const SERVICE_PERMISSION_NOTICE =
+  'settings.feedback.notifications.clashService.permissionFallback'
+const SERVICE_PERMISSION_GUIDE =
+  'https://clash-verge-rev.github.io/faq/windows.html#service-core-permissions'
+const SERVICE_OWNER_NOTICE =
+  'settings.feedback.notifications.clashService.appDataNotOwned'
+
+type NoticeItem = ReturnType<typeof getSnapshotNotices>[number]
+type TranslationFn = ReturnType<typeof useTranslation>['t']
+
+/** Resolve notice text, bounding display output but not clipboard content. */
+const resolveNoticeMessage = (
+  notice: NoticeItem,
+  t: TranslationFn,
+  options?: { bounded?: boolean },
+): React.ReactNode => {
+  const bound = (text: React.ReactNode): React.ReactNode =>
+    options?.bounded === false || typeof text !== 'string'
+      ? text
+      : boundNoticeText(text)
+
+  const i18n = notice.i18n
+  if (!i18n) return bound(notice.message)
+
+  const detail = i18n.params?.message
+  const existingCore =
+    typeof detail === 'string'
+      ? /process abysse-mihomo(?:-alpha|-al)?(?:\.exe)? (?:\(PID (\d+)\) is still running|remains after IPC failure); refusing a second core\s*$/.exec(
+          detail,
+        )
+      : null
+  if (existingCore && typeof detail === 'string') {
+    const permissionRejected = detail.startsWith('Service core rejected:')
+    return (
+      <>
+        {permissionRejected && (
+          <Box sx={{ mb: 1 }}>
+            {t(
+              'settings.feedback.notifications.clashService.permissionRejectedReason',
+            )}{' '}
+            <Link
+              href={SERVICE_PERMISSION_GUIDE}
+              color="inherit"
+              underline="always"
+              onClick={(event) => {
+                event.preventDefault()
+                void openExternalUrl(SERVICE_PERMISSION_GUIDE).catch(
+                  showNotice.error,
+                )
+              }}
+            >
+              {t(
+                'settings.feedback.notifications.clashService.permissionRepairGuide',
+              )}
+            </Link>
+          </Box>
+        )}
+        {t('settings.feedback.errors.clashService.coreAlreadyRunning')}
+        {existingCore[1] && <Box sx={{ mt: 1 }}>PID {existingCore[1]}</Box>}
+        <Box component="details" sx={{ mt: 1 }}>
+          <Box component="summary" sx={{ cursor: 'pointer' }}>
+            {t('shared.feedback.errors.details')}
+          </Box>
+          <Box
+            component="pre"
+            sx={{
+              m: 0,
+              mt: 1,
+              maxHeight: 160,
+              overflow: 'auto',
+              whiteSpace: 'pre-wrap',
+              overflowWrap: 'anywhere',
+              userSelect: 'text',
+              fontSize: 'inherit',
+            }}
+          >
+            {detail}
+          </Box>
+        </Box>
+      </>
+    )
+  }
+
+  if (i18n.key === SERVICE_PERMISSION_NOTICE) {
+    return (
+      <>
+        {t(SERVICE_PERMISSION_NOTICE, {
+          reason: t(
+            'settings.feedback.notifications.clashService.permissionRejectedReason',
+          ),
+        })}
+        <Box sx={{ mt: 1 }}>
+          <Link
+            href={SERVICE_PERMISSION_GUIDE}
+            color="inherit"
+            underline="always"
+            onClick={(event) => {
+              event.preventDefault()
+              void openExternalUrl(SERVICE_PERMISSION_GUIDE).catch(
+                showNotice.error,
+              )
+            }}
+          >
+            {t(
+              'settings.feedback.notifications.clashService.permissionRepairGuide',
+            )}
+          </Link>
+        </Box>
+      </>
+    )
+  }
+
+  if (i18n.key === SERVICE_OWNER_NOTICE) {
+    return (
+      <>
+        {t(SERVICE_OWNER_NOTICE)}
+        <Box
+          component="code"
+          sx={{
+            display: 'block',
+            mt: 1,
+            userSelect: 'text',
+            whiteSpace: 'pre-wrap',
+            wordBreak: 'break-all',
+          }}
+        >
+          {String(i18n.params?.command ?? '')}
+        </Box>
+      </>
+    )
+  }
+
+  const source = (i18n.params ?? {}) as Record<string, unknown>
+  // Bound both parameters and their final interpolation.
+  const params =
+    options?.bounded === false
+      ? source
+      : Object.fromEntries(
+          Object.entries(source).map(([key, value]) => [
+            key,
+            typeof value === 'string' ? boundNoticeText(value) : value,
+          ]),
+        )
+  const { prefixKey, prefixParams, prefix, message, ...restParams } = params
+
+  const prefixKeyParams =
+    prefixParams && typeof prefixParams === 'object'
+      ? (prefixParams as Record<string, unknown>)
+      : undefined
+
+  const resolvedPrefix =
+    typeof prefixKey === 'string'
+      ? t(prefixKey as TranslationKey, {
+          defaultValue: prefixKey,
+          ...(prefixKeyParams ?? {}),
+          ...restParams,
+        })
+      : typeof prefix === 'string'
+        ? prefix
+        : undefined
+
+  const messageStr = typeof message === 'string' ? message : undefined
+
+  const defaultValue =
+    messageStr === undefined
+      ? undefined
+      : resolvedPrefix
+        ? `${resolvedPrefix} ${messageStr}`
+        : messageStr
+
+  return bound(
+    t(i18n.key as TranslationKey, {
+      defaultValue,
+      ...restParams,
+      ...(resolvedPrefix !== undefined ? { prefix: resolvedPrefix } : {}),
+      ...(messageStr !== undefined ? { message: messageStr } : {}),
+    }),
+  )
+}
+
+const extractNoticeCopyText = (input: unknown): string | undefined => {
+  if (input === null || input === undefined) return undefined
+  if (typeof input === 'string') return input
+  if (typeof input === 'number' || typeof input === 'boolean') {
+    return String(input)
+  }
+  if (input instanceof Error) {
+    return input.message || input.name
+  }
+  if (React.isValidElement(input)) return undefined
+  if (typeof input === 'object') {
+    const maybeMessage = (input as { message?: unknown }).message
+    if (typeof maybeMessage === 'string') return maybeMessage
+  }
+  try {
+    return JSON.stringify(input)
+  } catch {
+    return String(input)
+  }
+}
+
+const resolveNoticeCopyText = (
+  notice: NoticeItem,
+  t: TranslationFn,
+): string | undefined => {
+  if (notice.i18n?.key === SERVICE_PERMISSION_NOTICE) {
+    return extractNoticeCopyText(notice.i18n.params?.reason)
+  }
+  if (notice.i18n?.key === SERVICE_OWNER_NOTICE) {
+    return extractNoticeCopyText(notice.i18n.params?.command)
+  }
+  if (
+    notice.i18n?.key === 'shared.feedback.notices.prefixedRaw' ||
+    notice.i18n?.key === 'shared.feedback.notices.raw'
+  ) {
+    const rawText = extractNoticeCopyText(notice.i18n?.params?.message)
+    if (rawText) return rawText
+  }
+
+  return (
+    extractNoticeCopyText(
+      resolveNoticeMessage(notice, t, { bounded: false }),
+    ) ?? extractNoticeCopyText(notice.message)
+  )
+}
+
+export const NoticeManager = () => {
+  const { t } = useTranslation()
+  const currentNotices = useSyncExternalStore(
+    subscribeNotices,
+    getSnapshotNotices,
+  )
+
+  const handleClose = (id: number) => {
+    hideNotice(id)
+  }
+
+  const handleNoticeCopy = useCallback(
+    async (notice: NoticeItem) => {
+      const text = resolveNoticeCopyText(notice, t)
+      if (!text) return
+      try {
+        await navigator.clipboard.writeText(text)
+        showNotice.success(
+          'shared.feedback.notifications.common.copySuccess',
+          1000,
+        )
+      } catch (error) {
+        console.warn('[NoticeManager] copy to clipboard failed:', error)
+      }
+    },
+    [t],
+  )
+
+  return (
+    <Box
+      className="abysse-notices"
+      sx={{
+        position: 'fixed',
+        bottom: 20,
+        right: 20,
+        zIndex: 1500,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-end',
+        gap: 1,
+        width: 'min(380px, calc(100vw - 40px))',
+        maxHeight: 'calc(100vh - 80px)',
+        overflowY: 'auto',
+        pointerEvents: 'none',
+      }}
+    >
+      {currentNotices.map((notice) => (
+        <Snackbar
+          key={notice.id}
+          open={true}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+          sx={{
+            position: 'relative',
+            transform: 'none',
+            top: { xs: 'auto', sm: 'auto' },
+            right: { xs: 'auto', sm: 'auto' },
+            bottom: { xs: 'auto', sm: 'auto' },
+            left: { xs: 'auto', sm: 'auto' },
+            width: 'fit-content',
+            maxWidth: '100%',
+            minWidth: 220,
+            flexShrink: 0,
+            pointerEvents: 'auto',
+          }}
+        >
+          <Alert
+            severity={notice.type}
+            role={notice.type === 'error' ? 'alert' : 'status'}
+            iconMapping={{
+              success: <StudioIcon name="checkCircle" />,
+              error: <StudioIcon name="error" />,
+              warning: <StudioIcon name="warning" />,
+              info: <StudioIcon name="info" />,
+            }}
+            sx={{
+              width: '100%',
+              alignItems: 'flex-start',
+              boxShadow: '0 8px 28px #0005',
+              '& .MuiAlert-message': {
+                overflowWrap: 'anywhere',
+                minWidth: 0,
+                maxHeight: 'min(240px, 40vh)',
+                overflowY: 'auto',
+              },
+              '& .MuiAlert-action': { pt: '3px', mr: '-4px', pl: 1.5 },
+            }}
+            onContextMenu={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              void handleNoticeCopy(notice)
+            }}
+            action={
+              <IconButton
+                size="small"
+                color="inherit"
+                aria-label={t('shared.actions.close')}
+                onClick={() => handleClose(notice.id)}
+                sx={{
+                  width: 24,
+                  height: 24,
+                  p: '4px',
+                  bgcolor: 'transparent',
+                  borderColor: 'transparent',
+                  color: 'text.secondary',
+                }}
+              >
+                <StudioIcon name="close" width={15} height={15} />
+              </IconButton>
+            }
+          >
+            {resolveNoticeMessage(notice, t)}
+          </Alert>
+        </Snackbar>
+      ))}
+    </Box>
+  )
+}

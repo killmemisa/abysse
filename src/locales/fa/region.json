@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "بررسی منطقه",
+    "summary": "What sites and services see when traffic leaves through the chosen server. The usual route, the modules and the protection stay as they are."
+  },
+  "form": {
+    "profile": "اشتراک",
+    "profileHint": "فقط اشتراک فعال قابل بررسی است: هسته فقط سرورهای آن را دارد.",
+    "node": "سرور",
+    "nodeHint": "هر درخواست یک اجرا فقط از این سرور عبور می‌کند، از جمله تبدیل نام.",
+    "run": "بررسی",
+    "cancel": "لغو",
+    "running": "در حال بررسی از طریق سرور انتخاب‌شده…",
+    "ready": "Every service of the ipregion scripts is checked ({{count}}).",
+    "noNodes": "اشتراک در حال اجرا سروری ندارد که بررسی بتواند از آن استفاده کند."
+  },
+  "columns": {
+    "service": "Service",
+    "result": "Result",
+    "details": "Details",
+    "noV6": "IPv6 — no address"
+  },
+  "groups": {
+    "geoIp": "GeoIP databases",
+    "platforms": "Platforms",
+    "cdn": "CDN",
+    "availability": "Availability",
+    "ai": "AI services"
+  },
+  "groupHints": {
+    "geoIp": "The country geolocation databases give the exit address.",
+    "platforms": "The country services assign to the address themselves.",
+    "cdn": "Where the delivery network serves the address from: the place of the edge, not the exit country.",
+    "availability": "Whether services work for this address.",
+    "ai": "Whether AI services serve the region of this address."
+  },
+  "family": {
+    "v4": "IPv4",
+    "v6": "IPv6"
+  },
+  "verdicts": {
+    "established": "Established",
+    "available": "Available",
+    "refusedByRegion": "Not in this region",
+    "blockedForAddress": "Blocks the address",
+    "noAnswer": "No answer",
+    "unknown": "Undetermined",
+    "pending": "Checking…",
+    "skipped": "Not checked"
+  },
+  "reasons": {
+    "timeout": "Timed out",
+    "connection": "No connection",
+    "tls": "TLS error",
+    "forbidden": "Access denied",
+    "rateLimited": "Too many requests",
+    "serverError": "Service error",
+    "unexpected": "Unrecognized answer",
+    "dailyLimit": "Daily demo limit reached",
+    "noToken": "The demo gave no key",
+    "captcha": "Asks for a captcha",
+    "videoAds": "Videos carry ads",
+    "noIpv6": "The server has no IPv6",
+    "noAddress": "The exit address is unknown"
+  },
+  "notes": {
+    "byCountry": "Country: {{country}}"
+  },
+  "stops": {
+    "notActiveProfile": "برای بررسی سرورهای این اشتراک، آن را در صفحه اشتراک‌ها فعال کنید.",
+    "coreUnavailable": "هسته در حال اجرا نیست. ابتدا وصل شوید.",
+    "routeUnavailable": "پیکربندی در حال اجرا هنوز مسیر بررسی ندارد. دوباره وصل شوید یا هسته را از نو راه‌اندازی کنید.",
+    "nodeUnavailable": "این سرور در اشتراک در حال اجرا در دسترس نیست.",
+    "routeNotConfirmed": "هسته تأیید نکرد که بررسی از این سرور عبور می‌کند.",
+    "profileChanged": "اشتراک در حین بررسی تغییر کرد.",
+    "routeChanged": "مسیر بررسی در حین بررسی به سرور دیگری منتقل شد.",
+    "cancelled": "بررسی لغو شد.",
+    "alreadyRunning": "بررسی دیگری از قبل در حال اجراست."
+  },
+  "evidence": {
+    "connectionObserved": "مسیر تأیید شد: هسته اتصالی از بررسی را فهرست کرد که از این سرور خارج می‌شود.",
+    "selectionOnly": "هسته این سرور را پیش از بررسی و پس از آن تأیید کرد؛ اتصال بازی در فهرست آن ثبت نشد."
+  },
+  "result": {
+    "emptyTitle": "هنوز چیزی بررسی نشده است",
+    "emptyHint": "Choose a server and press Check. Opening this screen sends no requests.",
+    "seen": "Sites see: {{country}}",
+    "agreeing": "{{agreeing}} of {{total}} answers of GeoIP databases and platforms agree.",
+    "progress": "Checked {{done}} of {{total}}",
+    "noVerdict": "No conclusion",
+    "noCountry": "No source named a country",
+    "checked": "بررسی شد: {{node}} · {{time}}",
+    "unconfirmed": "ردیف‌ها به سرور نسبت داده نشده‌اند: {{reason}}"
+  },
+  "tabs": {
+    "label": "What to check",
+    "region": "Region",
+    "services": "Access to services"
+  },
+  "services": {
+    "title": "Services",
+    "hint": "Each one is checked on its own; results stay until the next check."
+  }
+}

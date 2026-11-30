@@ -1,0 +1,191 @@
+/* The glass tuner: the stand's side panel for the app's glass. It floats over
+   the stage in the dense glass of the sheets, so it reads whatever glass it
+   sets, and slides in from the right without moving the layout. Its host
+   carries .orbita, so the Orbita tokens and controls apply inside. */
+
+.glass-tuner-host .glass-tuner {
+  position: fixed;
+  /* Over the app, under MUI's dialogs (1300). */
+  z-index: 1250;
+  top: 58px;
+  right: 30px;
+  bottom: 28px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-xl);
+  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    rgba(31, 26, 46, 0.94),
+    rgba(15, 12, 23, 0.96)
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, calc(0.09 * var(--spec))),
+    0 40px 100px -20px rgba(0, 0, 0, 0.9);
+  animation: gt-in calc(0.45s * var(--t)) var(--ease-out);
+}
+
+.glass-tuner-host .glass-tuner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, calc(0.32 * var(--spec))) 0%,
+    rgba(255, 255, 255, calc(0.07 * var(--spec))) 20%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(255, 255, 255, 0.02) 62%,
+    hsl(var(--hue) var(--sat) var(--light) / calc(0.28 * var(--spec))) 90%,
+    rgba(255, 255, 255, calc(0.12 * var(--spec))) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Hidden at once where reduced motion turns the animation off. */
+.glass-tuner-host .glass-tuner[data-closing] {
+  opacity: 0;
+  pointer-events: none;
+  animation: gt-out calc(0.3s * var(--t)) var(--ease-in-out);
+}
+
+.glass-tuner-host .gt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 16px 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.glass-tuner-host .gt-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.glass-tuner-host .gt-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.glass-tuner-host .gt-head p {
+  margin: 4px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.glass-tuner-host .gt-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 20px 12px;
+}
+
+.glass-tuner-host .gt-sec {
+  padding: 16px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.glass-tuner-host .gt-sec:first-child {
+  border-top: 0;
+}
+
+.glass-tuner-host .gt-sec h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.glass-tuner-host .gt-row {
+  margin: 0 0 10px;
+}
+
+.glass-tuner-host .gt-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 3px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.glass-tuner-host .gt-row-head output {
+  flex: none;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-tuner-host .gt-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.glass-tuner-host .gt-foot .btn {
+  width: 100%;
+}
+
+.glass-tuner-host .gt-manual-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* A short window still shows every slider without scrolling. */
+@media (max-height: 700px) {
+  .glass-tuner-host .gt-head {
+    padding-bottom: 12px;
+  }
+
+  .glass-tuner-host .gt-head p {
+    display: none;
+  }
+
+  .glass-tuner-host .gt-body {
+    padding: 0 20px 4px;
+  }
+
+  .glass-tuner-host .gt-sec {
+    padding: 12px 0 6px;
+  }
+
+  .glass-tuner-host .gt-row {
+    margin-bottom: 8px;
+  }
+
+  .glass-tuner-host .gt-foot {
+    padding: 12px 20px 16px;
+  }
+}
+
+@keyframes gt-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + 30px));
+  }
+}
+
+@keyframes gt-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 30px));
+  }
+}
