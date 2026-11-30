@@ -1,7 +1,8 @@
 # Abysse build notes
 
 Abysse is a fork of Clash Verge Rev 2.5.9 for Windows x64 and macOS 26+ on Apple Silicon.
-Upstream authorship and the GPL-3.0-only license are preserved.
+Upstream copyright notices and the GPL-3.0-only license are preserved; the history before the fork is
+in the [Clash Verge Rev repository](https://github.com/clash-verge-rev/clash-verge-rev).
 
 ## Repository layout
 
