@@ -247,23 +247,6 @@ export default defineConfig([
     },
   },
   {
-    files: ['scripts-workflow/*.mjs'],
-    languageOptions: {
-      globals: globals.node,
-    },
-    rules: { 'es-x/no-object-groupby': 'off' },
-  },
-  {
-    files: ['scripts/perf/*.{mjs,mts}'],
-    languageOptions: {
-      globals: globals.node,
-      parserOptions: {
-        projectService: false,
-        project: './scripts/perf/tsconfig.node.json',
-      },
-    },
-  },
-  {
     files: ['src/**/*.{ts,tsx,js,jsx,mts,mjs}'],
     rules: ipcBoundaryRules(),
   },
