@@ -8,9 +8,9 @@ use serde_yaml_ng::{Mapping, Value};
 
 /// Asked over HTTPS through the routing rules, so in the usual subscription through the server.
 /// Literal addresses: a host name here would need a resolver of its own first.
-const REMOTE: [&str; 2] = ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"];
+pub(crate) const REMOTE: [&str; 2] = ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"];
 /// The resolvers the system itself uses. As a list entry this never falls back to another server.
-const SYSTEM: &str = "system";
+pub(crate) const SYSTEM: &str = "system";
 
 /// Names that leave directly and the names of the proxy servers go to the system resolver, as
 /// they would without the VPN; all other names go to an encrypted resolver along the rules.

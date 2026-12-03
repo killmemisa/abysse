@@ -270,6 +270,30 @@ export async function getServerDescriptions() {
   return commands.getServerDescriptions()
 }
 
+export type {
+  ProfileFingerprint,
+  ServerEdit,
+  ServerMark,
+  ServerSettings,
+} from './bindings'
+/** Labels and edited servers of the running config, by the subscription's server name. */
+export const getServerMarks = () => commands.getServerMarks()
+/** One server of the running subscription: as the core runs it and as the subscription gives it. */
+export const getServerSettings = (profileUid: string, name: string) =>
+  commands.getServerSettings(profileUid, name)
+/** The core checks the config first: an invalid edit is not kept and the previous config runs on. */
+export const setServerEdit = (
+  profileUid: string,
+  name: string,
+  edit: import('./bindings').ServerEdit | null,
+) => commands.setServerEdit(profileUid, name, edit)
+export const setProfileFingerprint = (
+  profileUid: string,
+  fingerprint: import('./bindings').ProfileFingerprint | null,
+) => commands.setProfileFingerprint(profileUid, fingerprint)
+export const resetServerEdits = (profileUid: string) =>
+  commands.resetServerEdits(profileUid)
+
 export async function getRuntimeProxyChainConfig(proxyChainExitNode: string) {
   return commands.getRuntimeProxyChainConfig(proxyChainExitNode)
 }
@@ -445,10 +469,6 @@ export async function changeClashCore(clashCore: string) {
 
 export async function restartCore() {
   return commands.restartCore()
-}
-
-export async function upgradeClashCore(force = false) {
-  return commands.upgradeClashCore(force)
 }
 
 export async function restartApp() {

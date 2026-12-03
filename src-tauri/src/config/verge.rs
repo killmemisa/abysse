@@ -119,6 +119,8 @@ pub struct IVerge {
     pub proxy_auto_config: Option<bool>,
     #[specta(type = Option<std::string::String>)]
     pub pac_file_content: Option<String>,
+    /// Not read: the system proxy and the copied terminal proxy name 127.0.0.1, the only address
+    /// the core listens on for them.
     #[specta(type = Option<std::string::String>)]
     pub proxy_host: Option<String>,
 
@@ -131,9 +133,13 @@ pub struct IVerge {
     /// Hides the advanced places of the interface; what they set keeps working. A new installation
     /// starts with it on (the template); a settings file from before it has none, read as off.
     pub abysse_simple_mode: Option<bool>,
-    /// The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`.
+    /// The interface style: `standard` (also when unset) or `monochrome`, shown as Dreamcore. The
+    /// `monochrome-light` of earlier versions reads as `monochrome`.
     #[specta(type = Option<std::string::String>)]
     pub abysse_style: Option<String>,
+    /// How bright the light of the Dreamcore scene is, from 0.4 to 1 (also when unset). The
+    /// interface itself is not dimmed.
+    pub abysse_scene_brightness: Option<f64>,
     /// ISO 3166-1 alpha-2 country the globe draws the user in, or `auto` (also when unset) for the
     /// place of the user's own address.
     #[specta(type = Option<std::string::String>)]
@@ -169,8 +175,12 @@ pub struct IVerge {
 
     pub abysse_ping: Option<bool>,
     pub abysse_ping_expected_status: Option<u16>,
-    /// The server list offers the deep check of a node.
+    /// The server list offers the deep check of a node. Read only while
+    /// `abysse_server_advanced` was never set, which took its place.
     pub abysse_deep_check: Option<bool>,
+    /// Shows the advanced server tools: the deep check, the TLS fingerprint of a subscription and
+    /// the settings of single servers. Hiding them leaves what they set in effect.
+    pub abysse_server_advanced: Option<bool>,
     pub abysse_geodata_auto_update: Option<bool>,
     pub abysse_geodata_interval_minutes: Option<u64>,
     pub abysse_log_protection: Option<bool>,
@@ -202,7 +212,7 @@ pub struct IVerge {
 
     pub test_list: Option<Vec<IVergeTestItem>>,
 
-    /// 0: 不清理; 1: 1天；2: 7天; 3: 30天; 4: 90天
+    /// Not read: logs are bounded by size and count. Kept for settings files that still hold it.
     pub auto_log_clean: Option<i32>,
 
     pub enable_auto_backup_schedule: Option<bool>,
@@ -308,6 +318,7 @@ pub struct IVerge {
     /// 代理页面自动滚动延迟（毫秒）
     pub hover_jump_navigator_delay: Option<u64>,
 
+    /// Not read: the core never opens its TCP controller; Abysse talks to it over the local socket.
     pub enable_external_controller: Option<bool>,
 }
 
@@ -607,7 +618,6 @@ impl IVerge {
             abysse_provider_settings: Some(true),
             abysse_simple_mode: Some(true),
             enable_builtin_enhanced: Some(true),
-            auto_log_clean: Some(2), // 1: 1天, 2: 7天, 3: 30天, 4: 90天
             enable_auto_backup_schedule: Some(false),
             auto_backup_interval_hours: Some(24),
             auto_backup_on_change: Some(true),
@@ -706,6 +716,7 @@ impl IVerge {
         patch!(abysse_cosmic_enabled);
         patch!(abysse_cosmic_depth);
         patch!(abysse_style);
+        patch!(abysse_scene_brightness);
         patch!(abysse_globe_country);
         patch!(abysse_planet_style);
         patch!(abysse_network_lookup_on_connect);
@@ -721,6 +732,7 @@ impl IVerge {
         patch!(abysse_ping);
         patch!(abysse_ping_expected_status);
         patch!(abysse_deep_check);
+        patch!(abysse_server_advanced);
         patch!(abysse_geodata_auto_update);
         patch!(abysse_geodata_interval_minutes);
         patch!(abysse_log_protection);

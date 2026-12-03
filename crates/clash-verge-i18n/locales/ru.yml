@@ -21,8 +21,8 @@ notifications:
     'on': Режим TUN включён.
     'off': Режим TUN отключён.
   lightweightModeEntered:
-    title: Легкий режим
-    body: Включен легкий режим.
+    title: Экономия памяти
+    body: Окно выгружено из памяти, VPN работает.
   profilesReactivated:
     title: Профили
     body: Профиль повторно активирован.
@@ -89,7 +89,7 @@ tray:
   systemProxy: Системный прокси
   tunMode: Режим TUN
   closeAllConnections: Закрыть все соединения
-  lightweightMode: Легкий режим
+  lightweightMode: Экономия памяти
   copyEnv: Копировать переменные среды
   confDir: Каталог конфигурации
   coreDir: Каталог ядра

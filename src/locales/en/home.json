@@ -248,7 +248,8 @@
         "nodeUnavailable": "The core cannot use this server now.",
         "routeNotConfirmed": "The core did not confirm the route through this server.",
         "busy": "A region check is running; asking again shortly.",
-        "noAnswer": "No geolocation service answered."
+        "noAnswer": "No geolocation service answered.",
+        "cancelled": "The check was stopped."
       },
       "never": "Not looked up yet: it is looked up once, after a subscription is added. Press refresh to look it up now.",
       "refreshFailed": "Could not refresh. {{reason}} The earlier answer is shown."
@@ -261,7 +262,8 @@
       "stalledHint": "The server answered, but the transfer stopped at {{size}} KB of 1 MB, the way Russian DPI cuts connections. Its delay can look fine, but it won't work.",
       "noAnswer": "no answer",
       "busy": "busy",
-      "unavailable": "not checked"
+      "unavailable": "not checked",
+      "stop": "Stop the deep check"
     },
     "check": {
       "noSubscription": {
@@ -289,7 +291,132 @@
         "note": "The connection to the server keeps breaking off. Choose another server; details are in Logs."
       }
     },
-    "proxyOnly": "The system proxy doesn't carry every program through the VPN: games, calls and other UDP go direct"
+    "proxyOnly": "The system proxy doesn't carry every program through the VPN: games, calls and other UDP go direct",
+    "stopCheck": "Stop the check",
+    "stopping": "Stopping…",
+    "row": {
+      "actions": "Actions for “{{name}}”",
+      "actionsShort": "Actions",
+      "menu": "Server actions",
+      "keys": "Shift+F10 opens the server actions",
+      "ping": "Check latency",
+      "deep": "Deep check",
+      "settings": "Server settings…",
+      "revert": "Restore as in the subscription",
+      "provided": "This server comes from a proxy provider of the subscription, so its settings cannot be changed",
+      "busy": "A check is running",
+      "retryIn": "Again in {{seconds}} s",
+      "edited": "edited",
+      "editedHint": "You changed the settings of this server"
+    },
+    "serverSettings": {
+      "title": "Server settings",
+      "saving": "Saving…",
+      "revertAll": "Restore as in the subscription",
+      "reverted": "The server is back as the subscription gives it.",
+      "tabs": {
+        "label": "Settings view",
+        "form": "Fields"
+      },
+      "sections": {
+        "network": "Network",
+        "protocol": "Protocol",
+        "share": "Share"
+      },
+      "fields": {
+        "label": "Name",
+        "labelHint": "The name shows only in Abysse: the subscription, rules and modules keep the server's original name.",
+        "server": "Address",
+        "port": "Port",
+        "network": "Network",
+        "path": "Path",
+        "host": "Host",
+        "serviceName": "Service name",
+        "hosts": "Hosts",
+        "listHint": "Hosts — separated by commas.",
+        "mode": "Mode",
+        "alpnHint": "ALPN — separated by commas, for example h2, http/1.1.",
+        "fingerprint": "Fingerprint",
+        "fpSubscription": "As in the subscription",
+        "fpSubscriptionValue": "As in the subscription ({{value}})",
+        "fpCompatible": "Firefox 120 — no ML-KEM",
+        "skipCert": "Allow insecure",
+        "skipCertWarning": "The connection will accept any certificate, which makes the server easier to impersonate. Turn this on only if the server is set up that way.",
+        "publicKey": "Public key",
+        "fpProfile": "As for the subscription ({{value}})",
+        "portRange": "The subscription sets the port range {{range}}; you can leave this empty.",
+        "portOptional": "The subscription sets no port; you can leave this empty.",
+        "ports": "Ports",
+        "portsPlaceholder": "not set",
+        "portsHint": "Ports — for port hopping, for example 443,20000-30000.",
+        "password": "Password",
+        "show": "Show {{field}}",
+        "flowNone": "None",
+        "obfs": "Obfuscation",
+        "obfsNone": "None",
+        "obfsPassword": "Obfuscation password",
+        "extra": "Advanced",
+        "extraHint": "Advanced — the remaining xhttp-opts keys as YAML: headers, no-grpc-header, x-padding-*, sc-*, reuse-settings, download-settings and others.",
+        "security": "Encryption",
+        "securityNone": "None",
+        "certPin": "Pinned certificate SHA-256",
+        "nameCertVerify": "Verify certificate by name",
+        "nameCertVerifySni": "by SNI",
+        "echFromDns": "from DNS",
+        "certHint": "Pinned certificate — the SHA-256 of the server's certificate: 64 hex digits, pairs may be separated by colons. The name for certificate verification replaces SNI in the check. ECH ConfigList is base64; without it the core finds the key in DNS.",
+        "mlkemHint": "ML-KEM — the post-quantum X25519MLKEM768 key exchange.",
+        "flowNeedsTls": "Vision runs only over TLS or Reality."
+      },
+      "notes": {
+        "inSubscription": "in the subscription: {{value}}",
+        "revert": "restore",
+        "notSet": "not set",
+        "on": "on",
+        "off": "off",
+        "nowAbysse": "now: {{value}} (added by Abysse)",
+        "byDefault": "by default: {{value}}",
+        "abysseAdds": "on: Abysse adds it",
+        "keys": "{{count}} keys"
+      },
+      "errors": {
+        "serverRequired": "Enter an address.",
+        "serverSpaces": "The address cannot contain spaces.",
+        "portRange": "The port is a whole number from 1 to 65535.",
+        "networkUnknown": "The core does not know this network.",
+        "sniSpaces": "SNI cannot contain spaces.",
+        "labelLong": "The label is at most 64 characters.",
+        "yamlParse": "The YAML cannot be read: {{message}}",
+        "yamlMap": "The YAML must hold one server as a set of keys.",
+        "yamlName": "The server name cannot change; set a label to show another name.",
+        "fingerprintReality": "A Reality server works only with chrome, firefox or safari.",
+        "coreRejected": "The core did not accept the settings; the previous ones stay in use: {{message}}",
+        "busy": "The core is busy. Try again.",
+        "skipped": "The core did not apply the settings. Try again.",
+        "notRunning": "Server settings can be changed only for the running subscription.",
+        "notEditable": "This server comes from a proxy provider of the subscription, so its settings cannot be changed.",
+        "failed": "Could not save: {{message}}",
+        "loadFailed": "Could not read the server: {{message}}",
+        "publicKeyRequired": "Reality cannot connect without a public key.",
+        "certPin": "Enter 64 hex digits; pairs may be separated by colons.",
+        "extraMap": "Advanced needs a YAML map of keys.",
+        "uuidRequired": "Enter the UUID.",
+        "passwordRequired": "Enter the password.",
+        "extraOwn": "Path, Host and Mode have rows of their own — take them out of Advanced."
+      },
+      "share": {
+        "copyLink": "Copy link",
+        "copyYaml": "Copy YAML",
+        "showQr": "Show QR code",
+        "hint": "Shares what runs now, without unsaved changes. The link carries what links can say; the YAML is the whole server.",
+        "noLinkType": "{{type}} has no common share link — share the YAML.",
+        "noLinkVmessReality": "A vmess link cannot carry Reality — share the YAML.",
+        "noLinkSsPlugin": "A Shadowsocks link cannot carry this plugin — share the YAML.",
+        "noLinkMissing": "The link needs an address, port, UUID or password this server lacks.",
+        "copyFailed": "Could not copy: {{message}}",
+        "qrTooLong": "The link is too long for a QR code — copy it instead.",
+        "noLinkTrojanReality": "A trojan link cannot carry Reality — share the YAML."
+      }
+    }
   },
   "serviceOnboarding": {
     "welcome": "Welcome to Abysse",

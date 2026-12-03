@@ -114,6 +114,7 @@ export interface TranslationResources {
           running: string
           stalled: string
           stalledHint: string
+          stop: string
           title: string
           unavailable: string
         }
@@ -151,6 +152,7 @@ export interface TranslationResources {
           declared: string
           failures: {
             busy: string
+            cancelled: string
             coreUnavailable: string
             noAnswer: string
             nodeUnavailable: string
@@ -188,12 +190,137 @@ export interface TranslationResources {
           unknown: string
         }
         proxyOnly: string
+        row: {
+          actions: string
+          actionsShort: string
+          busy: string
+          deep: string
+          edited: string
+          editedHint: string
+          keys: string
+          menu: string
+          ping: string
+          provided: string
+          retryIn: string
+          revert: string
+          settings: string
+        }
         searchServer: string
         selectionError: string
         server: string
         servers: string
         serversError: string
+        serverSettings: {
+          errors: {
+            busy: string
+            certPin: string
+            coreRejected: string
+            extraMap: string
+            extraOwn: string
+            failed: string
+            fingerprintReality: string
+            labelLong: string
+            loadFailed: string
+            networkUnknown: string
+            notEditable: string
+            notRunning: string
+            passwordRequired: string
+            portRange: string
+            publicKeyRequired: string
+            serverRequired: string
+            serverSpaces: string
+            skipped: string
+            sniSpaces: string
+            uuidRequired: string
+            yamlMap: string
+            yamlName: string
+            yamlParse: string
+          }
+          fields: {
+            alpnHint: string
+            certHint: string
+            certPin: string
+            echFromDns: string
+            extra: string
+            extraHint: string
+            fingerprint: string
+            flowNeedsTls: string
+            flowNone: string
+            fpCompatible: string
+            fpProfile: string
+            fpSubscription: string
+            fpSubscriptionValue: string
+            host: string
+            hosts: string
+            label: string
+            labelHint: string
+            listHint: string
+            mlkemHint: string
+            mode: string
+            nameCertVerify: string
+            nameCertVerifySni: string
+            network: string
+            obfs: string
+            obfsNone: string
+            obfsPassword: string
+            password: string
+            path: string
+            port: string
+            portOptional: string
+            portRange: string
+            ports: string
+            portsHint: string
+            portsPlaceholder: string
+            publicKey: string
+            security: string
+            securityNone: string
+            server: string
+            serviceName: string
+            show: string
+            skipCert: string
+            skipCertWarning: string
+          }
+          notes: {
+            abysseAdds: string
+            byDefault: string
+            inSubscription: string
+            keys: string
+            notSet: string
+            nowAbysse: string
+            off: string
+            on: string
+            revert: string
+          }
+          revertAll: string
+          reverted: string
+          saving: string
+          sections: {
+            network: string
+            protocol: string
+            share: string
+          }
+          share: {
+            copyFailed: string
+            copyLink: string
+            copyYaml: string
+            hint: string
+            noLinkMissing: string
+            noLinkSsPlugin: string
+            noLinkTrojanReality: string
+            noLinkType: string
+            noLinkVmessReality: string
+            qrTooLong: string
+            showQr: string
+          }
+          tabs: {
+            form: string
+            label: string
+          }
+          title: string
+        }
         slowConnect: string
+        stopCheck: string
+        stopping: string
         subscriptionActivationError: string
         subscriptionHint: string
         subscriptionPasteError: string
@@ -817,6 +944,9 @@ export interface TranslationResources {
           expires: string
           file: string
           fileSource: string
+          fingerprint: string
+          fingerprintChip: string
+          fingerprintNote: string
           groups: string
           home: string
           hours: string
@@ -907,6 +1037,25 @@ export interface TranslationResources {
           messages: {
             readOnly: string
           }
+        }
+        fingerprint: {
+          busy: string
+          choices: string
+          compatible: string
+          compatibleHint: string
+          coreRejected: string
+          firefox: string
+          firefoxHint: string
+          resetDone: string
+          resetEdits: string
+          resetText: string
+          resetTitle: string
+          safari: string
+          saved: string
+          subscription: string
+          subscriptionHint: string
+          tip: string
+          title: string
         }
         groupsEditor: {
           actions: {
@@ -1691,6 +1840,10 @@ export interface TranslationResources {
           privateNetwork: string
           unavailable: string
         }
+        lan: {
+          hint: string
+          title: string
+        }
         open: {
           hint: string
           title: string
@@ -1992,6 +2145,7 @@ export interface TranslationResources {
             autoDelayDetection: string
             defaultLatencyTest: string
             enableBuiltinEnhanced: string
+            logLimit: string
           }
         }
         networkInterface: {
@@ -2122,6 +2276,8 @@ export interface TranslationResources {
           accentHint: string
           amber: string
           amethyst: string
+          brightness: string
+          brightnessHint: string
           cobalt: string
           color: string
           colorHint: string
@@ -2165,7 +2321,6 @@ export interface TranslationResources {
           style: {
             hint: string
             monochrome: string
-            monochromeLight: string
             standard: string
             title: string
           }
@@ -2211,6 +2366,10 @@ export interface TranslationResources {
           windows: string
           windowsCountry: string
           windowsHint: string
+        }
+        serverAdvanced: {
+          hint: string
+          title: string
         }
         simpleMode: {
           hint: string
@@ -2281,6 +2440,7 @@ export interface TranslationResources {
               logLevel: string
               portConfig: string
               realityMlkem: string
+              restartCore: string
               tunnels: {
                 actions: {
                   add: string
@@ -2322,6 +2482,7 @@ export interface TranslationResources {
               logLevel: string
               networkInterface: string
               realityMlkem: string
+              restartCore: string
               unifiedDelay: string
             }
           }
@@ -2489,10 +2650,6 @@ export interface TranslationResources {
           cloudflareHttp: string
           customUrl: string
           customUrlLabel: string
-          deep: {
-            hint: string
-            title: string
-          }
           defaultUrl: string
           errors: {
             busy: string

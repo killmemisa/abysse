@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "الإعدادات الأساسية  Abysse",
         "tooltips": {
-          "backupInfo": "Support local or WebDAV backup of configuration files",
-          "openConfDir": "إذا عمل البرنامج بشكل غير طبيعي، قم بالنسخ الاحتياطي ثم حذف جميع الملفات في هذا المجلد ثم أعد تشغيل البرنامج",
-          "liteMode": "إيقاف الواجهة الرسومية والإبقاء على تشغيل النواة",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "فتح مجلد السجلات",
           "checkUpdates": "التحقق من وجود تحديثات",
           "openDevTools": "أدوات المطور",
-          "liteModeSettings": "LightWeight Mode Settings",
           "exit": "خروج",
           "exportDiagnostics": "Export Diagnostic Info",
           "vergeVersion": "إصدار Abysse",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "الإصدار المستقر",
         "alpha": "الإصدار التجريبي"
-      }
-    },
-    "liteMode": {
-      "title": "LightWeight Mode Settings",
-      "actions": {
-        "enterNow": "Enter LightWeight Mode Now"
-      },
-      "toggles": {
-        "autoEnter": "Auto Enter LightWeight Mode"
-      },
-      "tooltips": {
-        "autoEnter": "Enable to automatically activate LightWeight Mode after the window is closed for a period of time"
-      },
-      "fields": {
-        "delay": "Auto Enter LightWeight Mode Delay"
-      },
-      "messages": {
-        "autoEnterHint": "When closing the window, LightWeight Mode will be automatically activated after {{n}} minutes"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "فتح/إغلاق لوحة التحكم",
         "toggleSystemProxy": "تفعيل/تعطيل وكيل النظام",
         "toggleTunMode": "تفعيل/تعطيل وضع TUN",
-        "entryLightweightMode": "Entry Lightweight Mode",
         "direct": "الوضع المباشر",
         "reactivateProfiles": "إعادة تنشيط الملفات الشخصية"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "كيف تصل الحركة إلى Abysse",
-      "lan": "الشبكة المحلية والمنافذ وDNS",
       "window": "النافذة وعلبة النظام",
       "core": "النواة",
       "sections": "الأقسام",

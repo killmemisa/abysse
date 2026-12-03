@@ -20,7 +20,7 @@ pub fn encrypt_data(data: &str) -> Result<String, Box<dyn std::error::Error>> {
     encrypt_with_key(data, &get_encryption_key()?)
 }
 
-fn encrypt_with_key(data: &str, key: &[u8]) -> Result<String, Box<dyn std::error::Error>> {
+pub(crate) fn encrypt_with_key(data: &str, key: &[u8]) -> Result<String, Box<dyn std::error::Error>> {
     let cipher = Aes256Gcm::new_from_slice(key)?;
 
     let mut nonce = [0u8; NONCE_LENGTH];
@@ -55,6 +55,19 @@ fn decrypt_data_at(encrypted: &str, key_path: &Path) -> Result<String, Box<dyn s
         .map_err(|e| format!("Decryption failed: {e}"))?;
 
     String::from_utf8(plaintext).map_err(|e| e.into())
+}
+
+/// Whether the key at `key_path` opens `encrypted`. A missing key opens nothing; a key that exists
+/// but cannot be read is an error rather than a reason to give the value up.
+pub(crate) fn opens_with(encrypted: &str, key_path: &Path) -> std::io::Result<bool> {
+    match decrypt_data_at(encrypted, key_path) {
+        Ok(_) => Ok(true),
+        Err(error) => match error.downcast::<std::io::Error>() {
+            Ok(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Ok(error) => Err(*error),
+            Err(_) => Ok(false),
+        },
+    }
 }
 
 pub fn serialize_encrypted<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
@@ -168,6 +181,25 @@ mod tests {
         let result = decrypt_data_at(&encrypted, &path);
         assert!(result.is_err_and(|error| error.is::<std::io::Error>()));
         assert!(path.is_dir());
+        Ok(())
+    }
+
+    #[test]
+    fn only_the_key_that_encrypted_a_value_opens_it() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let path = temp.path().join(".encryption_key");
+        let encrypted = legacy_ciphertext(&[1; 32]);
+        assert!(!opens_with(&encrypted, &path)?, "a missing key opens nothing");
+        fs::write(&path, [2; 32])?;
+        assert!(!opens_with(&encrypted, &path)?);
+        fs::write(&path, [1; 32])?;
+        assert!(opens_with(&encrypted, &path)?);
+        fs::remove_file(&path)?;
+        fs::create_dir(&path)?;
+        assert!(
+            opens_with(&encrypted, &path).is_err(),
+            "an unreadable key is not another key"
+        );
         Ok(())
     }
 

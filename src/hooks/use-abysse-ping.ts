@@ -27,7 +27,7 @@ export function useAbyssePing() {
   return {
     ...state,
     seconds,
-    blocked: state.running || seconds > 0,
+    blocked: state.running || state.settling || seconds > 0,
     label: state.running
       ? t('settings.sections.serverCheck.progress', {
           completed: state.completed,
@@ -37,4 +37,17 @@ export function useAbyssePing() {
         ? t('settings.sections.serverCheck.retryIn', { seconds })
         : 'Abysse Ping',
   }
+}
+
+/** The groups whose check is out, in either mode. */
+export function useTestingGroups() {
+  return useSyncExternalStore(
+    delayManager.subscribeRun,
+    delayManager.getTestingGroups,
+  )
+}
+
+/** The standard checks a person started and can stop, counted together. */
+export function useStandardRun() {
+  return useSyncExternalStore(delayManager.subscribeRun, delayManager.getRun)
 }

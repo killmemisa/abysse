@@ -490,19 +490,19 @@ impl Sysopt {
         // 先 await, 避免持有锁导致的 Send 问题
         let bypass = get_bypass().await;
 
-        let (sys_enable, pac_enable, proxy_host, proxy_guard) = (
+        let (sys_enable, pac_enable, proxy_guard) = (
             verge.enable_system_proxy.unwrap_or_default(),
             verge.proxy_auto_config.unwrap_or_default(),
-            verge.proxy_host.as_deref().unwrap_or("127.0.0.1"),
             verge.enable_proxy_guard.unwrap_or_default(),
         );
+        let host = proxy_control::LOOPBACK_HOST;
 
         let (sys, auto, guard_type) = {
             let (sys, auto) = &mut *self.inner_proxy.write();
-            sys.host = proxy_host.into();
+            sys.host = host.into();
             sys.port = port;
             sys.bypass = bypass.into();
-            auto.url = format!("http://{proxy_host}:{pac_port}/commands/pac");
+            auto.url = format!("http://{host}:{pac_port}/commands/pac");
 
             // `enable_system_proxy` is the master switch.
             // Disabling releases both modes only when this process owns the proxy.

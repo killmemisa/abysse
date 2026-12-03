@@ -166,7 +166,7 @@ impl CoreManager {
         use crate::constants::files::RUNTIME_CONFIG;
 
         let runtime_path = dirs::app_home_dir()?.join(RUNTIME_CONFIG);
-        let mut clash_config = Config::clash().await.latest_arc().0.clone();
+        let mut clash_config = Config::clash().await.latest_arc().for_core();
         clash_config.remove(crate::constants::tun::DEFAULTS_KEY);
 
         Config::runtime().await.edit_draft(|d| {
@@ -176,6 +176,7 @@ impl CoreManager {
                 exists_keys: HashSet::new(),
                 chain_logs: Default::default(),
                 system_dns: None,
+                servers: Default::default(),
             }
         });
 

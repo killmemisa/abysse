@@ -61,7 +61,7 @@ test('Simple mode hides the advanced places and brings them back', {
     await openSettings('network')
     await settings.getByText('Как трафик попадает в Abysse').waitFor()
     assert.equal(
-      await settings.getByText('Локальная сеть, порты и DNS').count(),
+      await settings.getByText('Порты и DNS', { exact: true }).count(),
       simple ? 0 : 1,
     )
     assert.equal(await settings.locator('.lp-panel').count(), simple ? 0 : 1)

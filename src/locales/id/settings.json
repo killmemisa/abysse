@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Pengaturan Lanjutan Abysse",
         "tooltips": {
-          "backupInfo": "Mendukung file konfigurasi cadangan WebDAV",
-          "openConfDir": "Jika perangkat lunak berjalan tidak normal, CADANGKAN dan hapus semua file di folder ini lalu mulai ulang perangkat lunak",
-          "liteMode": "Tutup GUI dan biarkan hanya kernel yang berjalan",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "Buka Direktori Log",
           "checkUpdates": "Periksa Pembaruan",
           "openDevTools": "Buka Alat Pengembang",
-          "liteModeSettings": "LightWeight Mode Settings",
           "exit": "Keluar",
           "exportDiagnostics": "Export Diagnostic Info",
           "vergeVersion": "Versi Abysse",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "Versi Rilis",
         "alpha": "Versi Alpha"
-      }
-    },
-    "liteMode": {
-      "title": "LightWeight Mode Settings",
-      "actions": {
-        "enterNow": "Enter LightWeight Mode Now"
-      },
-      "toggles": {
-        "autoEnter": "Auto Enter LightWeight Mode"
-      },
-      "tooltips": {
-        "autoEnter": "Enable to automatically activate LightWeight Mode after the window is closed for a period of time"
-      },
-      "fields": {
-        "delay": "Auto Enter LightWeight Mode Delay"
-      },
-      "messages": {
-        "autoEnterHint": "When closing the window, LightWeight Mode will be automatically activated after {{n}} minutes"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "Buka/Tutup Dasbor",
         "toggleSystemProxy": "Aktifkan/Nonaktifkan Proksi Sistem",
         "toggleTunMode": "Aktifkan/Nonaktifkan Mode Tun",
-        "entryLightweightMode": "Entry Lightweight Mode",
         "direct": "Mode Langsung",
         "reactivateProfiles": "Reaktivasi Profil"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "Cara lalu lintas mencapai Abysse",
-      "lan": "Jaringan lokal, port, dan DNS",
       "window": "Jendela dan baki",
       "core": "Inti",
       "sections": "Bagian",

@@ -188,7 +188,10 @@
       "pin": "置顶",
       "unpin": "取消置顶",
       "pinNote": "置顶的订阅排在列表最前",
-      "pinned": "已置顶"
+      "pinned": "已置顶",
+      "fingerprint": "TLS 指纹…",
+      "fingerprintNote": "订阅中所有服务器使用同一个指纹",
+      "fingerprintChip": "订阅 TLS 指纹：{{name}}"
     },
     "card": {
       "labels": {
@@ -344,6 +347,25 @@
     },
     "qrViewer": {
       "title": "订阅二维码"
+    },
+    "fingerprint": {
+      "title": "TLS 指纹",
+      "choices": "订阅中所有服务器的指纹",
+      "subscription": "与订阅相同",
+      "subscriptionHint": "每台服务器使用订阅设定的指纹。",
+      "firefox": "Firefox",
+      "firefoxHint": "适合大多数服务器，包括 Reality。",
+      "safari": "Safari",
+      "compatible": "兼容",
+      "compatibleHint": "用于不含 Reality 的 TLS：连接以单个数据包开始，不含 ML-KEM。连接时频繁中断时有帮助。Reality 服务器保持不变。",
+      "tip": "如果在新一轮封锁后服务器无法使用或变慢，请试试 Firefox。每隔几分钟最多更改一次。",
+      "resetEdits": "重置服务器修改（{{count}}）",
+      "resetTitle": "重置服务器修改？",
+      "resetText": "订阅“{{name}}”中的所有服务器都将恢复为订阅中的设置，显示名称也会清除。修改数：{{count}}。",
+      "resetDone": "服务器修改已重置。",
+      "saved": "TLS 指纹已保存。",
+      "coreRejected": "内核未接受这些设置，仍在使用之前的设置：{{message}}",
+      "busy": "内核正忙，请重试。"
     }
   }
 }

@@ -22,6 +22,7 @@ import {
   useProviderSettings,
 } from '@/hooks/use-provider-settings'
 import { useRoutingModules } from '@/hooks/use-routing-modules'
+import { useServerMarks, type ServerMarks } from '@/hooks/use-server-marks'
 import { useProxiesData } from '@/providers/app-data-context'
 import { errorDetail } from '@/services/notice-service'
 import { setCacheData } from '@/services/query-client'
@@ -263,7 +264,12 @@ function moduleName(
   )
 }
 
-function describeRow(t: Translate, id: string, rows: RoutingModule[]) {
+function describeRow(
+  t: Translate,
+  id: string,
+  rows: RoutingModule[],
+  marks: ServerMarks | undefined,
+) {
   const index = rows.findIndex((item) => item.id === id)
   if (index < 0) return t('modules.conflict.missing')
   const { action, custom } = rows[index]
@@ -273,7 +279,7 @@ function describeRow(t: Translate, id: string, rows: RoutingModule[]) {
           action.targetKind === 'group'
             ? t('modules.conflict.group')
             : t('modules.conflict.server'),
-          targetLabel(action.name),
+          targetLabel(action.name, action.provider ? undefined : marks),
           action.provider,
         ]
           .filter(Boolean)
@@ -371,6 +377,9 @@ function ProfileModules({
   const query = useRoutingModules(uid)
   const view = query.data?.profileUid === uid ? query.data : undefined
   const node = useCurrentNode(view)
+  const runningMarks = useServerMarks()
+  // Another subscription's servers keep their names: labels belong to the running one.
+  const serverMarks = view?.active ? runningMarks : undefined
   const draft = drafts.get(uid)
   const { providerSettings, resetProviderSetting } = useProviderSettings()
   // The subscription's routes come back only into saved settings, never under a draft.
@@ -536,12 +545,17 @@ function ProfileModules({
                       </strong>
                       <div>
                         {t('modules.conflict.theirs', {
-                          details: describeRow(t, id, view.settings.modules),
+                          details: describeRow(
+                            t,
+                            id,
+                            view.settings.modules,
+                            serverMarks,
+                          ),
                         })}
                       </div>
                       <div>
                         {t('modules.conflict.mine', {
-                          details: describeRow(t, id, rows),
+                          details: describeRow(t, id, rows, serverMarks),
                         })}
                       </div>
                     </li>

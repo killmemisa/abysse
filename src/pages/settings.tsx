@@ -18,6 +18,7 @@ import { SettingHwid } from '@/components/setting/setting-hwid'
 import { SettingLogProtection } from '@/components/setting/setting-log-protection'
 import SettingPing from '@/components/setting/setting-ping'
 import { SettingRegion } from '@/components/setting/setting-region'
+import { SettingServerAdvanced } from '@/components/setting/setting-server-advanced'
 import { SettingSimpleMode } from '@/components/setting/setting-simple-mode'
 import { SettingSubscriptionUpdates } from '@/components/setting/setting-subscription-updates'
 import SettingSystem from '@/components/setting/setting-system'
@@ -104,6 +105,7 @@ const SettingPage = () => {
           <>
             <SettingList>
               <SettingSimpleMode onError={onError} />
+              {!simple && <SettingServerAdvanced onError={onError} />}
               <SettingSystem part="general" onError={onError} />
               <SettingVergeBasic part="general" onError={onError} />
             </SettingList>

@@ -8,13 +8,14 @@ import {
   serverGroups,
 } from '@/components/abysse/server-model'
 import { ServiceAccess } from '@/components/home/service-access'
-import { countryName, localeOf, nodeLabel } from '@/components/orbita/countries'
+import { countryName, localeOf } from '@/components/orbita/countries'
 import { Flag } from '@/components/orbita/flag'
 import { OrbitaSelect } from '@/components/orbita/orbita-select'
 import { Segmented } from '@/components/orbita/segmented'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import { useProfiles } from '@/hooks/use-profiles'
 import { regionExitsKey } from '@/hooks/use-region-exits'
+import { serverLabel, useServerMarks } from '@/hooks/use-server-marks'
 import { useSimpleMode } from '@/hooks/use-simple-mode'
 import {
   useClashConfigData,
@@ -54,6 +55,7 @@ function Country({ code, language }: { code: string; language: string }) {
 const RegionPage = () => {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || 'en'
+  const runningMarks = useServerMarks()
   const [searchParams, setSearchParams] = useSearchParams()
   const simple = useSimpleMode()
   // Simple mode hides the service access tab and with it the tabs themselves.
@@ -85,6 +87,8 @@ const RegionPage = () => {
   const [report, setReport] = useState<RegionReport | null>(null)
 
   const profileUid = chosenProfile ?? activeUid
+  // Labels belong to the running subscription's servers.
+  const serverMarks = profileUid === activeUid ? runningMarks : undefined
   // The server in use is offered first; the user may pick any other one of the subscription.
   const mode = clashConfig?.mode || 'rule'
   const inUse = proxyView
@@ -332,7 +336,7 @@ const RegionPage = () => {
             disabled={running || !nodes.length || profileUid !== activeUid}
             options={nodes.map((name) => ({
               value: name,
-              label: nodeLabel(name, language),
+              label: serverLabel(name, language, serverMarks),
             }))}
             onChange={setChosenNode}
           />
@@ -452,7 +456,7 @@ const RegionPage = () => {
               >
                 <strong>
                   {t('region.result.checked', {
-                    node: nodeLabel(report.node, language),
+                    node: serverLabel(report.node, language, serverMarks),
                     time: new Date(report.finishedAt).toLocaleString(
                       localeOf(language),
                     ),

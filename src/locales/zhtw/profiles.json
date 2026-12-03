@@ -188,7 +188,10 @@
       "pin": "置頂",
       "unpin": "取消置頂",
       "pinNote": "置頂的訂閱排在清單最前",
-      "pinned": "已置頂"
+      "pinned": "已置頂",
+      "fingerprint": "TLS 指紋…",
+      "fingerprintNote": "訂閱中所有伺服器使用同一個指紋",
+      "fingerprintChip": "訂閱 TLS 指紋：{{name}}"
     },
     "card": {
       "labels": {
@@ -344,6 +347,25 @@
     },
     "qrViewer": {
       "title": "訂閱 QR 碼"
+    },
+    "fingerprint": {
+      "title": "TLS 指紋",
+      "choices": "訂閱中所有伺服器的指紋",
+      "subscription": "與訂閱相同",
+      "subscriptionHint": "每台伺服器使用訂閱設定的指紋。",
+      "firefox": "Firefox",
+      "firefoxHint": "適合大多數伺服器，包括 Reality。",
+      "safari": "Safari",
+      "compatible": "相容",
+      "compatibleHint": "用於不含 Reality 的 TLS：連線以單一封包開始，不含 ML-KEM。連線時頻繁中斷時有幫助。Reality 伺服器保持不變。",
+      "tip": "如果在新一輪封鎖後伺服器無法使用或變慢，請試試 Firefox。每隔幾分鐘最多變更一次。",
+      "resetEdits": "重設伺服器修改（{{count}}）",
+      "resetTitle": "重設伺服器修改？",
+      "resetText": "訂閱「{{name}}」中的所有伺服器都將恢復為訂閱中的設定，顯示名稱也會清除。修改數：{{count}}。",
+      "resetDone": "伺服器修改已重設。",
+      "saved": "TLS 指紋已儲存。",
+      "coreRejected": "核心未接受這些設定，仍在使用先前的設定：{{message}}",
+      "busy": "核心忙碌中，請重試。"
     }
   }
 }

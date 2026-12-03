@@ -80,11 +80,10 @@ export class SpaceEngine {
   /** The monochrome style's accent: a light tint in its glow, flares and marks. */
   setTint(hex: string): void
   setStyle(name: ScenePlanetStyle): void
-  /** The monochrome style's scene, and the high-key haze of its light variant. */
-  setTone(
-    tone: { mono?: boolean; high?: boolean },
-    options?: { instant?: boolean },
-  ): void
+  /** The Dreamcore (monochrome) style's scene. */
+  setTone(tone: { mono?: boolean }, options?: { instant?: boolean }): void
+  /** Dreamcore's brightness setting, 0.4 to 1: how much of the scene's light reaches the screen. */
+  setBrightness(level: number): void
   setShot(name: SceneShot, options?: { instant?: boolean }): void
   /** Where the user is; null draws no point and no route from it. */
   setOrigin(origin: ScenePoint | null): void

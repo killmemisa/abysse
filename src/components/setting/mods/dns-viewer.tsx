@@ -138,15 +138,17 @@ function parseList(str: string): string[] {
     .filter(Boolean)
 }
 
+// The same as default_dns_config in src-tauri/src/utils/init.rs, which writes the file.
 const DEFAULT_DNS_CONFIG = {
   enable: true,
-  listen: ':53',
+  listen: '',
   'enhanced-mode': 'fake-ip' as 'fake-ip' | 'redir-host',
   'fake-ip-range': '198.18.0.1/16',
-  'fake-ip-range6': 'fdfe:dcba:9876::1/64',
+  'fake-ip-range6': '2001:2::0/64',
   'fake-ip-filter-mode': 'blacklist' as 'blacklist' | 'whitelist',
   'prefer-h3': false,
-  'respect-rules': false,
+  // The core refuses `respect-rules` without `proxy-server-nameserver`.
+  'respect-rules': true,
   'use-hosts': false,
   'use-system-hosts': false,
   ipv6: false,
@@ -156,34 +158,21 @@ const DEFAULT_DNS_CONFIG = {
     '*.arpa',
     'time.*.com',
     'ntp.*.com',
-    'time.*.com',
-    '+.market.xiaomi.com',
-    'localhost.ptlogin2.qq.com',
     '*.msftncsi.com',
     'www.msftconnecttest.com',
   ],
-  'default-nameserver': [
-    'system',
-    '223.6.6.6',
-    '8.8.8.8',
-    '2400:3200::1',
-    '2001:4860:4860::8888',
-  ],
-  nameserver: [
-    '8.8.8.8',
-    'https://doh.pub/dns-query',
-    'https://dns.alidns.com/dns-query',
-  ],
-  fallback: [],
+  'default-nameserver': ['system'],
+  nameserver: ['https://1.1.1.1/dns-query', 'https://8.8.8.8/dns-query'],
+  fallback: [] as string[],
   'nameserver-policy': {},
-  'proxy-server-nameserver': [],
-  'direct-nameserver': [],
+  'proxy-server-nameserver': ['system'],
+  'direct-nameserver': ['system'],
   'direct-nameserver-follow-policy': false,
   'fallback-filter': {
-    geoip: true,
-    'geoip-code': 'CN',
-    ipcidr: ['240.0.0.0/4', '0.0.0.0/32'],
-    domain: ['+.google.com', '+.facebook.com', '+.youtube.com'],
+    geoip: false,
+    'geoip-code': '',
+    ipcidr: [] as string[],
+    domain: [] as string[],
   },
 }
 
@@ -845,7 +834,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.defaultNameserver}
               onChange={handleChange('defaultNameserver')}
-              placeholder="system,223.6.6.6, 8.8.8.8, 2400:3200::1, 2001:4860:4860::8888"
+              placeholder="system, 1.1.1.1, 8.8.8.8"
             />
           </Item>
 
@@ -863,7 +852,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.nameserver}
               onChange={handleChange('nameserver')}
-              placeholder="8.8.8.8, https://doh.pub/dns-query, https://dns.alidns.com/dns-query"
+              placeholder="https://1.1.1.1/dns-query, https://8.8.8.8/dns-query"
             />
           </Item>
 
@@ -881,7 +870,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.fallback}
               onChange={handleChange('fallback')}
-              placeholder="https://dns.alidns.com/dns-query, https://dns.google/dns-query, https://cloudflare-dns.com/dns-query"
+              placeholder="https://dns.google/dns-query, https://cloudflare-dns.com/dns-query"
             />
           </Item>
 
@@ -899,7 +888,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.proxyServerNameserver}
               onChange={handleChange('proxyServerNameserver')}
-              placeholder="https://doh.pub/dns-query, https://dns.alidns.com/dns-query"
+              placeholder="system, https://1.1.1.1/dns-query"
             />
           </Item>
 
@@ -919,7 +908,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.directNameserver}
               onChange={handleChange('directNameserver')}
-              placeholder="system, 223.6.6.6"
+              placeholder="system"
             />
           </Item>
 
@@ -939,7 +928,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.fakeIpFilter}
               onChange={handleChange('fakeIpFilter')}
-              placeholder="*.lan, *.local, localhost.ptlogin2.qq.com"
+              placeholder="*.lan, *.local, time.windows.com"
             />
           </Item>
 
@@ -959,7 +948,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.nameserverPolicy}
               onChange={handleChange('nameserverPolicy')}
-              placeholder="+.arpa=10.0.0.1, rule-set:cn=https://doh.pub/dns-query;https://dns.alidns.com/dns-query"
+              placeholder="+.lan=system, +.arpa=10.0.0.1"
             />
           </Item>
 
@@ -1058,7 +1047,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
               spellCheck="false"
               value={values.hosts}
               onChange={handleChange('hosts')}
-              placeholder="*.clash.dev=127.0.0.1, alpha.clash.dev=::1, test.com=1.1.1.1;2.2.2.2, baidu.com=google.com"
+              placeholder="*.home.lan=192.168.1.10, ipv6.lan=::1, test.com=1.1.1.1;2.2.2.2, example.com=example.org"
             />
           </Item>
         </List>

@@ -27,6 +27,10 @@ interface Props {
   okDisabled?: boolean
   disableCancel?: boolean
   disableFooter?: boolean
+  /** Stands at the start of the footer, apart from Cancel and OK. */
+  footerStart?: ReactNode
+  /** While work is under way: Cancel, the close button and Esc do nothing. */
+  locked?: boolean
   contentSx?: SxProps<Theme>
   children?: ReactNode
   loading?: boolean
@@ -54,6 +58,8 @@ export const BaseDialog: React.FC<Props> = ({
   disableOk,
   okDisabled,
   disableFooter,
+  footerStart,
+  locked,
   loading,
   onOk,
   onCancel,
@@ -64,7 +70,7 @@ export const BaseDialog: React.FC<Props> = ({
     <Dialog
       className={className ? `orbita-dialog ${className}` : 'orbita-dialog'}
       open={open}
-      onClose={onClose}
+      onClose={locked ? undefined : onClose}
       disableEnforceFocus={disableEnforceFocus}
     >
       <div className="orbita-sheet-head">
@@ -73,6 +79,7 @@ export const BaseDialog: React.FC<Props> = ({
           <IconButton
             className="orbita-sheet-close"
             aria-label={t('shared.actions.close')}
+            disabled={locked}
             onClick={() => onClose()}
           >
             <OrbitaIcon name="close" />
@@ -84,8 +91,11 @@ export const BaseDialog: React.FC<Props> = ({
 
       {!disableFooter && (
         <DialogActions>
+          {footerStart && (
+            <span className="orbita-sheet-foot-start">{footerStart}</span>
+          )}
           {!disableCancel && (
-            <Button variant="outlined" onClick={onCancel}>
+            <Button variant="outlined" disabled={locked} onClick={onCancel}>
               {cancelBtn}
             </Button>
           )}

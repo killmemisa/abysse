@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Abysse詳細設定",
         "tooltips": {
-          "backupInfo": "WebDAVを使用した設定ファイルのバックアップをサポートします。",
-          "openConfDir": "アプリケーションが正常に動作しない場合は、このフォルダ内のすべてのファイルを!バックアップ!して削除し、アプリケーションを再起動してください。",
-          "liteMode": "GUIを閉じて、コアのみを実行します。",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "ログディレクトリを開く",
           "checkUpdates": "更新を確認",
           "openDevTools": "開発者ツールを開く",
-          "liteModeSettings": "軽量モード設定",
           "exit": "終了",
           "exportDiagnostics": "診断情報をエクスポート",
           "vergeVersion": "Abysseバージョン",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "正式版",
         "alpha": "アルファ版"
-      }
-    },
-    "liteMode": {
-      "title": "軽量モード設定",
-      "actions": {
-        "enterNow": "今すぐ軽量モードに入る"
-      },
-      "toggles": {
-        "autoEnter": "自動的に軽量モードに入る"
-      },
-      "tooltips": {
-        "autoEnter": "有効にすると、ウィンドウを閉じてから一定時間後に自動的に軽量モードが有効になります。"
-      },
-      "fields": {
-        "delay": "自動的に軽量モードに入るまでの遅延時間"
-      },
-      "messages": {
-        "autoEnterHint": "ウィンドウを閉じると、{{n}}分後に自動的に軽量モードが有効になります。"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "ダッシュボードを開く/閉じる",
         "toggleSystemProxy": "システムプロキシを開く/閉じる",
         "toggleTunMode": "TUNモードを開く/閉じる",
-        "entryLightweightMode": "軽量モードに入る",
         "direct": "直接接続モード",
         "reactivateProfiles": "プロファイルを再アクティブ化"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "トラフィックが Abysse に届く方法",
-      "lan": "ローカルネットワーク、ポート、DNS",
       "window": "ウィンドウとトレイ",
       "core": "コア",
       "sections": "セクション",

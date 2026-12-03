@@ -1,6 +1,6 @@
 {
   "name": "abysse",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "license": "GPL-3.0-only",
   "scripts": {
     "dev": "node scripts/dev.mjs dev",

@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Ajustes avanzados de Abysse",
         "tooltips": {
-          "backupInfo": "Soporte para la copia de seguridad de archivos de configuración a través de WebDAV",
-          "openConfDir": "Si el software no funciona correctamente, !realice una copia de seguridad! y elimine todos los archivos de esta carpeta, luego reinicie el software.",
-          "liteMode": "Cierra la interfaz gráfica y solo mantiene el núcleo en ejecución",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "Directorio de registros",
           "checkUpdates": "Comprobar actualizaciones",
           "openDevTools": "Abrir herramientas de desarrollo",
-          "liteModeSettings": "Configuración del modo ligero",
           "exit": "Salir",
           "exportDiagnostics": "Exportar información de diagnóstico",
           "vergeVersion": "Versión de Abysse",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "Versión estable",
         "alpha": "Versión alfa"
-      }
-    },
-    "liteMode": {
-      "title": "Configuración del modo ligero",
-      "actions": {
-        "enterNow": "Entrar en modo ligero ahora"
-      },
-      "toggles": {
-        "autoEnter": "Entrar automáticamente en modo ligero"
-      },
-      "tooltips": {
-        "autoEnter": "Si se habilita, se activará automáticamente el modo ligero después de un tiempo de inactividad de la ventana."
-      },
-      "fields": {
-        "delay": "Retraso para entrar automáticamente en modo ligero"
-      },
-      "messages": {
-        "autoEnterHint": "Después de cerrar la ventana, el modo ligero se activará automáticamente después de {{n}} minutos"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "Abrir/cerrar panel",
         "toggleSystemProxy": "Activar/desactivar el proxy del sistema",
         "toggleTunMode": "Activar/desactivar el modo TUN",
-        "entryLightweightMode": "Entrar en modo ligero",
         "direct": "Modo de conexión directa",
         "reactivateProfiles": "Reactivar suscripciones"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "Cómo llega el tráfico a Abysse",
-      "lan": "Red local, puertos y DNS",
       "window": "Ventana y bandeja",
       "core": "Núcleo",
       "sections": "Secciones",

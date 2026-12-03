@@ -21,8 +21,8 @@ notifications:
     'on': TUN mode has been enabled.
     'off': TUN mode has been disabled.
   lightweightModeEntered:
-    title: Mode Ringan
-    body: Masuk ke mode ringan.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: Profil
     body: Profil diaktifkan kembali.
@@ -89,7 +89,7 @@ tray:
   systemProxy: Proksi Sistem
   tunMode: Mode TUN
   closeAllConnections: Tutup Semua Koneksi
-  lightweightMode: Mode Ringan
+  lightweightMode: Memory Saver
   copyEnv: Salin Variabel Lingkungan
   confDir: Direktori Konfigurasi
   coreDir: Direktori Core

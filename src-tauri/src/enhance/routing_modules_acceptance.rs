@@ -80,7 +80,6 @@ async fn assemble(
         http_enabled: false,
         enable_dns_settings: false,
         dns_override_confirmation: None,
-        enable_external_controller: false,
         kill_switch: false,
         local_port: crate::utils::local_port::Mode::Open,
         reality_mlkem: true,

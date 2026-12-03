@@ -115,6 +115,7 @@
           "ipv6": "IPv6",
           "unifiedDelay": "统一延迟",
           "logLevel": "日志等级",
+          "restartCore": "重启内核",
           "portConfig": "端口设置",
           "external": "外部控制",
           "webUI": "网页界面",
@@ -150,6 +151,7 @@
           "networkInterface": "网络接口",
           "unifiedDelay": "开启统一延迟时，会进行两次延迟测试，以消除连接握手等带来的不同类型节点的延迟差异",
           "logLevel": "仅对日志目录 Service 文件夹下的内核日志文件生效",
+          "restartCore": "内核将重新启动，连接会重新建立",
           "realityMlkem": "订阅未指定时，Reality 节点会像浏览器和 Xray 客户端一样向服务器提供 X25519MLKEM768 密钥交换。较新的 Xray 服务器没有它会拒绝 Mihomo。仅当旧服务器无法连接时才关闭。"
         },
         "options": {
@@ -238,10 +240,6 @@
         "busy": "请等待当前检测完成",
         "integerRange": "请输入 {{min}} 到 {{max}} 之间的整数",
         "invalidUrl": "请输入有效的 HTTP 或 HTTPS 地址"
-      },
-      "deep": {
-        "title": "深度检测按钮",
-        "hint": "在服务器列表中添加一个按钮：依次通过每台列出的服务器下载 1 MB。可以发现能通过延迟检测、但在 16–20 KB 后中断传输的服务器——这是俄罗斯 DPI 的阻断方式。每台服务器约消耗 1 MB 流量。"
       }
     },
     "geoData": {
@@ -345,9 +343,9 @@
       "advanced": {
         "title": "Abysse 高级设置",
         "tooltips": {
-          "backupInfo": "支持本地或 WebDAV 方式备份配置文件",
-          "openConfDir": "如果软件运行异常，请先备份，再删除此文件夹下的所有文件并重启软件",
-          "liteMode": "关闭 GUI 界面，仅保留内核运行",
+          "backupInfo": "在本地或通过 WebDAV 备份设置",
+          "openConfDir": "Abysse 的设置、订阅和日志",
+          "liteMode": "窗口完全关闭，不再占用内存；VPN 继续运行",
           "autoCheckUpdates": "启动后以及每 6 小时一次"
         },
         "actions": {
@@ -370,7 +368,7 @@
           "openLogsDir": "日志目录",
           "checkUpdates": "检查更新",
           "openDevTools": "开发者工具",
-          "liteModeSettings": "轻量模式设置",
+          "liteModeSettings": "节省内存",
           "exit": "退出",
           "exportDiagnostics": "导出诊断信息",
           "vergeVersion": "Abysse 版本",
@@ -479,21 +477,21 @@
       }
     },
     "liteMode": {
-      "title": "轻量模式设置",
+      "title": "节省内存",
       "actions": {
-        "enterNow": "立即进入轻量模式"
+        "enterNow": "立即进入节省内存模式"
       },
       "toggles": {
-        "autoEnter": "自动进入轻量模式"
+        "autoEnter": "自动进入"
       },
       "tooltips": {
-        "autoEnter": "启用后，将在窗口关闭一段时间后自动激活轻量模式"
+        "autoEnter": "窗口关闭达到设定时间后，Abysse 会将其从内存中卸载。VPN 继续运行。"
       },
       "fields": {
-        "delay": "自动进入轻量模式延迟"
+        "delay": "窗口关闭后等待"
       },
       "messages": {
-        "autoEnterHint": "关闭窗口后，轻量模式将在 {{n}} 分钟后自动激活"
+        "autoEnterHint": "窗口关闭 {{n}} 分钟后，Abysse 将进入节省内存模式。"
       }
     },
     "backup": {
@@ -595,7 +593,8 @@
         "autoCloseConnections": "当代理组选中节点或代理模式变动时，关闭已建立的连接",
         "enableBuiltinEnhanced": "配置文件的兼容性处理",
         "autoDelayDetection": "后台定时检测当前节点延迟",
-        "defaultLatencyTest": "仅用于 HTTP 客户端请求测试，不会对配置文件产生影响"
+        "defaultLatencyTest": "仅用于 HTTP 客户端请求测试，不会对配置文件产生影响",
+        "logLimit": "“常规”中开启“限制日志大小”时，日志最多 1024 KB、8 个文件。"
       },
       "options": {
         "proxyLayoutColumns": {
@@ -821,7 +820,7 @@
         "openOrCloseDashboard": "打开/关闭面板",
         "toggleSystemProxy": "打开/关闭系统代理",
         "toggleTunMode": "打开/关闭 TUN 模式",
-        "entryLightweightMode": "进入轻量模式",
+        "entryLightweightMode": "进入节省内存模式",
         "direct": "直连模式",
         "reactivateProfiles": "重新激活订阅"
       }
@@ -1032,7 +1031,7 @@
     },
     "groups": {
       "traffic": "流量如何到达 Abysse",
-      "lan": "局域网、端口和 DNS",
+      "lan": "端口和 DNS",
       "window": "窗口和托盘",
       "core": "内核",
       "sections": "分区",
@@ -1101,11 +1100,12 @@
     "look": {
       "style": {
         "title": "界面风格",
-        "hint": "单色：白光与冰晶，配一抹强调色，另有浅色版本",
+        "hint": "梦核：白光与冰晶，配一抹强调色",
         "standard": "标准",
-        "monochrome": "单色",
-        "monochromeLight": "单色（浅色）"
+        "monochrome": "梦核"
       },
+      "brightness": "特效亮度",
+      "brightnessHint": "调暗梦核场景的光：辉光、雾霭、闪光和星星。界面不变。",
       "color": "界面颜色",
       "colorHint": "按钮、选中项和星空背景共用一个色调",
       "accent": "强调色",
@@ -1154,6 +1154,10 @@
     "mainSwitch": {
       "label": "主按钮的作用",
       "hint": "主页上的按钮开启哪种方式。使用系统代理时，只有遵循系统代理设置的程序才会走 VPN：游戏、通话和其他 UDP 流量将直连。微软商店应用也不会走 VPN，请为它们开启 TUN 模式。"
+    },
+    "serverAdvanced": {
+      "title": "高级服务器设置",
+      "hint": "深度检测、订阅的 TLS 指纹以及每台服务器的设置。关闭后，已做的修改仍然有效。"
     }
   },
   "localPort": {
@@ -1183,6 +1187,10 @@
       "hide": "隐藏",
       "copy": "复制地址",
       "change": "更换密码"
+    },
+    "lan": {
+      "title": "允许局域网设备连接",
+      "hint": "同一网络中的手机或电视盒可以用密码连接此端口。"
     },
     "terminalClosed": "本地端口已关闭。TUN 模式下终端无需代理：流量已经通过隧道。如需代理地址，请在“网络”中开放本地端口。"
   }

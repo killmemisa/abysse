@@ -2,6 +2,8 @@ import { countryName, nodeLabel } from '../countries'
 
 export type LabelServer = {
   name: string
+  /** The person's label of the server, shown in place of its name. */
+  label?: string
   code: string | null
   delay: number | null
 }
@@ -32,7 +34,9 @@ export function globeLabel(
         ? chosen
         : null
   return {
-    title: server ? nodeLabel(server.name, language) : countryName(code, language),
+    title: server
+      ? server.label || nodeLabel(server.name, language)
+      : countryName(code, language),
     server,
   }
 }

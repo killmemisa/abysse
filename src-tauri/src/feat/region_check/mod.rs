@@ -481,16 +481,24 @@ pub async fn exit_info(request: RegionRequest, language: &str) -> NetworkLookup 
 /// A fixed download through the check route pointed at the node; it shares the route, and so the
 /// turn, with the region check.
 pub async fn deep_check(request: RegionRequest) -> DeepCheck {
-    let Some(_active) = ActiveRun::claim() else {
+    let Some(active) = ActiveRun::claim() else {
         return DeepCheck::failed(LookupFailure::Busy);
     };
     let Ok(client) = route::proxy_url().and_then(|inbound| deep::client(&inbound)) else {
         return DeepCheck::failed(LookupFailure::RouteUnavailable);
     };
-    if let Some(stop) = run::prepare(&LiveCore, &request).await {
+    let stopped = || DeepCheck::failed(LookupFailure::Cancelled);
+    let prepared = tokio::select! {
+        stop = run::prepare(&LiveCore, &request) => stop,
+        () = active.0.cancelled() => return stopped(),
+    };
+    if let Some(stop) = prepared {
         return DeepCheck::failed(lookup_failure(stop));
     }
-    let check = deep::download(&client, deep::URL, deep::STALL).await;
+    let check = tokio::select! {
+        check = deep::download(&client, deep::URL, deep::STALL) => check,
+        () = active.0.cancelled() => return stopped(),
+    };
     if !run::selected(&LiveCore, &request.node).await {
         return DeepCheck::failed(LookupFailure::RouteNotConfirmed);
     }

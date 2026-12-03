@@ -17,6 +17,8 @@ import { isValidUrl } from '@/utils/network'
 
 import {
   AbyssePingQueue,
+  ABYSSE_PING_COOLDOWN,
+  ABYSSE_PING_PAUSE,
   ABYSSE_PING_TIMEOUT,
   ABYSSE_PING_URL,
   expectedPingStatus,
@@ -48,6 +50,21 @@ export interface DelayUpdate {
 
 const CACHE_TTL = 30 * 60 * 1000
 
+/** The standard (non-Abysse) checks a person started, counted together. */
+export interface StandardRun {
+  running: boolean
+  completed: number
+  total: number
+  /** Stopped: no new measurement starts; those already out are still counted. */
+  stopping: boolean
+}
+const IDLE_RUN: StandardRun = {
+  running: false,
+  completed: 0,
+  total: 0,
+  stopping: false,
+}
+
 export class DelayManager {
   readonly ping = new AbyssePingQueue()
   private config: Partial<IVergeConfig> = {}
@@ -55,7 +72,72 @@ export class DelayManager {
   private standardJobs = 0
   changingPolicy = false
   get hasActiveChecks() {
-    return this.standardJobs > 0 || this.ping.getSnapshot().running
+    const ping = this.ping.getSnapshot()
+    return this.standardJobs > 0 || ping.running || ping.settling
+  }
+
+  private run = IDLE_RUN
+  private runs = 0
+  // Raised by stop(): a batch started before it takes no further server.
+  private generation = 0
+  private runListeners = new Set<() => void>()
+  getRun = () => this.run
+  /** Tells of changes to the standard run and to the groups being checked. */
+  subscribeRun = (listener: () => void) => {
+    this.runListeners.add(listener)
+    return () => {
+      this.runListeners.delete(listener)
+    }
+  }
+  private publishRun(next: StandardRun) {
+    this.run = next
+    this.runListeners.forEach((listener) => listener())
+  }
+
+  // The groups whose batch is out, in either mode: every screen shows the same, and a second
+  // batch of a group does not start.
+  private testing = new Map<string, number>()
+  private testingSnapshot: ReadonlySet<string> = new Set()
+  getTestingGroups = () => this.testingSnapshot
+  private markTesting(groups: readonly string[], change: 1 | -1) {
+    for (const group of groups) {
+      const count = (this.testing.get(group) ?? 0) + change
+      if (count > 0) this.testing.set(group, count)
+      else this.testing.delete(group)
+    }
+    this.testingSnapshot = new Set(this.testing.keys())
+    this.runListeners.forEach((listener) => listener())
+  }
+  private anyTesting(groups: readonly string[]) {
+    return groups.some((group) => this.testing.has(group))
+  }
+  private beginRun(total: number) {
+    this.runs += 1
+    this.publishRun(
+      this.run.running
+        ? { ...this.run, total: this.run.total + total }
+        : { running: true, completed: 0, total, stopping: false },
+    )
+  }
+  private stepRun() {
+    if (this.run.running)
+      this.publishRun({ ...this.run, completed: this.run.completed + 1 })
+  }
+  private endRun() {
+    this.runs -= 1
+    if (this.runs === 0) this.publishRun(IDLE_RUN)
+  }
+
+  /**
+   * Stops the checks in progress, wherever they were started: no further server is
+   * measured, and the measurements already out finish and are recorded.
+   */
+  stop() {
+    this.ping.stop()
+    if (this.runs > 0 && !this.run.stopping) {
+      this.generation += 1
+      this.publishRun({ ...this.run, stopping: true })
+    }
   }
   configure(config: Partial<IVergeConfig>) {
     const next = { ...this.config, ...config }
@@ -102,41 +184,145 @@ export class DelayManager {
     this.scheduleGroupFlush()
     this.scheduleItemFlush()
   }
+  /** An Abysse Ping run, or the last measurement of a stopped one, is out. */
+  private get pingBusy() {
+    const ping = this.ping.getSnapshot()
+    return ping.running || ping.settling
+  }
   get abysseEnabled() {
     return this.config.abysse_ping === true
   }
   get canStartPing() {
     return !this.changingPolicy && !this.ping.blocked && this.standardJobs === 0
   }
+  /** A stopped standard run is still out: no standard check starts until it is in. */
+  private get standardBlocked() {
+    return this.changingPolicy || this.pingBusy || this.run.stopping
+  }
+
+  /**
+   * Marks servers as untested for a run, remembering what each showed: a run stopped before
+   * a server puts that back (restore). One entry per server, the latest marker.
+   */
+  private markRun(
+    targets: Iterable<{ member: InteractableProxyMember; group: string }>,
+    delay: number,
+  ) {
+    const marked = new Map<
+      string,
+      {
+        member: InteractableProxyMember
+        group: string
+        previous: DelayUpdate | undefined
+        marker: DelayUpdate
+      }
+    >()
+    for (const { member, group } of targets) {
+      const key = hashKey(member, group)
+      const previous = marked.has(key)
+        ? marked.get(key)!.previous
+        : this.cache.get(key)
+      marked.set(key, {
+        member,
+        group,
+        previous,
+        marker: this.setDelay(member, group, delay),
+      })
+      this.queueGroupNotification(group)
+    }
+    return marked
+  }
+
+  /**
+   * What a server showed before a run that never reached it, with its own time. A result
+   * another check wrote meanwhile stays, and a wait marker is never put back.
+   */
+  private restore(
+    member: InteractableProxyMember,
+    group: string,
+    previous: DelayUpdate | undefined,
+    marker: DelayUpdate,
+  ) {
+    const key = hashKey(member, group)
+    if (this.cache.get(key) !== marker) return
+    if (previous && previous.delay !== -2) this.cache.set(key, previous)
+    else this.cache.delete(key)
+    this.queueItemUpdate(
+      key,
+      this.cache.get(key) ?? {
+        delay: this.getDelayFix(member, group),
+        updatedAt: 0,
+      },
+    )
+    this.queueGroupNotification(group)
+  }
 
   async checkGroupsDelay(groups: PingGroup[], timeout: number) {
     if (this.abysseEnabled) return this.checkAbyssePing(groups)
-    if (this.changingPolicy || this.ping.getSnapshot().running) return false
-    for (const { members, group } of groups) {
-      for (const member of members) this.setDelay(member, group, -1)
-      this.queueGroupNotification(group)
-    }
+    const names = groups.map(({ group }) => group)
+    if (this.standardBlocked || this.anyTesting(names)) return false
+    const marked = this.markRun(
+      groups.flatMap(({ group, members }) =>
+        members.map((member) => ({ member, group })),
+      ),
+      -1,
+    )
+    const previous = new Map(
+      [...marked].map(([key, { previous }]) => [key, previous]),
+    )
     const cache = this.cache
-    for (const { members, group } of groups) {
-      if (cache !== this.cache) break
-      await this.checkListDelay(members, group, timeout)
+    const generation = this.generation
+    this.markTesting(names, 1)
+    this.beginRun(groups.reduce((sum, { members }) => sum + members.length, 0))
+    try {
+      for (const { members, group } of groups) {
+        if (cache !== this.cache || generation !== this.generation) break
+        await this.checkListDelay(members, group, timeout, 36, false, previous)
+      }
+    } finally {
+      // The groups a stop never reached.
+      if (cache === this.cache)
+        for (const { member, group, previous, marker } of marked.values())
+          this.restore(member, group, previous, marker)
+      this.endRun()
+      this.markTesting(names, -1)
     }
     return true
   }
 
-  private async checkAbyssePing(groups: PingGroup[]) {
-    if (!this.canStartPing) return false
+  private async checkAbyssePing(
+    groups: PingGroup[],
+    cooldown = ABYSSE_PING_COOLDOWN,
+  ) {
+    const names = groups.map(({ group }) => group)
+    if (!this.canStartPing || this.anyTesting(names)) return false
     const tasks = planPing(groups, this.view)
     // Keep explicit untested entries so core history cannot restore stale values.
-    for (const { targets } of tasks) {
-      for (const { member, group } of targets) {
-        this.setDelay(member, group, -1)
-        this.queueGroupNotification(group)
-      }
-    }
+    const marked = this.markRun(
+      tasks.flatMap(({ targets }) => targets),
+      -1,
+    )
     const url = this.config.default_latency_test?.trim() || ABYSSE_PING_URL
     const expectedStatus = expectedPingStatus(this.config)
     const cache = this.cache
+    this.markTesting(names, 1)
+    try {
+      return await this.runAbysse(tasks, cache, url, expectedStatus, cooldown)
+    } finally {
+      if (cache === this.cache)
+        for (const { member, group, previous, marker } of marked.values())
+          this.restore(member, group, previous, marker)
+      this.markTesting(names, -1)
+    }
+  }
+
+  private runAbysse(
+    tasks: ReturnType<typeof planPing>,
+    cache: Map<string, DelayUpdate>,
+    url: string,
+    expectedStatus: number,
+    cooldown: number,
+  ) {
     return this.ping.run(tasks, async ({ member, targets }) => {
       targets.forEach((target) => {
         this.record(cache, target.member, target.group, -2)
@@ -159,7 +345,7 @@ export class DelayManager {
         this.queueGroupNotification(target.group)
       })
       return true
-    })
+    }, cooldown)
   }
   private profile = ''
   private cache = new Map<string, DelayUpdate>()
@@ -350,7 +536,11 @@ export class DelayManager {
     }
 
     this.cache.set(key, update)
+    this.queueItemUpdate(key, update)
+    return update
+  }
 
+  private queueItemUpdate(key: string, update: DelayUpdate) {
     const queue = this.pendingItemUpdates.get(key)
     if (queue) {
       queue.push(update)
@@ -358,8 +548,6 @@ export class DelayManager {
       this.pendingItemUpdates.set(key, [update])
     }
     this.scheduleItemFlush()
-
-    return update
   }
 
   // A reply that outlived its profile may describe a same-named server of the next one.
@@ -414,14 +602,22 @@ export class DelayManager {
     return delayProxyByName(name, url, timeout)
   }
 
-  /** A single test may notify immediately; a batch defers notification until it settles. */
+  /**
+   * A single test may notify immediately; a batch defers notification until it settles.
+   * A single server waits only the pause between servers before the next check, so several
+   * can be checked in a row. `counted` shows the check as a run a person can stop.
+   */
   async checkDelay(
     member: InteractableProxyMember,
     group: string,
     timeout: number,
+    counted = false,
   ): Promise<DelayUpdate> {
     if (this.abysseEnabled) {
-      await this.checkAbyssePing([{ group, members: [member] }])
+      await this.checkAbyssePing(
+        [{ group, members: [member] }],
+        member.kind === 'node' ? ABYSSE_PING_PAUSE : ABYSSE_PING_COOLDOWN,
+      )
       return (
         this.getDelayUpdate(member, group) ?? {
           delay: this.getDelayFix(member, group),
@@ -429,15 +625,18 @@ export class DelayManager {
         }
       )
     }
-    if (this.changingPolicy || this.ping.getSnapshot().running)
+    if (this.standardBlocked)
       return { delay: this.getDelayFix(member, group), updatedAt: 0 }
     this.standardJobs += 1
+    if (counted) this.beginRun(1)
     try {
       const update = await this.measureDelay(member, group, timeout, this.cache)
+      if (counted) this.stepRun()
       this.queueGroupNotification(group)
       return update ?? { delay: this.getDelayFix(member, group), updatedAt: 0 }
     } finally {
       this.standardJobs -= 1
+      if (counted) this.endRun()
     }
   }
 
@@ -528,46 +727,62 @@ export class DelayManager {
     }
   }
 
+  /**
+   * `previous`: this batch is part of a run of several groups, which counts its servers and
+   * knows what each showed before the run.
+   */
   async checkListDelay(
     proxies: InteractableProxyMember[],
     group: string,
     timeout: number,
     concurrency = 36,
     automatic = false,
+    previous?: ReadonlyMap<string, DelayUpdate | undefined>,
   ) {
     if (this.abysseEnabled) {
       if (automatic) return
       await this.checkAbyssePing([{ group, members: proxies }])
       return
     }
-    if (this.changingPolicy || this.ping.getSnapshot().running) return
+    const counted = !!previous
+    if (this.standardBlocked || (!counted && this.testing.has(group))) return
     this.standardJobs += 1
+    if (!counted) {
+      this.beginRun(proxies.length)
+      this.markTesting([group], 1)
+    }
     debugLog(
       `[DelayManager] 批量测试延迟开始，组: ${group}, 数量: ${proxies.length}, 并发数: ${concurrency}`,
     )
     const cache = this.cache
+    const generation = this.generation
     this.activeBatches.set(group, (this.activeBatches.get(group) ?? 0) + 1)
-    proxies.forEach((member) => {
-      this.setDelay(member, group, -2)
-    })
+    // What a stopped batch puts back for the servers it never measured.
+    const marked = this.markRun(
+      proxies.map((member) => ({ member, group })),
+      -2,
+    )
 
     let index = 0
     const startTime = Date.now()
 
     const help = async (): Promise<void> => {
-      const currMember = proxies[index++]
+      const position = index++
+      const currMember = proxies[position]
       if (!currMember || cache !== this.cache) return
+      if (generation !== this.generation) return
       const currName = currMember.ref.name
 
       try {
-        this.setDelay(currMember, group, -2)
-
+        // Until its measurement starts, the server keeps the run's own marker: a stop
+        // during the stagger below puts back what it showed (restore).
         // Stagger requests so a batch does not hit the core at once.
         if (index > 1) {
           await new Promise((resolve) =>
             setTimeout(resolve, Math.random() * 200),
           )
         }
+        if (generation !== this.generation) return
 
         // Do not reorder a list around the pointer while batch results are arriving.
         await this.measureDelay(currMember, group, timeout, cache)
@@ -578,6 +793,7 @@ export class DelayManager {
         )
         this.record(cache, currMember, group, 1e6)
       }
+      this.stepRun()
 
       return help()
     }
@@ -593,7 +809,19 @@ export class DelayManager {
     try {
       await Promise.all(promiseList)
     } finally {
+      if (cache === this.cache)
+        for (const [key, entry] of marked)
+          this.restore(
+            entry.member,
+            group,
+            previous ? previous.get(key) : entry.previous,
+            entry.marker,
+          )
       this.standardJobs -= 1
+      if (!counted) {
+        this.endRun()
+        this.markTesting([group], -1)
+      }
       // Always release the batch and notify; otherwise failures leave stale sort state.
       const remaining = (this.activeBatches.get(group) ?? 1) - 1
       if (remaining > 0) {

@@ -21,8 +21,8 @@ notifications:
     'on': 虛擬網路介面卡模式已啟用。
     'off': 虛擬網路介面卡模式已關閉。
   lightweightModeEntered:
-    title: 輕量模式
-    body: 已進入輕量模式。
+    title: 節省記憶體
+    body: 視窗已從記憶體中卸載，VPN 繼續執行。
   profilesReactivated:
     title: 訂閱
     body: 訂閱已啟用。
@@ -89,7 +89,7 @@ tray:
   systemProxy: 系統代理
   tunMode: 虛擬網路介面卡模式
   closeAllConnections: 關閉所有連線
-  lightweightMode: 輕量模式
+  lightweightMode: 節省記憶體
   copyEnv: 複製環境變數
   confDir: 設定目錄
   coreDir: 核心目錄

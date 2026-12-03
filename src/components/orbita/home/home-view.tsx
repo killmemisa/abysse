@@ -11,7 +11,7 @@ import { useGlassRefract } from '@/components/abysse/appearance-glass'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import parseTraffic from '@/utils/parse-traffic'
 
-import { localeOf, nodeLabel } from '../countries'
+import { localeOf } from '../countries'
 import { Flag } from '../flag'
 import type { SceneConnection } from '../scene/engine'
 import { useOrbitaScene } from '../scene/scene-context'
@@ -32,6 +32,8 @@ const SLOW_AFTER = 6
 
 export type HomeServer = {
   name: string
+  /** The name shown: the person's label, else the subscription's name for the screen. */
+  label: string
   code: string | null
   delay: number | null
   /** What the subscription says about the server. */
@@ -576,7 +578,7 @@ export function OrbitaHomeView(props: OrbitaHomeViewProps) {
             <strong id="server-name" title={server?.name}>
               {hasProfile
                 ? server
-                  ? nodeLabel(server.name, language)
+                  ? server.label
                   : t('home.abysse.chooseServer')
                 : t('home.abysse.addSubscription')}
             </strong>

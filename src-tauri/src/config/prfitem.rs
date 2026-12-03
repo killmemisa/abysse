@@ -77,6 +77,14 @@ pub struct PrfItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub provider: Option<ProviderOffer>,
 
+    /// One TLS fingerprint for every node of the subscription, as the person chose it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<super::ProfileFingerprint>,
+
+    /// The person's edits of single servers, by the subscription's server name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub servers: Option<std::collections::BTreeMap<std::string::String, super::ServerEdit>>,
+
     #[serde(skip)]
     #[specta(type = Option<std::string::String>)]
     pub file_data: Option<String>,
@@ -253,6 +261,8 @@ impl PrfItem {
             updated: Some(chrono::Local::now().timestamp() as usize),
             updated_direct: None,
             pinned: None,
+            fingerprint: None,
+            servers: None,
             file_data: Some(file_data.unwrap_or_else(|| tmpl::ITEM_LOCAL.into())),
         })
     }
@@ -473,6 +483,8 @@ impl PrfItem {
             updated: Some(chrono::Local::now().timestamp() as usize),
             updated_direct,
             pinned: None,
+            fingerprint: None,
+            servers: None,
             file_data: Some(data.into()),
         })
     }

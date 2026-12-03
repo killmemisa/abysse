@@ -7,6 +7,7 @@ import {
   placePopover,
   type OrbitaSelectOption,
 } from '@/components/orbita/orbita-select'
+import { useServerMarks, type ServerMarks } from '@/hooks/use-server-marks'
 import {
   routeThroughTarget,
   type BuiltinModule,
@@ -54,7 +55,18 @@ function actionKey(action: RouteAction) {
     : action.kind
 }
 
-function targetGroups(t: Translate, targets: RoutingTarget[], query = '') {
+/** The labels of the running subscription; another subscription's servers keep their names. */
+function useRunningMarks(view: RoutingModulesView) {
+  const marks = useServerMarks()
+  return view.active ? marks : undefined
+}
+
+function targetGroups(
+  t: Translate,
+  targets: RoutingTarget[],
+  marks: ServerMarks | undefined,
+  query = '',
+) {
   const groups = new Map<string, RoutingTarget[]>()
   const search = query.trim().toLowerCase()
   for (const target of targets) {
@@ -63,7 +75,7 @@ function targetGroups(t: Translate, targets: RoutingTarget[], query = '') {
       : target.kind === 'group'
         ? t('modules.picker.groups')
         : t('modules.picker.servers')
-    const words = `${group} ${target.name} ${targetLabel(target.name)}`
+    const words = `${group} ${target.name} ${targetLabel(target.name, target.provider ? undefined : marks)}`
     if (!words.toLowerCase().includes(search)) continue
     const items = groups.get(group)
     if (items) items.push(target)
@@ -90,6 +102,7 @@ interface ActionSelectProps {
 
 export function ActionSelect({ action, view, onChoose }: ActionSelectProps) {
   const { t } = useTranslation()
+  const marks = useRunningMarks(view)
   const targets = view.inventoryError ? [] : view.inventory.targets
   const choices = new Map(
     targets.map((target) => [actionKey(routeThroughTarget(target)), target]),
@@ -104,16 +117,16 @@ export function ActionSelect({ action, view, onChoose }: ActionSelectProps) {
     options.push({
       value: current,
       label: t('modules.picker.savedTarget', {
-        name: targetLabel(action.name),
+        name: targetLabel(action.name, action.provider ? undefined : marks),
       }),
       icon: <ModuleIcon name="alert" />,
       disabled: true,
     })
-  for (const [group, items] of targetGroups(t, targets))
+  for (const [group, items] of targetGroups(t, targets, marks))
     for (const target of items)
       options.push({
         value: actionKey(routeThroughTarget(target)),
-        label: targetLabel(target.name),
+        label: targetLabel(target.name, target.provider ? undefined : marks),
         group,
         icon: <TargetLead target={target} />,
       })
@@ -161,6 +174,7 @@ export function RoutePicker({
   onClose,
 }: RoutePickerProps) {
   const { t } = useTranslation()
+  const marks = useRunningMarks(view)
   const menuRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const guardUntilRef = useRef(0)
@@ -253,6 +267,7 @@ export function RoutePicker({
   const groups = targetGroups(
     t,
     view.inventoryError ? [] : view.inventory.targets,
+    marks,
     query,
   )
   function keyboard(event: KeyboardEvent<HTMLDivElement>) {
@@ -334,10 +349,10 @@ export function RoutePicker({
                 <ModuleIcon name="alert" />
                 {status === 'missing'
                   ? t('modules.picker.missing', {
-                      name: targetLabel(action.name),
+                      name: targetLabel(action.name, action.provider ? undefined : marks),
                     })
                   : t('modules.picker.unavailable', {
-                      name: targetLabel(action.name),
+                      name: targetLabel(action.name, action.provider ? undefined : marks),
                     })}
               </p>
             )}
@@ -365,7 +380,10 @@ export function RoutePicker({
               {items.map((target) => {
                 const next = routeThroughTarget(target)
                 const key = actionKey(next)
-                const label = targetLabel(target.name)
+                const label = targetLabel(
+                  target.name,
+                  target.provider ? undefined : marks,
+                )
                 const note = target.provider
                   ? t('modules.picker.provider', { name: target.provider })
                   : target.kind === 'group'

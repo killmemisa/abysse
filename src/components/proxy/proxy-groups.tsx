@@ -13,7 +13,11 @@ import { useToolText } from '@/components/home/tool-format'
 import { withoutFlag } from '@/components/orbita/countries'
 import { Segmented } from '@/components/orbita/segmented'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
-import { useAbyssePing } from '@/hooks/use-abysse-ping'
+import {
+  useAbyssePing,
+  useStandardRun,
+  useTestingGroups,
+} from '@/hooks/use-abysse-ping'
 import { useProfiles } from '@/hooks/use-profiles'
 import { useProxySelection } from '@/hooks/use-proxy-selection'
 import { useVerge } from '@/hooks/use-verge'
@@ -103,7 +107,12 @@ const GroupHead = memo(function GroupHead({
   const { t, count, route } = useToolText()
   const { verge } = useVerge()
   const ping = useAbyssePing()
+  const standard = useStandardRun()
   const abysse = !!verge?.abysse_ping
+  // This group's check, while a press still stops it.
+  const running =
+    testing &&
+    (abysse ? ping.running : standard.running && !standard.stopping)
   const typeKey: string = `tools.groups.types.${group.type}`
   const typeLabel = t(typeKey)
   const note = [
@@ -118,13 +127,15 @@ const GroupHead = memo(function GroupHead({
     .filter(Boolean)
     .join(' · ')
   const sort = SORT_KEYS[headState.sortType] ?? 'sortDefault'
-  const label = testing
-    ? abysse && ping.running && ping.total
+  const label = running
+    ? abysse && ping.total
       ? t('tools.progress', { done: ping.completed, total: ping.total })
       : t('tools.checking')
     : abysse && ping.seconds > 0
       ? t('tools.groups.retryIn', { seconds: ping.seconds })
-      : t('tools.groups.test')
+      : testing || (!abysse && standard.stopping)
+        ? t('home.abysse.stopping')
+        : t('tools.groups.test')
 
   return (
     <div className="grp-head">
@@ -151,16 +162,21 @@ const GroupHead = memo(function GroupHead({
       </button>
       <button
         type="button"
-        className="btn btn-ghost btn-sm grp-test"
+        className={`btn btn-ghost btn-sm grp-test${running ? ' is-running' : ''}`}
         aria-busy={testing}
-        aria-label={label}
-        title={label}
-        disabled={
-          testing || (abysse && ping.blocked) || group.members.length === 0
+        aria-label={
+          running ? `${t('home.abysse.stopCheck')} · ${label}` : label
         }
-        onClick={() => onTest(group)}
+        title={running ? t('home.abysse.stopCheck') : label}
+        disabled={
+          !running &&
+          (testing ||
+            (abysse ? ping.blocked : standard.stopping) ||
+            group.members.length === 0)
+        }
+        onClick={() => (running ? delayManager.stop() : onTest(group))}
       >
-        <OrbitaIcon name="bolt" />
+        <OrbitaIcon name={running ? 'stop' : 'bolt'} />
         <span>{label}</span>
       </button>
       <button
@@ -258,7 +274,8 @@ export const ProxyGroups = ({ mode, onModeChange, notice }: Props) => {
   const panelRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [query, setQuery] = useState('')
-  const [testing, setTesting] = useState<Record<string, boolean>>({})
+  // Shared with every screen: a check started here and left still shows when you come back.
+  const testingGroups = useTestingGroups()
 
   useLayoutEffect(() => {
     const panel = panelRef.current
@@ -325,7 +342,7 @@ export const ProxyGroups = ({ mode, onModeChange, notice }: Props) => {
     },
   )
   const onTest = useStable((group: ProxyGroupView) => {
-    if (!proxyView || testing[group.name]) return
+    if (!proxyView || delayManager.getTestingGroups().has(group.name)) return
     if (verge?.abysse_ping && !delayManager.canStartPing) return
     const members = group.members
       .map((member) => resolveMember(proxyView, member))
@@ -336,17 +353,13 @@ export const ProxyGroups = ({ mode, onModeChange, notice }: Props) => {
         verge?.default_latency_test?.trim() ||
         'http://cp.cloudflare.com/generate_204',
     )
-    setTesting((prev) => ({ ...prev, [group.name]: true }))
     void delayManager
       .checkListDelay(
         members,
         group.name,
         verge?.default_latency_timeout || 10000,
       )
-      .finally(() => {
-        setTesting((prev) => ({ ...prev, [group.name]: false }))
-        void refreshProxy()
-      })
+      .finally(() => void refreshProxy())
   })
 
   const listState = resolveProxyListState({
@@ -423,7 +436,9 @@ export const ProxyGroups = ({ mode, onModeChange, notice }: Props) => {
             <Row
               row={row}
               columns={columns}
-              testing={row.kind === 'head' && !!testing[row.group.name]}
+              testing={
+                row.kind === 'head' && testingGroups.has(row.group.name)
+              }
               onHeadState={setHeadState}
               onTest={onTest}
               onPick={onPick}

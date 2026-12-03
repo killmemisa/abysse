@@ -13,7 +13,7 @@ import {
 // before the first frame.
 applyGlassTuning()
 
-export const STYLES = ['standard', 'monochrome', 'monochrome-light'] as const
+export const STYLES = ['standard', 'monochrome'] as const
 export type AbysseStyle = (typeof STYLES)[number]
 
 export type Appearance = {
@@ -23,14 +23,15 @@ export type Appearance = {
   abysse_cosmic_depth: number
   abysse_custom_cursor: boolean
   abysse_style: AbysseStyle
+  abysse_scene_brightness: number
 }
 
-/** What a style changes: the white-light palette, and the high-key one on top of it. */
+/** How far Dreamcore's scene light can be dimmed, and its full strength. */
+export const SCENE_BRIGHTNESS = { min: 0.4, max: 1 } as const
+
+/** What a style changes: Dreamcore (`monochrome`) runs on white light. */
 export function styleTone(style: AbysseStyle) {
-  return {
-    mono: style !== 'standard',
-    light: style === 'monochrome-light',
-  }
+  return { mono: style !== 'standard' }
 }
 
 let preview: Partial<Appearance> | null = null
@@ -49,8 +50,11 @@ export function previewAppearance(value: Partial<Appearance> | null) {
 
 export function normalizeAppearance(value?: IVergeConfig): Appearance {
   const depth = value?.abysse_cosmic_depth
-  const style =
-    STYLES.find((name) => name === value?.abysse_style) ?? 'standard'
+  // The light variant of earlier versions is Dreamcore now.
+  const saved =
+    value?.abysse_style === 'monochrome-light' ? 'monochrome' : value?.abysse_style
+  const style = STYLES.find((name) => name === saved) ?? 'standard'
+  const brightness = value?.abysse_scene_brightness
   return {
     // Until a colour is chosen, monochrome's accent is lavender.
     abysse_theme_hue: normalizeHue(
@@ -67,6 +71,13 @@ export function normalizeAppearance(value?: IVergeConfig): Appearance {
         : 1,
     abysse_custom_cursor: value?.abysse_custom_cursor ?? true,
     abysse_style: style,
+    abysse_scene_brightness:
+      typeof brightness === 'number' && Number.isFinite(brightness)
+        ? Math.max(
+            SCENE_BRIGHTNESS.min,
+            Math.min(SCENE_BRIGHTNESS.max, brightness),
+          )
+        : SCENE_BRIGHTNESS.max,
   }
 }
 

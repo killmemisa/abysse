@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Configurações Avançadas do Verge",
         "tooltips": {
-          "backupInfo": "Suporta backup local ou via WebDAV dos arquivos de configuração",
-          "openConfDir": "Se o software funcionar de forma anormal, FAÇA BACKUP e exclua todos os arquivos desta pasta e reinicie o software",
-          "liteMode": "Fecha a interface gráfica e mantém apenas o núcleo em execução",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "Abrir Pasta de Logs",
           "checkUpdates": "Verificar Atualizações",
           "openDevTools": "Ferramentas de Desenvolvedor",
-          "liteModeSettings": "Configurações do Modo Leve",
           "exit": "Sair",
           "exportDiagnostics": "Exportar Informações de Diagnóstico",
           "vergeVersion": "Versão do Verge",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "Versão Release",
         "alpha": "Versão Alpha"
-      }
-    },
-    "liteMode": {
-      "title": "Configurações do Modo Leve",
-      "actions": {
-        "enterNow": "Entrar no Modo Leve Agora"
-      },
-      "toggles": {
-        "autoEnter": "Entrar Automaticamente no Modo Leve"
-      },
-      "tooltips": {
-        "autoEnter": "Ative para acionar automaticamente o Modo Leve depois que a janela ficar fechada por um período"
-      },
-      "fields": {
-        "delay": "Atraso para Entrar Automaticamente no Modo Leve"
-      },
-      "messages": {
-        "autoEnterHint": "Ao fechar a janela, o Modo Leve será ativado automaticamente após {{n}} minutos"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "Abrir/Fechar Painel",
         "toggleSystemProxy": "Ativar/Desativar Proxy do Sistema",
         "toggleTunMode": "Ativar/Desativar Modo Tun",
-        "entryLightweightMode": "Entrar no Modo Leve",
         "direct": "Modo Direto",
         "reactivateProfiles": "Reativar Perfis"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "Como o tráfego chega ao Abysse",
-      "lan": "Rede local, portas e DNS",
       "window": "Janela e bandeja",
       "core": "Núcleo",
       "sections": "Seções",

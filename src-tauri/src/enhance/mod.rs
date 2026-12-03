@@ -2,7 +2,7 @@ use crate::core::notify::NoticeStatus;
 mod chain;
 pub mod field;
 mod merge;
-mod nameservers;
+pub(crate) mod nameservers;
 mod ping;
 mod reality;
 pub(crate) mod routing;
@@ -10,6 +10,7 @@ pub(crate) mod routing;
 mod routing_modules_acceptance;
 mod script;
 pub mod seq;
+pub(crate) mod servers;
 mod subscriptions;
 #[cfg(any(target_os = "macos", test))]
 pub(crate) mod system_dns;
@@ -58,7 +59,6 @@ struct ConfigValues {
     http_enabled: bool,
     enable_dns_settings: bool,
     dns_override_confirmation: Option<String>,
-    enable_external_controller: bool,
     kill_switch: bool,
     local_port: crate::utils::local_port::Mode,
     reality_mlkem: bool,
@@ -80,6 +80,8 @@ struct ProfileItems {
     global_merge: ChainItem,
     global_script: ChainItem,
     profile_name: String,
+    fingerprint: Option<crate::config::ProfileFingerprint>,
+    server_edits: std::collections::BTreeMap<std::string::String, crate::config::ServerEdit>,
 }
 
 impl Default for ProfileItems {
@@ -87,6 +89,8 @@ impl Default for ProfileItems {
         Self {
             config: Default::default(),
             profile_name: Default::default(),
+            fingerprint: None,
+            server_edits: Default::default(),
             merge_item: ChainItem {
                 uid: "".into(),
                 data: ChainType::Merge(Mapping::new()),
@@ -130,7 +134,7 @@ async fn chain_item_or_default(item: Option<&PrfItem>, default_item: impl FnOnce
 async fn get_config_values(profile_uid: &str) -> ConfigValues {
     let clash = Config::clash().await;
     let clash_arc = clash.latest_arc();
-    let clash_config = clash_arc.0.clone();
+    let clash_config = clash_arc.for_core();
     drop(clash_arc);
     drop(clash);
 
@@ -142,7 +146,6 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
         ref enable_builtin_enhanced,
         ref verge_socks_enabled,
         ref verge_http_enabled,
-        ref enable_external_controller,
         ..
     } = **verge_arc;
     let abysse_ping = verge_arc.abysse_ping.unwrap_or(true);
@@ -152,7 +155,6 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
     } else {
         Some(0)
     };
-    let enable_external_controller = enable_external_controller.unwrap_or(false);
     let kill_switch = crate::core::kill_switch::selected(&verge_arc);
     let local_port = crate::utils::local_port::mode(&verge_arc);
     let reality_mlkem = verge_arc.abysse_reality_mlkem.unwrap_or(true);
@@ -190,7 +192,6 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
         http_enabled,
         enable_dns_settings,
         dns_override_confirmation,
-        enable_external_controller,
         kill_switch,
         local_port,
         reality_mlkem,
@@ -279,6 +280,8 @@ async fn collect_profile_items(profiles: &IProfiles) -> Result<ProfileItems> {
         global_merge,
         global_script,
         profile_name: name,
+        fingerprint: current_item.fingerprint,
+        server_edits: current_item.servers.clone().unwrap_or_default(),
     })
 }
 
@@ -646,7 +649,6 @@ fn merge_default_config(
     clash_config: Mapping,
     socks_enabled: bool,
     http_enabled: bool,
-    enable_external_controller: bool,
     #[cfg(not(target_os = "windows"))] redir_enabled: bool,
     #[cfg(target_os = "linux")] tproxy_enabled: bool,
 ) -> Mapping {
@@ -699,15 +701,7 @@ fn merge_default_config(
                     continue;
                 }
             }
-            if key.as_str() == Some("external-controller") {
-                if enable_external_controller {
-                    config.insert(key, value);
-                } else {
-                    config.insert(key, "".into());
-                }
-            } else {
-                config.insert(key, value);
-            }
+            config.insert(key, value);
         }
     }
 
@@ -993,7 +987,6 @@ async fn build_profile(
         http_enabled,
         enable_dns_settings,
         dns_override_confirmation,
-        enable_external_controller,
         kill_switch,
         local_port,
         reality_mlkem,
@@ -1020,6 +1013,8 @@ async fn build_profile(
     let global_merge = profile.global_merge;
     let global_script = profile.global_script;
     let profile_name = profile.profile_name;
+    let fingerprint = profile.fingerprint;
+    let server_edits = profile.server_edits;
 
     let result_map = HashMap::new();
 
@@ -1032,7 +1027,6 @@ async fn build_profile(
         clash_config,
         socks_enabled,
         http_enabled,
-        enable_external_controller,
         #[cfg(not(target_os = "windows"))]
         redir_enabled,
         #[cfg(target_os = "linux")]
@@ -1082,6 +1076,7 @@ async fn build_profile(
     let system_dns = system_dns::apply(&mut config).await;
     #[cfg(not(target_os = "macos"))]
     let system_dns = None;
+    let server_marks = servers::apply(&mut config, fingerprint, &server_edits);
     reality::offer_mlkem(&mut config, reality_mlkem);
     let inventory = routing::apply(&mut config, settings, &ru_browser)?;
     crate::utils::subscription_proxy::apply_policy(&mut config, subscription_route)?;
@@ -1101,6 +1096,7 @@ async fn build_profile(
             chain_logs: result_map,
             dns_override: Some(dns_override),
             system_dns,
+            servers: server_marks,
         },
         inventory,
     ))
@@ -1354,13 +1350,12 @@ mod merge_default_config_tests {
     }
 
     /// Call with every listener enabled, so a test only says what it is turning off.
-    fn merge(config: Mapping, clash_config: Mapping, external_controller: bool) -> Mapping {
+    fn merge(config: Mapping, clash_config: Mapping) -> Mapping {
         merge_default_config(
             config,
             clash_config,
             true,
             true,
-            external_controller,
             #[cfg(not(target_os = "windows"))]
             true,
             #[cfg(target_os = "linux")]
@@ -1374,7 +1369,6 @@ mod merge_default_config_tests {
             clash_config,
             false,
             false,
-            true,
             #[cfg(not(target_os = "windows"))]
             false,
             #[cfg(target_os = "linux")]
@@ -1387,7 +1381,7 @@ mod merge_default_config_tests {
         let config = mapping(&[("mode", Value::from("rule"))]);
         let clash_config = mapping(&[("mode", Value::from("global"))]);
 
-        let merged = merge(config, clash_config, true);
+        let merged = merge(config, clash_config);
 
         assert_eq!(merged.get(Value::from("mode")), Some(&Value::from("global")));
     }
@@ -1396,7 +1390,7 @@ mod merge_default_config_tests {
     fn keys_the_merge_config_says_nothing_about_survive() {
         let config = mapping(&[("profile-only", Value::from(1))]);
 
-        let merged = merge(config, Mapping::new(), true);
+        let merged = merge(config, Mapping::new());
 
         assert_eq!(merged.get(Value::from("profile-only")), Some(&Value::from(1)));
     }
@@ -1418,35 +1412,9 @@ mod merge_default_config_tests {
         let config = mapping(&[("socks-port", Value::from(7891))]);
         let clash_config = mapping(&[("socks-port", Value::from(1080))]);
 
-        let merged = merge(config, clash_config, true);
+        let merged = merge(config, clash_config);
 
         assert_eq!(merged.get(Value::from("socks-port")), Some(&Value::from(1080)));
-    }
-
-    #[test]
-    fn a_disabled_external_controller_is_blanked_rather_than_dropped() {
-        // Blanked, not removed: an absent key makes mihomo listen on its default.
-        let clash_config = mapping(&[("external-controller", Value::from("127.0.0.1:9090"))]);
-
-        let merged = merge(Mapping::new(), clash_config, false);
-
-        assert_eq!(
-            merged.get(Value::from("external-controller")),
-            Some(&Value::from("")),
-            "the key must remain, holding an empty value"
-        );
-    }
-
-    #[test]
-    fn an_enabled_external_controller_keeps_its_address() {
-        let clash_config = mapping(&[("external-controller", Value::from("127.0.0.1:9090"))]);
-
-        let merged = merge(Mapping::new(), clash_config, true);
-
-        assert_eq!(
-            merged.get(Value::from("external-controller")),
-            Some(&Value::from("127.0.0.1:9090"))
-        );
     }
 
     #[test]
@@ -1461,7 +1429,7 @@ mod merge_default_config_tests {
         )]);
         let clash_config = mapping(&[("tun", Value::Mapping(mapping(&[("stack", Value::from("gvisor"))])))]);
 
-        let merged = merge(config, clash_config, true);
+        let merged = merge(config, clash_config);
 
         let tun = merged
             .get(Value::from("tun"))
@@ -1475,7 +1443,7 @@ mod merge_default_config_tests {
     fn the_record_of_the_forced_tun_defaults_stays_out_of_the_core_config() {
         let clash = crate::config::IClashTemp::template().0;
         assert!(clash.contains_key(crate::constants::tun::DEFAULTS_KEY));
-        assert!(!merge(Mapping::new(), clash, true).contains_key(crate::constants::tun::DEFAULTS_KEY));
+        assert!(!merge(Mapping::new(), clash).contains_key(crate::constants::tun::DEFAULTS_KEY));
     }
 }
 

@@ -9,7 +9,6 @@ import {
   openAppDir,
   openCoreDir,
   openDevTools,
-  openLogsDir,
 } from '@/services/cmds'
 import { mutate } from '@/services/mutate'
 import { showNotice } from '@/services/notice-service'
@@ -65,10 +64,6 @@ const SettingVergeAdvanced = () => {
         <SettingItem
           onClick={openCoreDir}
           label={t('settings.components.verge.advanced.fields.openCoreDir')}
-        />
-        <SettingItem
-          onClick={openLogsDir}
-          label={t('settings.components.verge.advanced.fields.openLogsDir')}
         />
         <SettingItem
           label={t(

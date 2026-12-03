@@ -17,6 +17,8 @@ pub struct IRuntime {
     pub exists_keys: HashSet<String>,
     // TODO 或许可以用 FixMap 来存储以提升效率
     pub chain_logs: HashMap<String, Vec<(String, String)>>,
+    /// What the person's server choices changed in this config.
+    pub(crate) servers: crate::enhance::servers::ServerMarks,
 }
 
 impl IRuntime {
@@ -102,6 +104,21 @@ impl IRuntime {
                 (!description.is_empty()).then(|| (name.to_owned(), description.to_owned()))
             })
             .collect()
+    }
+
+    /// A server of the config as the core runs it, and as the subscription gave it before the
+    /// person's choices and Abysse's fixes. Servers of proxy providers are not in the config.
+    pub(crate) fn server(&self, name: &str) -> Option<(Mapping, Mapping)> {
+        let Some(Value::Sequence(proxies)) = self.config.as_ref().and_then(|config| config.get("proxies")) else {
+            return None;
+        };
+        let current = proxies
+            .iter()
+            .find(|proxy| proxy.get("name").and_then(Value::as_str) == Some(name))?
+            .as_mapping()?
+            .clone();
+        let base = self.servers.bases.get(name).cloned().unwrap_or_else(|| current.clone());
+        Some((current, base))
     }
 }
 

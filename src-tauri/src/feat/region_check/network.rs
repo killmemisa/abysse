@@ -39,6 +39,8 @@ pub enum LookupFailure {
     Busy,
     /// No lookup service answered.
     NoAnswer,
+    /// The person stopped the check.
+    Cancelled,
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, specta::Type)]

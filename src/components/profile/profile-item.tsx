@@ -22,6 +22,7 @@ import { GroupsEditorViewer } from '@/components/profile/groups-editor-viewer'
 import { RulesEditorViewer } from '@/components/profile/rules-editor-viewer'
 import { useEditorDocument } from '@/hooks/use-editor-document'
 import { useRoutingModules } from '@/hooks/use-routing-modules'
+import { useServerAdvanced } from '@/hooks/use-server-advanced'
 import { useSimpleMode } from '@/hooks/use-simple-mode'
 import { useVerge } from '@/hooks/use-verge'
 import {
@@ -48,6 +49,8 @@ import { getSubscriptionInterval } from '@/utils/subscription-interval'
 import { getSubscriptionRoute } from '@/utils/subscription-route'
 
 import { EnhanceHint } from './enhance-hint'
+import { FingerprintDialog } from './fingerprint-dialog'
+import { fingerprintName } from './fingerprint-names'
 import { OrbitaIcon } from './orbita-icon'
 import {
   OrbitaMenu,
@@ -150,6 +153,11 @@ const ProfileItemBase = (props: ProfileItemProps) => {
   const { t } = useTranslation()
   const { verge } = useVerge()
   const simple = useSimpleMode()
+  const advanced = useServerAdvanced()
+  const [fingerprintOpen, setFingerprintOpen] = useState(false)
+  // The dialog mounts on its first use and then stays for its closing fade.
+  const [fingerprintUsed, setFingerprintUsed] = useState(false)
+  if (fingerprintOpen && !fingerprintUsed) setFingerprintUsed(true)
   const now = useNow(30_000)
   const [menu, setMenu] = useState<OrbitaMenuAnchor | null>(null)
   const [failure, setFailure] = useState('')
@@ -575,6 +583,13 @@ const ProfileItemBase = (props: ProfileItemProps) => {
       disabled: !option?.script,
       run: () => setScriptOpen(true),
     },
+    advanced && {
+      id: 'fingerprint',
+      icon: 'shield',
+      label: t('profiles.components.orbitaCard.fingerprint'),
+      note: t('profiles.components.orbitaCard.fingerprintNote'),
+      run: () => setFingerprintOpen(true),
+    },
     '-',
     {
       id: 'edit-file',
@@ -627,6 +642,16 @@ const ProfileItemBase = (props: ProfileItemProps) => {
       )}
       {selected && (
         <span className="chip chip-ok">{t('profiles.components.orbitaCard.active')}</span>
+      )}
+      {itemData.fingerprint && (
+        <span
+          className="chip chip-fp"
+          title={t('profiles.components.orbitaCard.fingerprintChip', {
+            name: fingerprintName(t, itemData.fingerprint),
+          })}
+        >
+          {fingerprintName(t, itemData.fingerprint)}
+        </span>
       )}
       {!remote && <span className="chip chip-file">{t('profiles.components.orbitaCard.file')}</span>}
       {expired && <span className="chip chip-bad">{t('profiles.components.orbitaCard.expired')}</span>}
@@ -1053,6 +1078,13 @@ const ProfileItemBase = (props: ProfileItemProps) => {
             {t('profiles.components.orbitaCard.deleteMessage', { name })}
           </Typography>
         </BaseDialog>
+      )}
+      {fingerprintUsed && (
+        <FingerprintDialog
+          open={fingerprintOpen}
+          item={itemData}
+          onClose={() => setFingerprintOpen(false)}
+        />
       )}
       {qrOpen && itemData.url && (
         <QrViewer

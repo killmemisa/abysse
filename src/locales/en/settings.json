@@ -154,6 +154,7 @@
           "ipv6": "IPv6",
           "unifiedDelay": "Unified Delay",
           "logLevel": "Log Level",
+          "restartCore": "Restart the core",
           "portConfig": "Port Config",
           "external": "External",
           "webUI": "Web UI",
@@ -189,6 +190,7 @@
           "networkInterface": "Network Interface",
           "unifiedDelay": "When unified delay is turned on, two delay tests will be performed to eliminate the delay differences between different types of nodes caused by connection handshakes, etc",
           "logLevel": "This parameter is valid only for kernel log files in the log directory Service folder",
+          "restartCore": "The core starts again; connections reconnect",
           "realityMlkem": "Reality nodes whose subscription doesn't decide this offer the server the X25519MLKEM768 key exchange, as browsers and Xray clients do. Recent Xray servers refuse Mihomo without it. Turn it off only if an old server stops connecting."
         },
         "options": {
@@ -277,10 +279,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -384,9 +382,9 @@
       "advanced": {
         "title": "Abysse Advanced Setting",
         "tooltips": {
-          "backupInfo": "Support local or WebDAV backup of configuration files",
-          "openConfDir": "If the software runs abnormally, BACKUP and delete all files in this folder then restart the software",
-          "liteMode": "Close the GUI and keep only the kernel running",
+          "backupInfo": "Back up settings locally or via WebDAV",
+          "openConfDir": "Abysse settings, subscriptions and logs",
+          "liteMode": "The window closes completely so it takes no memory; the VPN keeps working",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -409,7 +407,7 @@
           "openLogsDir": "Open Logs Dir",
           "checkUpdates": "Check for Updates",
           "openDevTools": "Dev Tools",
-          "liteModeSettings": "LightWeight Mode Settings",
+          "liteModeSettings": "Memory saver",
           "exit": "Exit",
           "exportDiagnostics": "Export Diagnostic Info",
           "vergeVersion": "Abysse Version",
@@ -518,21 +516,21 @@
       }
     },
     "liteMode": {
-      "title": "LightWeight Mode Settings",
+      "title": "Memory saver",
       "actions": {
-        "enterNow": "Enter LightWeight Mode Now"
+        "enterNow": "Switch to memory saver now"
       },
       "toggles": {
-        "autoEnter": "Auto Enter LightWeight Mode"
+        "autoEnter": "Switch automatically"
       },
       "tooltips": {
-        "autoEnter": "Enable to automatically activate LightWeight Mode after the window is closed for a period of time"
+        "autoEnter": "When the window has been closed for the set time, Abysse unloads it from memory. The VPN keeps working."
       },
       "fields": {
-        "delay": "Auto Enter LightWeight Mode Delay"
+        "delay": "Wait after the window closes"
       },
       "messages": {
-        "autoEnterHint": "When closing the window, LightWeight Mode will be automatically activated after {{n}} minutes"
+        "autoEnterHint": "After the window closes, Abysse switches to memory saver in {{n}} min."
       }
     },
     "backup": {
@@ -634,7 +632,8 @@
         "autoCloseConnections": "Terminate established connections when the proxy group selection or proxy mode changes",
         "enableBuiltinEnhanced": "Compatibility handling for the configuration file",
         "autoDelayDetection": "Periodically test the current node latency in the background",
-        "defaultLatencyTest": "Used for HTTP client request testing only and won't make a difference to the configuration file"
+        "defaultLatencyTest": "Used for HTTP client request testing only and won't make a difference to the configuration file",
+        "logLimit": "While “Limit log storage” is on in General, the log stays within 1024 KB and 8 files."
       },
       "options": {
         "proxyLayoutColumns": {
@@ -860,7 +859,7 @@
         "openOrCloseDashboard": "Open/Close Dashboard",
         "toggleSystemProxy": "Enable/Disable System Proxy",
         "toggleTunMode": "Enable/Disable Tun Mode",
-        "entryLightweightMode": "Entry Lightweight Mode",
+        "entryLightweightMode": "Switch to memory saver",
         "direct": "Direct Mode",
         "reactivateProfiles": "Reactivate Profiles"
       }
@@ -1032,7 +1031,7 @@
     },
     "groups": {
       "traffic": "How traffic reaches Abysse",
-      "lan": "Local network, ports and DNS",
+      "lan": "Ports and DNS",
       "window": "Window and tray",
       "core": "Core",
       "sections": "Sections",
@@ -1101,11 +1100,12 @@
     "look": {
       "style": {
         "title": "Interface style",
-        "hint": "Monochrome: white light and ice with a light accent, with a light variant",
+        "hint": "Dreamcore: white light and ice with a light accent",
         "standard": "Standard",
-        "monochrome": "Monochrome",
-        "monochromeLight": "Monochrome light"
+        "monochrome": "Dreamcore"
       },
+      "brightness": "Effects brightness",
+      "brightnessHint": "Dims the light of the Dreamcore scene: glow, haze, glints and stars. The interface stays as it is.",
       "color": "Interface color",
       "colorHint": "One hue for controls, selection and the cosmic background",
       "accent": "Accent color",
@@ -1154,6 +1154,10 @@
     "mainSwitch": {
       "label": "Main button action",
       "hint": "What the button on Home turns on. With the system proxy only programs that follow the system proxy settings go through the VPN: games, calls and other UDP go direct. Microsoft Store apps do not go through the VPN either: turn on TUN for them."
+    },
+    "serverAdvanced": {
+      "title": "Advanced server settings",
+      "hint": "Deep check, the subscription's TLS fingerprint and the settings of each server. Turning this off keeps your changes in effect."
     }
   },
   "localPort": {
@@ -1183,6 +1187,10 @@
       "hide": "Hide",
       "copy": "Copy address",
       "change": "Change password"
+    },
+    "lan": {
+      "title": "Let devices on the local network in",
+      "hint": "A phone or a TV box on the same network can connect to the port with the password."
     },
     "terminalClosed": "The local port is closed. In TUN mode the terminal needs no proxy: the traffic already goes through the tunnel. To get a proxy address, open the local port in Network."
   }

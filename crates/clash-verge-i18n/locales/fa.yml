@@ -21,8 +21,8 @@ notifications:
     'on': TUN mode has been enabled.
     'off': TUN mode has been disabled.
   lightweightModeEntered:
-    title: حالت سبک
-    body: به حالت سبک وارد شد.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: پروفایل‌ها
     body: پروفایل دوباره فعال شد.
@@ -89,7 +89,7 @@ tray:
   systemProxy: پروکسی سیستم
   tunMode: حالت TUN
   closeAllConnections: بستن همه اتصال‌ها
-  lightweightMode: حالت سبک
+  lightweightMode: Memory Saver
   copyEnv: کپی متغیرهای محیطی
   confDir: پوشه پیکربندی
   coreDir: پوشه هسته

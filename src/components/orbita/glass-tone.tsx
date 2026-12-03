@@ -18,7 +18,7 @@ function monoGlassTone(
   hue: number | string | null | undefined,
   lightness: number | string | null | undefined,
 ) {
-  const accent = monoAccent(hue, lightness, false)
+  const accent = monoAccent(hue, lightness)
   const chroma =
     (1 - Math.abs((2 * accent.lightness) / 100 - 1)) * (accent.saturation / 100)
   const side = (shift: number) => {

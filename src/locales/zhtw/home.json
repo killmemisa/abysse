@@ -248,7 +248,8 @@
         "nodeUnavailable": "核心目前無法使用這台伺服器。",
         "routeNotConfirmed": "核心未確認經過這台伺服器的路由。",
         "busy": "正在進行區域檢查，稍後再查詢。",
-        "noAnswer": "地理位置服務均未回應。"
+        "noAnswer": "地理位置服務均未回應。",
+        "cancelled": "檢查已停止。"
       },
       "never": "尚未查詢：新增訂閱後會查詢一次。點選重新整理可立即查詢。",
       "refreshFailed": "重新整理失敗。{{reason}}顯示的是先前的結果。"
@@ -261,7 +262,8 @@
       "stalledHint": "伺服器有回應，但傳輸在 1 MB 中的 {{size}} KB 處停止——這是俄羅斯 DPI 的阻斷方式。它的延遲可能看起來正常，但無法使用。",
       "noAnswer": "無回應",
       "busy": "忙碌",
-      "unavailable": "未檢測"
+      "unavailable": "未檢測",
+      "stop": "停止深度檢測"
     },
     "check": {
       "noSubscription": {
@@ -289,7 +291,132 @@
         "note": "與伺服器的連線不斷中斷。請選擇其他伺服器；詳情見「日誌」。"
       }
     },
-    "proxyOnly": "系統代理不會讓所有程式都走 VPN：遊戲、通話和其他 UDP 流量將直連"
+    "proxyOnly": "系統代理不會讓所有程式都走 VPN：遊戲、通話和其他 UDP 流量將直連",
+    "stopCheck": "停止檢測",
+    "stopping": "正在停止…",
+    "row": {
+      "actions": "伺服器「{{name}}」的操作",
+      "actionsShort": "操作",
+      "menu": "伺服器操作",
+      "keys": "Shift+F10 開啟伺服器操作",
+      "ping": "檢測延遲",
+      "deep": "深度檢測",
+      "settings": "伺服器設定…",
+      "revert": "恢復為訂閱中的設定",
+      "provided": "此伺服器來自訂閱的代理提供者，無法修改其設定",
+      "busy": "檢測進行中",
+      "retryIn": "{{seconds}} 秒後可重試",
+      "edited": "已修改",
+      "editedHint": "你修改過此伺服器的設定"
+    },
+    "serverSettings": {
+      "title": "伺服器設定",
+      "saving": "正在儲存…",
+      "revertAll": "恢復為訂閱中的設定",
+      "reverted": "伺服器已恢復為訂閱中的設定。",
+      "tabs": {
+        "label": "設定檢視",
+        "form": "欄位"
+      },
+      "sections": {
+        "network": "網路",
+        "protocol": "協定參數",
+        "share": "分享"
+      },
+      "fields": {
+        "label": "名稱",
+        "labelHint": "名稱只在 Abysse 中顯示：訂閱、規則和模組中仍使用伺服器原名。",
+        "server": "位址",
+        "port": "連接埠",
+        "network": "網路",
+        "path": "路徑",
+        "host": "Host",
+        "serviceName": "服務名稱",
+        "hosts": "主機",
+        "listHint": "主機以逗號分隔。",
+        "mode": "模式",
+        "alpnHint": "ALPN 以逗號分隔，例如 h2, http/1.1。",
+        "fingerprint": "指紋",
+        "fpSubscription": "與訂閱相同",
+        "fpSubscriptionValue": "與訂閱相同（{{value}}）",
+        "fpCompatible": "Firefox 120 — 不含 ML-KEM",
+        "skipCert": "允許不安全",
+        "skipCertWarning": "連線將接受任何憑證，伺服器更容易被冒充。僅在伺服器本身如此設定時開啟。",
+        "publicKey": "公鑰",
+        "fpProfile": "與訂閱設定相同（{{value}}）",
+        "portRange": "訂閱設定了連接埠範圍 {{range}}，此處可以留空。",
+        "portOptional": "訂閱未設定連接埠，此處可以留空。",
+        "ports": "多連接埠",
+        "portsPlaceholder": "未設定",
+        "portsHint": "多連接埠用於連接埠跳躍，例如 443,20000-30000。",
+        "password": "密碼",
+        "show": "顯示{{field}}",
+        "flowNone": "無",
+        "obfs": "混淆",
+        "obfsNone": "無",
+        "obfsPassword": "混淆密碼",
+        "extra": "進階",
+        "extraHint": "進階：其餘 xhttp-opts 鍵（YAML）：headers、no-grpc-header、x-padding-*、sc-*、reuse-settings、download-settings 等。",
+        "security": "加密",
+        "securityNone": "無",
+        "certPin": "固定憑證 SHA-256",
+        "nameCertVerify": "依名稱驗證憑證",
+        "nameCertVerifySni": "依 SNI",
+        "echFromDns": "從 DNS 取得",
+        "certHint": "固定憑證：伺服器憑證的 SHA-256，64 個十六進位字元，可用冒號成對分隔。驗證名稱會在校驗憑證時取代 SNI。ECH ConfigList 為 base64；留空時核心從 DNS 取得。",
+        "mlkemHint": "ML-KEM：後量子金鑰交換 X25519MLKEM768。",
+        "flowNeedsTls": "Vision 只能在 TLS 或 Reality 之上執行。"
+      },
+      "notes": {
+        "inSubscription": "訂閱中：{{value}}",
+        "revert": "恢復",
+        "notSet": "未設定",
+        "on": "開啟",
+        "off": "關閉",
+        "nowAbysse": "目前：{{value}}（由 Abysse 加入）",
+        "byDefault": "預設：{{value}}",
+        "abysseAdds": "開啟：由 Abysse 加入",
+        "keys": "{{count}} 個鍵"
+      },
+      "errors": {
+        "serverRequired": "請輸入位址。",
+        "serverSpaces": "位址中不能有空格。",
+        "portRange": "連接埠是 1 到 65535 之間的整數。",
+        "networkUnknown": "核心不認識這種網路。",
+        "sniSpaces": "SNI 中不能有空格。",
+        "labelLong": "顯示名稱最多 64 個字元。",
+        "yamlParse": "無法讀取 YAML：{{message}}",
+        "yamlMap": "YAML 中應只有一個伺服器，也就是一組鍵。",
+        "yamlName": "伺服器名稱不能修改；如需顯示其他名稱，請設定顯示名稱。",
+        "fingerprintReality": "Reality 伺服器只能使用 chrome、firefox 或 safari。",
+        "coreRejected": "核心未接受這些設定，仍在使用先前的設定：{{message}}",
+        "busy": "核心忙碌中，請重試。",
+        "skipped": "核心未套用這些設定，請重試。",
+        "notRunning": "只能修改正在使用的訂閱中的伺服器設定。",
+        "notEditable": "此伺服器來自訂閱的代理提供者，無法修改其設定。",
+        "failed": "儲存失敗：{{message}}",
+        "loadFailed": "無法讀取伺服器：{{message}}",
+        "publicKeyRequired": "沒有公鑰，Reality 無法連線。",
+        "certPin": "請輸入 64 個十六進位字元，可用冒號成對分隔。",
+        "extraMap": "「進階」需要 YAML 鍵值對映。",
+        "uuidRequired": "請填寫 UUID。",
+        "passwordRequired": "請填寫密碼。",
+        "extraOwn": "路徑、Host 和模式在各自的列中設定，請從「進階」中刪除。"
+      },
+      "share": {
+        "copyLink": "複製連結",
+        "copyYaml": "複製 YAML",
+        "showQr": "顯示 QR 碼",
+        "hint": "分享目前正在執行的設定，不含未儲存的修改。連結只包含它能表達的內容；YAML 是完整的伺服器。",
+        "noLinkType": "{{type}} 沒有通用的分享連結，請分享 YAML。",
+        "noLinkVmessReality": "vmess 連結無法表達 Reality，請分享 YAML。",
+        "noLinkSsPlugin": "Shadowsocks 連結無法表達此外掛，請分享 YAML。",
+        "noLinkMissing": "此伺服器缺少產生連結所需的位址、連接埠、UUID 或密碼。",
+        "copyFailed": "複製失敗：{{message}}",
+        "qrTooLong": "連結太長，無法產生 QR 碼，請複製連結。",
+        "noLinkTrojanReality": "trojan 連結無法表達 Reality，請分享 YAML。"
+      }
+    }
   },
   "serviceOnboarding": {
     "welcome": "歡迎使用 Abysse",

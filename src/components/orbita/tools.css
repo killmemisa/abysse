@@ -473,7 +473,13 @@
     border-radius: 2px;
   }
 
+  /* A server without a country: a 20 px square around a 12 px glyph keeps whole, even
+     margins at 100, 125 and 150 % scale (a 21 by 14 frame cannot), within the flags' footprint. */
   .node .flag-none {
+    width: 20px;
+    height: 20px;
+    margin: -3px 0.5px;
+    border-radius: 5px;
     display: grid;
     place-items: center;
     color: var(--ink-3);
@@ -482,8 +488,8 @@
   }
 
   .node .flag-none .ic {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
   }
 
   .node-chip {

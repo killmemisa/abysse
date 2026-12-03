@@ -9,11 +9,21 @@ import { useTranslation } from 'react-i18next'
 
 import { useGlassRefract } from '@/components/abysse/appearance-glass'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
-import { useAbyssePing } from '@/hooks/use-abysse-ping'
-import { runNodeDeepCheck, type DeepCheck } from '@/services/cmds'
+import {
+  OrbitaMenu,
+  type OrbitaMenuAnchor,
+  type OrbitaMenuEntry,
+} from '@/components/profile/orbita-menu'
+import { useAbyssePing, useStandardRun } from '@/hooks/use-abysse-ping'
+import {
+  cancelRegionCheck,
+  runNodeDeepCheck,
+  type DeepCheck,
+} from '@/services/cmds'
+import delayManager from '@/services/delay'
 import { classifyDelay, compareByDelay } from '@/utils/delay'
 
-import { nodeLabel, withoutFlag } from '../countries'
+import { withoutFlag } from '../countries'
 import { Flag } from '../flag'
 
 import { edgeGlassTiles, fillGlassFilter } from './glass'
@@ -67,6 +77,16 @@ function drawnGroups(groups: Element, list: Element): Drawn {
 export interface ServerRow {
   key: string
   name: string
+  /** The name shown: the person's label, else the subscription's name for the screen. */
+  label: string
+  /** The person set a label for the server. */
+  labelled?: boolean
+  /** Some keys of the server differ from the subscription's. */
+  edited?: boolean
+  /** A nested group rather than a server. */
+  group?: boolean
+  /** A server of a proxy provider: the core fetches it, so it cannot be edited. */
+  provided?: boolean
   /** The country the subscription declares for the node, when it does. */
   code: string | null
   /** What the subscription says about the node. */
@@ -79,6 +99,8 @@ export interface ServerRow {
 export interface ServerSection {
   name: string
   current: string
+  /** The shown name of `current`. */
+  currentLabel: string
   selected: string
   rows: ServerRow[]
 }
@@ -97,20 +119,37 @@ interface Props {
   found: string | null
   /** When the list was opened: only results that arrive later announce themselves. */
   openedAt: number
-  /** The profile whose nodes the deep check addresses; without one the list offers none. */
+  /**
+   * The profile whose nodes the advanced tools address: the deep check and the settings
+   * of single servers. Without one the list offers neither.
+   */
   deepCheckProfile?: string
   cardRef: RefObject<HTMLButtonElement | null>
   onClose: () => void
   onSelect: (group: string, row: ServerRow) => void
   onTest: () => void
+  /** Checks the latency of one row: a server, or every server of a nested group. */
+  onTestRow: (group: string, row: ServerRow) => void
+  onSettings: (row: ServerRow) => void
+  onRevert: (row: ServerRow) => void
   /** The country lit on the globe, with the server under the pointer or keys. */
   onHover: (code: string | null, row?: ServerRow) => void
 }
 
 const matches = (row: ServerRow, query: string) =>
   row.name.toLocaleLowerCase().includes(query) ||
+  row.label.toLocaleLowerCase().includes(query) ||
   (row.description ?? '').toLocaleLowerCase().includes(query) ||
   (row.protocol ?? '').toLocaleLowerCase().includes(query)
+
+/** The menu of one row, where it was opened from. */
+interface RowMenu {
+  anchor: OrbitaMenuAnchor
+  group: string
+  row: ServerRow
+  /** The row's own button, which gets the focus back when the menu closes. */
+  option: HTMLElement
+}
 
 export function OrbitaServerPicker({
   open,
@@ -129,12 +168,22 @@ export function OrbitaServerPicker({
   onClose,
   onSelect,
   onTest,
+  onTestRow,
+  onSettings,
+  onRevert,
   onHover,
 }: Props) {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || 'en'
   const ping = useAbyssePing()
-  const checking = testing || (abysse && ping.running)
+  const standard = useStandardRun()
+  // What the ping button shows: a run that a press stops.
+  const pinging = abysse ? ping.running : standard.running && !standard.stopping
+  // Any latency check still out, including the last measurement of a stopped run.
+  const pingBusy = abysse
+    ? ping.running || ping.settling
+    : standard.running || testing
+  const progress = abysse ? ping : standard
   const panelRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
@@ -148,6 +197,15 @@ export function OrbitaServerPicker({
   const [deepRun, setDeepRun] = useState<{ done: number; total: number } | null>(
     null,
   )
+  // Each deep run has its number; a stop moves it on, and the stopped loop sees that.
+  const deepIdRef = useRef(0)
+  // The check under way, and whether a stopped one is still being called off.
+  const deepCheckRef = useRef<Promise<unknown> | null>(null)
+  const [deepEnding, setDeepEnding] = useState(false)
+  const [menu, setMenu] = useState<RowMenu | null>(null)
+  // A closing menu keeps its rows through its fade.
+  const [lastMenu, setLastMenu] = useState<RowMenu | null>(null)
+  if (menu && menu !== lastMenu) setLastMenu(menu)
   const aliveRef = useRef(true)
   useEffect(() => {
     aliveRef.current = true
@@ -182,10 +240,12 @@ export function OrbitaServerPicker({
     const whole = 'inset(0px 0px 0px 0px round 20px)'
     if (open) {
       panel.hidden = false
-      const timer = window.setTimeout(
-        () => searchRef.current?.focus({ preventScroll: true }),
-        80,
-      )
+      // Only while the focus is still where the opening left it: a row menu opened meanwhile keeps it.
+      const timer = window.setTimeout(() => {
+        const active = document.activeElement
+        if (!active || active === document.body || active === cardRef.current)
+          searchRef.current?.focus({ preventScroll: true })
+      }, 80)
       if (!reduced) {
         panel.animate(
           [
@@ -477,27 +537,64 @@ export function OrbitaServerPicker({
   const marked = focus ?? found
 
   // One node at a time: a burst of handshakes to one host is itself what some filters freeze.
-  const runDeep = async (profileUid: string) => {
-    const nodes = [
-      ...new Set(
-        visible.filter(({ row }) => row.available).map(({ row }) => row.name),
-      ),
-    ]
-    if (deepRun || nodes.length === 0) return
+  const runDeep = async (profileUid: string, only?: string) => {
+    const nodes = only
+      ? [only]
+      : [
+          ...new Set(
+            visible
+              .filter(({ row }) => row.available && !row.group)
+              .map(({ row }) => row.name),
+          ),
+        ]
+    // Claimed at the press: a second press, or the menu, finds the run taken.
+    if (deepRun || deepEnding || nodes.length === 0) return
+    const id = ++deepIdRef.current
     setDeepRun({ done: 0, total: nodes.length })
     for (const [index, node] of nodes.entries()) {
-      if (!aliveRef.current) return
+      if (!aliveRef.current || deepIdRef.current !== id) return
       setDeep((prev) => ({ ...prev, [node]: 'running' }))
-      const result = await runNodeDeepCheck({ profileUid, node }).catch(
-        () => null,
-      )
+      const check = runNodeDeepCheck({ profileUid, node }).catch(() => null)
+      deepCheckRef.current = check
+      const result = await check
+      if (deepIdRef.current !== id) {
+        // Stopped meanwhile: no result of a stopped run stays, its wait chip included.
+        setDeep((prev) => {
+          if (prev[node] !== 'running') return prev
+          const { [node]: _, ...rest } = prev
+          return rest
+        })
+        return
+      }
+      const stopped = result?.failure === 'cancelled'
       setDeep(({ [node]: _, ...rest }) =>
-        result ? { ...rest, [node]: result } : rest,
+        result && !stopped ? { ...rest, [node]: result } : rest,
       )
       setDeepRun({ done: index + 1, total: nodes.length })
-      if (result?.failure === 'busy') break
+      if (result?.failure === 'busy' || stopped) break
     }
+    if (deepIdRef.current === id) setDeepRun(null)
+  }
+  // The loop takes no further server, the download under way is called off, and its chip goes:
+  // a stopped check is not a result.
+  // Until the backend has called it off, a new run would only find its check busy: the button
+  // and the menu wait.
+  const stopDeep = () => {
+    const id = ++deepIdRef.current
     setDeepRun(null)
+    setDeep((prev) =>
+      Object.fromEntries(
+        Object.entries(prev).filter(([, state]) => state !== 'running'),
+      ),
+    )
+    const check = deepCheckRef.current
+    if (check) {
+      setDeepEnding(true)
+      void check.finally(() => {
+        if (aliveRef.current && deepIdRef.current === id) setDeepEnding(false)
+      })
+    }
+    void cancelRegionCheck().catch(() => {})
   }
 
   const seconds = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
@@ -542,7 +639,109 @@ export function OrbitaServerPicker({
     )
   }
 
+  // The row's menu opens from its own button, which gets the focus back when it closes.
+  const openMenu = (
+    option: HTMLElement,
+    group: string,
+    row: ServerRow,
+    position?: { left: number; top: number },
+  ) => {
+    option.focus({ preventScroll: true })
+    setFocus(row.key)
+    const more = option.parentElement?.querySelector<HTMLElement>('.srow-more')
+    setMenu({
+      anchor: position ? { element: option, position } : { element: more ?? option },
+      group,
+      row,
+      option,
+    })
+  }
+  const closeMenu = () => {
+    const option = menu?.option
+    setMenu(null)
+    if (option?.isConnected) option.focus({ preventScroll: true })
+  }
+  const deepBusy = !!deepRun || deepEnding
+  const checksBusy = pingBusy || deepBusy
+  const menuEntries = (): OrbitaMenuEntry[] => {
+    if (!lastMenu) return []
+    const { row, group } = lastMenu
+    const waiting =
+      pingBusy || deepBusy
+        ? t('home.abysse.row.busy')
+        : abysse && ping.seconds > 0
+          ? t('home.abysse.row.retryIn', { seconds: ping.seconds })
+          : undefined
+    const advanced = !!deepCheckProfile
+    const server = !row.group
+    return [
+      {
+        id: 'ping',
+        icon: 'bolt',
+        label: t('home.abysse.row.ping'),
+        note: direct ? t('home.abysse.directMode') : waiting,
+        disabled:
+          direct ||
+          pending ||
+          checksBusy ||
+          (abysse && ping.blocked) ||
+          !row.available,
+        run: () => onTestRow(group, row),
+      },
+      advanced &&
+        server && {
+          id: 'deep',
+          icon: 'down',
+          label: t('home.abysse.row.deep'),
+          note: direct
+            ? t('home.abysse.directMode')
+            : checksBusy
+              ? t('home.abysse.row.busy')
+              : undefined,
+          disabled: direct || pending || checksBusy || !row.available,
+          run: () => void runDeep(deepCheckProfile, row.name),
+        },
+      advanced && server && '-',
+      advanced &&
+        server && {
+          id: 'settings',
+          icon: 'edit',
+          label: t('home.abysse.row.settings'),
+          note: row.provided ? t('home.abysse.row.provided') : undefined,
+          disabled: row.provided,
+          run: () => onSettings(row),
+        },
+      advanced &&
+        server &&
+        !row.provided &&
+        (row.edited || row.labelled) && {
+          id: 'revert',
+          icon: 'reset',
+          label: t('home.abysse.row.revert'),
+          run: () => onRevert(row),
+        },
+    ]
+  }
+
   const keyboard = (event: React.KeyboardEvent) => {
+    // The row menu lives in a portal: its keys reach here through React, not through the panel.
+    if (!event.currentTarget.contains(event.target as Node)) return
+    if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) {
+      const target = event.target as HTMLElement
+      const key =
+        target.closest<HTMLElement>('.srow')?.dataset.key ??
+        (target === searchRef.current ? marked : null)
+      const item = key ? visible.find(({ row }) => row.key === key) : undefined
+      const option = item
+        ? listRef.current?.querySelector<HTMLElement>(
+            `.srow[data-key="${CSS.escape(item.row.key)}"]`,
+          )
+        : null
+      if (!item || !option || !item.row.available) return
+      event.preventDefault()
+      openMenu(option, item.section.group.name, item.row)
+      return
+    }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       if (!visible.length) return
@@ -624,33 +823,42 @@ export function OrbitaServerPicker({
         <header className="picker-head">
           <h2 id="picker-title">{t('home.abysse.servers')}</h2>
           <button
-            className={`btn btn-ghost btn-sm ping-btn${checking ? ' is-running' : ''}`}
+            className={`btn btn-ghost btn-sm ping-btn${pinging ? ' is-running' : ''}`}
             id="ping-btn"
             type="button"
-            aria-busy={checking}
-            disabled={
-              testing ||
-              (abysse && ping.blocked) ||
-              direct ||
-              groups.length === 0 ||
-              !!deepRun
+            aria-busy={pinging}
+            aria-label={
+              pinging
+                ? `${t('home.abysse.stopCheck')} · ${progress.completed} / ${progress.total}`
+                : undefined
             }
-            onClick={onTest}
+            title={pinging ? t('home.abysse.stopCheck') : undefined}
+            disabled={
+              !pinging &&
+              (pingBusy ||
+                (abysse && ping.blocked) ||
+                direct ||
+                groups.length === 0 ||
+                deepBusy)
+            }
+            onClick={pinging ? () => delayManager.stop() : onTest}
           >
-            <OrbitaIcon name="bolt" />
+            <OrbitaIcon name={pinging ? 'stop' : 'bolt'} />
             <span>
-              {abysse
-                ? ping.running
-                  ? `${ping.completed} / ${ping.total}`
-                  : ping.label
-                : t('home.abysse.testDelay')}
+              {pinging
+                ? `${progress.completed} / ${progress.total}`
+                : abysse
+                  ? ping.label
+                  : standard.stopping
+                    ? t('home.abysse.stopping')
+                    : t('home.abysse.testDelay')}
             </span>
             <i
               className="ping-progress"
               style={{
                 ['--p' as string]:
-                  abysse && ping.running && ping.total
-                    ? ping.completed / ping.total
+                  pinging && progress.total
+                    ? progress.completed / progress.total
                     : 0,
               }}
             />
@@ -660,19 +868,30 @@ export function OrbitaServerPicker({
               className={`icon-btn ping-btn${deepRun ? ' is-running' : ''}`}
               id="deep-btn"
               type="button"
-              aria-busy={!!deepRun}
+              aria-busy={deepBusy}
               title={
                 deepRun
-                  ? `${t('home.abysse.deep.title')} · ${deepRun.done} / ${deepRun.total}`
+                  ? `${t('home.abysse.deep.stop')} · ${deepRun.done} / ${deepRun.total}`
                   : t('home.abysse.deep.title')
               }
-              aria-label={t('home.abysse.deep.title')}
-              disabled={
-                !!deepRun || checking || pending || direct || visible.length === 0
+              aria-label={
+                deepRun
+                  ? `${t('home.abysse.deep.stop')} · ${deepRun.done} / ${deepRun.total}`
+                  : t('home.abysse.deep.title')
               }
-              onClick={() => void runDeep(deepCheckProfile)}
+              disabled={
+                !deepRun &&
+                (deepEnding ||
+                  pingBusy ||
+                  pending ||
+                  direct ||
+                  visible.length === 0)
+              }
+              onClick={() =>
+                deepRun ? stopDeep() : void runDeep(deepCheckProfile)
+              }
             >
-              <OrbitaIcon name="down" />
+              <OrbitaIcon name={deepRun ? 'stop' : 'down'} />
               <i
                 className="ping-progress"
                 style={{
@@ -760,22 +979,42 @@ export function OrbitaServerPicker({
                 >
                   <OrbitaIcon name="chevron-down" />
                   <strong title={group.name}>{withoutFlag(group.name)}</strong>
-                  <small title={group.current}>
-                    {nodeLabel(group.current, language)}
-                  </small>
+                  <small title={group.current}>{group.currentLabel}</small>
                 </button>
                 <div className="group-rows">
                   <div inert={!unfolded}>
                     {rows.map((row) => {
                       const selected = group.selected === row.name
                       const state = classifyDelay(row.delay, timeout)
+                      const shownMenu = menu?.row.key === row.key
                       return (
-                        <button
+                        <div
                           key={row.key}
+                          className={`srow-line${shownMenu ? ' has-menu' : ''}`}
+                          role="none"
+                          onContextMenu={(event) => {
+                            const option =
+                              event.currentTarget.querySelector<HTMLElement>(
+                                '.srow',
+                              )
+                            if (!option || !row.available) return
+                            event.preventDefault()
+                            // Shift+F10 and the menu key also send this, after the keys opened it.
+                            if (menu) return
+                            openMenu(option, group.name, row, {
+                              left: event.clientX,
+                              top: event.clientY,
+                            })
+                          }}
+                        >
+                        <button
                           className={`srow${selected ? ' is-selected' : ''}${marked === row.key ? ' is-focus' : ''}`}
                           type="button"
                           role="option"
                           aria-selected={selected}
+                          aria-describedby={
+                            row.available ? 'picker-row-keys' : undefined
+                          }
                           data-key={row.key}
                           disabled={pending || direct || !row.available}
                           onClick={() => onSelect(group.name, row)}
@@ -783,11 +1022,10 @@ export function OrbitaServerPicker({
                         >
                           <Flag code={row.code} />
                           <span className="srow-name">
-                            <strong title={row.name}>
-                              {nodeLabel(row.name, language)}
-                            </strong>
+                            <strong title={row.name}>{row.label}</strong>
                             {(row.description ||
                               row.protocol ||
+                              row.edited ||
                               (deepCheckProfile && deep[row.name])) && (
                               <small>
                                 {row.description && (
@@ -800,6 +1038,14 @@ export function OrbitaServerPicker({
                                 )}
                                 {row.protocol && (
                                   <span className="chip">{row.protocol}</span>
+                                )}
+                                {row.edited && (
+                                  <span
+                                    className="chip chip-edited"
+                                    title={t('home.abysse.row.editedHint')}
+                                  >
+                                    {t('home.abysse.row.edited')}
+                                  </span>
                                 )}
                                 {deepCheckProfile && deepChip(deep[row.name])}
                               </small>
@@ -839,8 +1085,29 @@ export function OrbitaServerPicker({
                               <b>{state === 'untested' ? '—' : t('shared.labels.timeout')}</b>
                             </span>
                           )}
-                          {selected && <OrbitaIcon name="check" />}
                         </button>
+                        <button
+                          type="button"
+                          className="icon-btn srow-more"
+                          tabIndex={-1}
+                          aria-label={t('home.abysse.row.actions', {
+                            name: row.label,
+                          })}
+                          aria-haspopup="menu"
+                          aria-expanded={shownMenu}
+                          title={t('home.abysse.row.actionsShort')}
+                          disabled={!row.available}
+                          onClick={(event) => {
+                            const option =
+                              event.currentTarget.parentElement?.querySelector<HTMLElement>(
+                                '.srow',
+                              )
+                            if (option) openMenu(option, group.name, row)
+                          }}
+                        >
+                          <OrbitaIcon name="more" />
+                        </button>
+                        </div>
                       )
                     })}
                   </div>
@@ -864,6 +1131,16 @@ export function OrbitaServerPicker({
             <kbd>Esc</kbd> {t('home.abysse.pickerHints.close')}
           </span>
         </footer>
+        <span id="picker-row-keys" hidden>
+          {t('home.abysse.row.keys')}
+        </span>
+        <OrbitaMenu
+          anchor={menu?.anchor ?? null}
+          label={t('home.abysse.row.menu')}
+          title={lastMenu?.row.label}
+          entries={menuEntries}
+          onClose={closeMenu}
+        />
       </div>
     </>
   )

@@ -131,6 +131,7 @@ const paths = {
   up: <path d="M12 19.5v-15M6.5 10 12 4.5 17.5 10" />,
   pause: <path d="M9 5.5v13M15 5.5v13" />,
   play: <path d="M8 5.5v13l10.5-6.5Z" />,
+  stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2.5" />,
   route: (
     <>
       <circle cx="6" cy="5.75" r="2.25" />

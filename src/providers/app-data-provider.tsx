@@ -13,6 +13,7 @@ import { useQuery } from '@/services/query-client'
 import { subscriptionPing } from '@/services/subscription-ping'
 import { useRunState } from '@/store/app-store-context'
 import { resolveDisplayedMixedPort } from '@/utils/mixed-port'
+import { SYSTEM_PROXY_HOST } from '@/utils/system-proxy'
 
 import {
   ClashConfigContext,
@@ -184,8 +185,7 @@ export const AppDataProvider = ({
 
       if (isPacMode) {
         // PAC模式：显示我们期望设置的代理地址
-        const proxyHost = verge.proxy_host || '127.0.0.1'
-        return `${proxyHost}:${displayedMixedPort}`
+        return `${SYSTEM_PROXY_HOST}:${displayedMixedPort}`
       } else {
         // HTTP代理模式：优先使用系统地址，但如果格式不正确则使用期望地址
         const systemServer = sysproxy?.server
@@ -197,8 +197,7 @@ export const AppDataProvider = ({
           return systemServer
         } else {
           // 系统地址无效，返回期望的代理地址
-          const proxyHost = verge.proxy_host || '127.0.0.1'
-          return `${proxyHost}:${displayedMixedPort}`
+          return `${SYSTEM_PROXY_HOST}:${displayedMixedPort}`
         }
       }
     }

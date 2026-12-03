@@ -7,6 +7,7 @@ import { Segmented } from '@/components/orbita/segmented'
 import { ProviderMark } from '@/components/shared/provider-mark'
 import type { ProviderMarkState } from '@/hooks/use-provider-settings'
 import { useRuBrowsers } from '@/hooks/use-ru-browsers'
+import { useServerMarks } from '@/hooks/use-server-marks'
 import {
   createCustomRoutingModule,
   type CustomModule,
@@ -123,6 +124,7 @@ export function ModulesPanel({
   const [ordering, setOrdering] = useState(false)
   const [editor, setEditor] = useState<Editor | null>(null)
   const { ruBrowsers, chooseRuBrowser, refreshRuBrowsers } = useRuBrowsers()
+  const marks = useServerMarks()
 
   function saveCustom(custom: CustomModule, action: RouteAction) {
     if (editor?.type !== 'custom') return
@@ -162,7 +164,7 @@ export function ModulesPanel({
    */
   function routeFace(row: RoutingModule) {
     const status = targetStatus(row, view)
-    const route = routeInfo(row.action, status)
+    const route = routeInfo(row.action, status, view.active ? marks : undefined)
     // "By the subscription's rules" says where that leads now, when known.
     const now = route.kind === 'subscription' ? current : null
     const noteText = now

@@ -6,26 +6,22 @@ import { type LogLevel } from 'tauri-plugin-mihomo-api'
 
 import { StudioIcon } from '@/components/abysse/studio-icon'
 import { DialogRef, Switch, TooltipIcon } from '@/components/base'
+import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import { useClash } from '@/hooks/use-clash'
 import { useClashLog } from '@/hooks/use-clash-log'
 import { useDisplayedMixedPort } from '@/hooks/use-displayed-mixed-port'
 import { useProfiles } from '@/hooks/use-profiles'
 import { useVerge } from '@/hooks/use-verge'
-import { setDnsOverride } from '@/services/cmds'
+import { restartCore, setDnsOverride } from '@/services/cmds'
 import { mutate } from '@/services/mutate'
 import { showNotice } from '@/services/notice-service'
 
-import { ClashCoreViewer } from './mods/clash-core-viewer'
 import { ClashPortViewer } from './mods/clash-port-viewer'
-import { ControllerViewer } from './mods/controller-viewer'
 import { DnsViewer } from './mods/dns-viewer'
-import { HeaderConfiguration } from './mods/external-controller-cors'
 import { GuardState } from './mods/guard-state'
-import { NetworkInterfaceViewer } from './mods/network-interface-viewer'
 import { SettingItem, SettingList } from './mods/setting-comp'
 import { SettingDialog } from './mods/setting-dialog'
 import { TunnelsViewer } from './mods/tunnels-viewer'
-import { WebUIViewer } from './mods/web-ui-viewer'
 
 interface Props {
   onError: (err: Error) => void
@@ -35,7 +31,7 @@ interface Props {
 const SettingClash = ({ onError, part }: Props) => {
   const { t } = useTranslation()
 
-  const { clash, version, mutateClash, patchClash } = useClash()
+  const { clash, mutateClash, patchClash } = useClash()
   const { verge, mutateVerge, patchVerge } = useVerge()
   const { current: currentProfile } = useProfiles()
   const dnsEnabled = currentProfile
@@ -46,21 +42,17 @@ const SettingClash = ({ onError, part }: Props) => {
   const displayedMixedPort = useDisplayedMixedPort()
   const [, setClashLog] = useClashLog()
 
-  const { ipv6, 'allow-lan': allowLan, 'log-level': logLevel } = clash ?? {}
+  const { ipv6, 'log-level': logLevel } = clash ?? {}
 
   const [dnsConfirmation, setDnsConfirmation] = useState<{
     profileUid: string
     source: string
   } | null>(null)
   const [dnsUpdating, setDnsUpdating] = useState(false)
+  const [restarting, setRestarting] = useState(false)
 
-  const webRef = useRef<DialogRef>(null)
   const portRef = useRef<DialogRef>(null)
-  const ctrlRef = useRef<DialogRef>(null)
-  const coreRef = useRef<DialogRef>(null)
-  const networkRef = useRef<DialogRef>(null)
   const dnsRef = useRef<DialogRef>(null)
-  const corsRef = useRef<DialogRef>(null)
   const tunnelRef = useRef<DialogRef>(null)
 
   const onSwitchFormat = (_e: any, value: boolean) => value
@@ -105,6 +97,22 @@ const SettingClash = ({ onError, part }: Props) => {
     if (!dnsUpdating) setDnsConfirmation(null)
   }
 
+  const onRestart = useLockFn(async () => {
+    setRestarting(true)
+    try {
+      await mutate(() => restartCore(), {
+        id: 'restart-core',
+        successNotice: t(
+          'settings.feedback.notifications.clash.restartSuccess',
+        ),
+      })
+    } catch {
+      // the funnel has shown the error
+    } finally {
+      setRestarting(false)
+    }
+  })
+
   return (
     <SettingList
       title={t(
@@ -113,11 +121,7 @@ const SettingClash = ({ onError, part }: Props) => {
           : 'settings.orbita.groups.core',
       )}
     >
-      <WebUIViewer ref={webRef} />
       <ClashPortViewer ref={portRef} />
-      <ControllerViewer ref={ctrlRef} />
-      <ClashCoreViewer ref={coreRef} />
-      <NetworkInterfaceViewer ref={networkRef} />
       <DnsViewer ref={dnsRef} />
       <SettingDialog
         className="is-compact"
@@ -143,7 +147,6 @@ const SettingClash = ({ onError, part }: Props) => {
           {t('settings.modals.dns.protection.message')}
         </Typography>
       </SettingDialog>
-      <HeaderConfiguration ref={corsRef} />
       <TunnelsViewer ref={tunnelRef} />
       {part === 'network' && (
         <SettingItem label={t('settings.sections.clash.form.fields.portConfig')}>
@@ -158,33 +161,6 @@ const SettingClash = ({ onError, part }: Props) => {
               ;(e.target as HTMLElement).blur()
             }}
           />
-        </SettingItem>
-      )}
-      {part === 'network' && (
-        <SettingItem
-          label={t('settings.sections.clash.form.fields.allowLan')}
-          extra={
-            <TooltipIcon
-              title={t('settings.sections.clash.form.tooltips.networkInterface')}
-              color={'inherit'}
-              onClick={() => {
-                networkRef.current?.open()
-              }}
-            >
-              <StudioIcon name="network" />
-            </TooltipIcon>
-          }
-        >
-          <GuardState
-            value={allowLan ?? false}
-            valueProps="checked"
-            onCatch={onError}
-            onFormat={onSwitchFormat}
-            onChange={(e) => onChangeData({ 'allow-lan': e })}
-            onGuard={(e) => patchClash({ 'allow-lan': e })}
-          >
-            <Switch edge="end" />
-          </GuardState>
         </SettingItem>
       )}
       {part === 'network' && (
@@ -295,42 +271,18 @@ const SettingClash = ({ onError, part }: Props) => {
       )}
       {part === 'core' && (
         <SettingItem
-          label={t('settings.sections.clash.form.fields.external')}
-          extra={
-            <TooltipIcon
-              title={t('settings.sections.externalCors.tooltips.open')}
-              onClick={(e) => {
-                e.stopPropagation()
-                corsRef.current?.open()
-              }}
-            >
-              <StudioIcon name="settings" />
-            </TooltipIcon>
-          }
-          onClick={() => {
-            ctrlRef.current?.open()
-          }}
-        />
-      )}
-      {part === 'core' && (
-        <SettingItem
-          onClick={() => webRef.current?.open()}
-          label={t('settings.sections.clash.form.fields.webUI')}
-        />
-      )}
-      {part === 'core' && (
-        <SettingItem
-          label={t('settings.sections.clash.form.fields.clashCore')}
-          extra={
-            <TooltipIcon
-              title={t('settings.sections.clash.form.fields.clashCore')}
-              onClick={() => coreRef.current?.open()}
-            >
-              <StudioIcon name="settings" />
-            </TooltipIcon>
-          }
+          label={t('settings.sections.clash.form.fields.restartCore')}
+          secondary={t('settings.sections.clash.form.tooltips.restartCore')}
         >
-          <Typography sx={{ py: '7px', pr: 1 }}>{version}</Typography>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            disabled={restarting}
+            onClick={() => void onRestart()}
+          >
+            <OrbitaIcon name="refresh" />
+            {t('shared.actions.restart')}
+          </button>
         </SettingItem>
       )}
     </SettingList>

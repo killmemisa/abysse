@@ -27,7 +27,6 @@ import { SubscriptionDialog } from '@/components/abysse/subscription-dialog'
 import {
   countryPoint,
   declaredCountry,
-  nodeLabel,
 } from '@/components/orbita/countries'
 import { globeLabel } from '@/components/orbita/home/globe-label'
 import {
@@ -41,10 +40,12 @@ import {
   serverTarget,
   useServerCheck,
 } from '@/components/orbita/home/server-check'
+import { revertServer } from '@/components/orbita/home/server-edit'
 import {
   OrbitaServerPicker,
   type ServerRow,
 } from '@/components/orbita/home/server-picker'
+import { ServerSettingsDialog } from '@/components/orbita/home/server-settings'
 import {
   forgetConnectionStart,
   learnConnectionStart,
@@ -63,7 +64,9 @@ import { useGlobeOrigin } from '@/hooks/use-globe-origin'
 import { useExitNetwork, useLocalRefresh } from '@/hooks/use-network-info'
 import { useProfiles } from '@/hooks/use-profiles'
 import { useRegionExits } from '@/hooks/use-region-exits'
+import { useServerAdvanced } from '@/hooks/use-server-advanced'
 import { useServerDescriptions } from '@/hooks/use-server-descriptions'
+import { serverLabel, useServerMarks } from '@/hooks/use-server-marks'
 import { useSystemProxyState } from '@/hooks/use-system-proxy-state'
 import { useSystemState } from '@/hooks/use-system-state'
 import { useTrafficData } from '@/hooks/use-traffic-data'
@@ -113,6 +116,9 @@ export default function AbysseHome() {
   const { proxyView, isProxyViewPending, isProxyViewError } = useProxiesData()
   const { clashConfig } = useClashConfigData()
   const descriptions = useServerDescriptions()
+  const marks = useServerMarks()
+  const advanced = useServerAdvanced()
+  const labelOf = (name: string) => serverLabel(name, language, marks)
   const { refreshProxy, refreshAll } = useAppRefreshers()
   const incident = useLastCoreInterruption()
   const connectedSince = useConnectedSince()
@@ -130,6 +136,11 @@ export default function AbysseHome() {
   const [error, setError] = useState('')
   const [pickerError, setPickerError] = useState('')
   const [info, setInfo] = useState<InfoCard | null>(null)
+  // The server whose settings are open; it stays for the dialog's closing fade.
+  const [settings, setSettings] = useState<{ name: string; label: string } | null>(
+    null,
+  )
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const infoTimerRef = useRef(0)
   const busyRef = useRef(false)
   const [, updateDelays] = useReducer((value: number) => value + 1, 0)
@@ -446,6 +457,48 @@ export default function AbysseHome() {
     }
   }
 
+  // One row of the list: a server, or the servers of a nested group, as the whole check would.
+  const testRow = async (name: string, row: ServerRow) => {
+    const group = groups.find((candidate) => candidate.name === name)
+    if (!proxyView || !group) return
+    // By name: the list may have been rebuilt while the menu was open.
+    const ref = visibleServerMembers(group).find(
+      (candidate) => candidate.name === row.name,
+    )
+    const member = ref ? resolveMember(proxyView, ref) : null
+    if (!member || !isInteractableMember(member)) return
+    setPickerError('')
+    try {
+      delayManager.setProxyView(proxyView)
+      delayManager.setUrl(
+        group.name,
+        group.testUrl ||
+          verge?.default_latency_test ||
+          'http://cp.cloudflare.com/generate_204',
+      )
+      const limit = verge?.default_latency_timeout || 10000
+      if (member.kind === 'node')
+        await delayManager.checkDelay(member, group.name, limit, true)
+      else
+        await delayManager.checkGroupsDelay(
+          [{ group: group.name, members: [member] }],
+          limit,
+        )
+    } catch (err) {
+      reportFrontendError('window', err, 'Home latency check failed')
+      setPickerError(t('home.abysse.delayError'))
+    }
+  }
+  const revert = (row: ServerRow) => {
+    if (!current?.uid) return
+    void revertServer(current.uid, row.name, {
+      done: t('home.abysse.serverSettings.reverted'),
+      busy: t('home.abysse.serverSettings.errors.busy'),
+      rejected: (message) =>
+        t('home.abysse.serverSettings.errors.coreRejected', { message }),
+    })
+  }
+
   const timeout = verge?.abysse_ping
     ? 8000
     : verge?.default_latency_timeout || 10000
@@ -453,12 +506,22 @@ export default function AbysseHome() {
     ? groups.map((group) => ({
         name: group.name,
         current: currentServerName(proxyView, group),
+        currentLabel: labelOf(currentServerName(proxyView, group)),
         selected: group.now || '',
         rows: visibleServerMembers(group).map((ref, index): ServerRow => {
           const member = resolveMember(proxyView, ref)
+          // A provider's node is not the running config's server of that name.
+          const provided =
+            member.kind === 'node' && member.node.source.kind === 'provider'
+          const mark = provided ? undefined : marks?.[ref.name]
           return {
             key: `${group.name}:${index}`,
             name: ref.name,
+            label: serverLabel(ref.name, language, provided ? undefined : marks),
+            labelled: !!mark?.label,
+            edited: !!mark?.edited,
+            group: member.kind === 'group',
+            provided,
             code: declaredCountry(ref.name),
             description: descriptions?.[ref.name],
             protocol: serverProtocol(member),
@@ -479,6 +542,7 @@ export default function AbysseHome() {
   const server = serverName
     ? {
         name: serverName,
+        label: labelOf(serverName),
         code: declaredCountry(serverName),
         delay: serverRow ? measured(serverRow) : null,
         description: descriptions?.[serverName],
@@ -734,13 +798,17 @@ export default function AbysseHome() {
         }
         found={found}
         openedAt={openedAt}
-        deepCheckProfile={
-          verge?.abysse_deep_check ? (current?.uid ?? undefined) : undefined
-        }
+        deepCheckProfile={advanced ? (current?.uid ?? undefined) : undefined}
         cardRef={cardRef}
         onClose={closePicker}
         onSelect={(group, row) => void select(group, row)}
         onTest={() => void test()}
+        onTestRow={(group, row) => void testRow(group, row)}
+        onSettings={(row) => {
+          setSettings({ name: row.name, label: row.labelled ? row.label : '' })
+          setSettingsOpen(true)
+        }}
+        onRevert={revert}
         onHover={(code, row) => {
           setHoverRow(row ?? null)
           globe.setHover(code)
@@ -790,7 +858,7 @@ export default function AbysseHome() {
           >
             <i aria-hidden="true" />
             <span>
-              {server ? nodeLabel(server.name, language) : ''}
+              {server?.label ?? ''}
               {server?.delay != null && (
                 <small>
                   {server.delay} {t('home.abysse.ms')}
@@ -801,7 +869,7 @@ export default function AbysseHome() {
           {info === 'server' && server && (
             <NetworkCard
               id="globe-info-server"
-              title={nodeLabel(server.name, language)}
+              title={server.label}
               note={t('home.abysse.network.serverNote')}
               lookup={exit.data}
               loading={exit.isFetching || (phase === 'on' && !exit.data)}
@@ -821,6 +889,16 @@ export default function AbysseHome() {
           </span>
         </div>
       </div>
+      {settings && current?.uid && (
+        <ServerSettingsDialog
+          key={settings.name}
+          open={settingsOpen}
+          profileUid={current.uid}
+          name={settings.name}
+          label={settings.label || undefined}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
       {subscriptionOpen && (
         <SubscriptionDialog onClose={() => setSubscriptionOpen(false)} />
       )}

@@ -1,9 +1,9 @@
 # Privacy
 
 **Applies to:** Abysse, a fork of Clash Verge Rev 2.5.9 for Windows x64
-and macOS (Apple Silicon), version 1.1.2 of this source tree.
+and macOS (Apple Silicon), version 1.1.3 of this source tree.
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-03
 
 This document describes what the application code does with your data. It was
 written by reading the source, not by capturing network traffic, and it covers
@@ -181,10 +181,10 @@ connected only after this check passes. Other periodic tests of the current
 server happen only if automatic delay detection is turned on (off by default,
 paused while Abysse Ping is on) or, without Abysse Ping, when a profile's
 groups or providers schedule health checks of their own; Abysse Ping turns
-those off. The "Deep check button" setting (off by default) adds a button to
-the server list that, when you press it, downloads 1 MB from
-`https://speed.cloudflare.com/__down?bytes=1048576` through each listed server
-in turn. The sites on the Diagnostics page (Apple, GitHub, Google, YouTube by
+those off. The "Advanced server settings" switch (off by default) adds the deep
+check: when you start it from the server list or from a server's menu, it
+downloads 1 MB from `https://speed.cloudflare.com/__down?bytes=1048576` through
+each listed server in turn, or through that one server. The sites on the Diagnostics page (Apple, GitHub, Google, YouTube by
 default) are tested only when you run them, through the core while the system
 proxy or TUN is on and directly otherwise.
 
@@ -232,8 +232,9 @@ The core's proxy ports (default 17897, plus 17898 and 17899 if you enable the
 SOCKS and HTTP ports) listen only while the system proxy is on, and then only on
 loopback, even with LAN access on. Otherwise they are closed, unless you open
 the local port for programs set up by hand: port 17897 then requires a password
-and also answers your LAN when LAN access is on. The external controller's TCP
-address is off by default (default `127.0.0.1:19097`). The application also
+and also answers your LAN when LAN access is on. The core's TCP external
+controller is never opened: the application reaches the core through a local
+named pipe on Windows and a Unix socket on macOS. The application also
 binds an embedded server on `127.0.0.1` for single-instance control and PAC
 files, and adds local inbounds of the core on `127.0.0.1`, protected by random
 passwords, that only its own requests use (Section 2). The core's DNS settings
@@ -243,9 +244,11 @@ listing a `nameserver` gets `https://1.1.1.1/dns-query` and
 resolvers for names that leave directly; on macOS while TUN is on, `system`
 resolvers are replaced with the network's own DNS servers, or with those two
 when they cannot be read. When you enable the DNS override (off by default) the
-application writes its default resolvers (`8.8.8.8`,
-`https://doh.pub/dns-query`, `https://dns.alidns.com/dns-query`) and a DNS
-listener on `:53` into the core configuration.
+application writes its own DNS settings into the core configuration. By
+default they ask the same two resolvers along the routing rules and the
+system's resolvers for the servers' own addresses and for names that leave
+directly, with no DNS listener. Settings still at the defaults of earlier
+versions (Chinese resolvers and a listener on `:53`) are moved to these once.
 
 ## 3. Data stored on your device
 
@@ -260,6 +263,9 @@ edition, `local.abysse.desktop.dev` for development builds). It contains:
 - `profiles.yaml` and `profiles/`: your subscriptions, including each
   subscription URL (often with a personal token), and the downloaded profile
   files with proxy servers, ports, passwords and identifiers, in plain text.
+  `profiles.yaml` also keeps what you changed on single servers (labels and
+  edited settings, which may include passwords) and a subscription's chosen TLS
+  fingerprint.
 - `config.yaml`: core settings, including the external controller secret. A
   random 64-character secret is generated on first start; an empty value or the
   old built-in `set-your-secret` is replaced.
@@ -339,6 +345,9 @@ archive is what you upload to WebDAV.
 - If the core exits unexpectedly while the application is running without the
   service, the application clears the system proxy and traffic then goes
   directly.
+- Sharing a server, only when you ask, copies its link or YAML, with its
+  password or UUID, to the clipboard, where other programs can read it, or
+  shows the link as a QR code.
 
 ## 7. Attribution
 

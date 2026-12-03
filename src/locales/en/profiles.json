@@ -188,7 +188,10 @@
       "pin": "Pin",
       "unpin": "Unpin",
       "pinNote": "Pinned ones come first in the list",
-      "pinned": "Pinned"
+      "pinned": "Pinned",
+      "fingerprint": "TLS fingerprint…",
+      "fingerprintNote": "One fingerprint for every server of the subscription",
+      "fingerprintChip": "Subscription TLS fingerprint: {{name}}"
     },
     "card": {
       "labels": {
@@ -344,6 +347,25 @@
     },
     "qrViewer": {
       "title": "Subscription QR Code"
+    },
+    "fingerprint": {
+      "title": "TLS fingerprint",
+      "choices": "Fingerprint for every server of the subscription",
+      "subscription": "As in the subscription",
+      "subscriptionHint": "Each server uses the fingerprint the subscription sets.",
+      "firefox": "Firefox",
+      "firefoxHint": "Suits most servers, Reality included.",
+      "safari": "Safari",
+      "compatible": "Compatible",
+      "compatibleHint": "For TLS without Reality: the connection starts with a single packet and no ML-KEM. Helps when connections drop while connecting. Reality servers stay as they are.",
+      "tip": "If servers stop working or slow down after another wave of blocking, try Firefox. Change it no more than once every few minutes.",
+      "resetEdits": "Reset server edits ({{count}})",
+      "resetTitle": "Reset server edits?",
+      "resetText": "Every server of “{{name}}” goes back to the subscription’s settings, and labels go too. Edits: {{count}}.",
+      "resetDone": "Server edits are reset.",
+      "saved": "TLS fingerprint saved.",
+      "coreRejected": "The core did not accept the settings; the previous ones stay in use: {{message}}",
+      "busy": "The core is busy. Try again."
     }
   }
 }

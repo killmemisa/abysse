@@ -76,10 +76,13 @@
   }
 
   /* ---------- the app window in place of the stand's ---------- */
+  /* Clipped, never scrolled: Home's column runs past a low window, and a focused control
+     or menu used to shift the whole window up by that much. */
   .window {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    overflow: clip;
     isolation: isolate;
     background: #040408;
     user-select: none;
@@ -1193,5 +1196,72 @@
 @keyframes ginfo-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* A row of the server list and its own actions button. The button stands beside the
+   option, not inside it: an option holds no controls of its own. */
+.orbita {
+  .srow-line {
+    position: relative;
+  }
+
+  .srow-line > .srow {
+    padding-right: 40px;
+  }
+
+  .srow-more {
+    position: absolute;
+    top: 9px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      background 0.15s,
+      color 0.15s;
+  }
+
+  .srow-more .ic {
+    width: 16px;
+    height: 16px;
+  }
+
+  .srow-more:disabled {
+    visibility: hidden;
+  }
+
+  .srow-line:is(:hover, :focus-within, .has-menu) > .srow-more,
+  .srow-line:has(> .srow:is(.is-selected, .is-focus)) > .srow-more {
+    opacity: 1;
+  }
+
+  .chip-edited {
+    color: var(--accent-hi);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--a18);
+  }
+
+  /* A running check shows its stop: the progress line says it works, the square stays still. */
+  .ping-btn.is-running .ic {
+    animation: none;
+  }
+
+  /* The globe or plus in place of a flag. A 32 px plate around a 16 px glyph keeps whole,
+     even margins at 100, 125, 150 and 175 % scale; at 30 px the plate came to 37.5 px at
+     125 % and rounded to an odd width, the glyph half a pixel off. The plate keeps the
+     30 px footprint, so names stay in line with the flags. */
+  .flag.flag-add:not(.flag-md, .flag-sm, .flag-xs) {
+    width: 32px;
+    height: 32px;
+    margin: -1px;
+  }
+}
+
+@media (hover: none) {
+  .orbita .srow-more {
+    opacity: 1;
   }
 }

@@ -1,7 +1,9 @@
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { StudioIcon } from '@/components/abysse/studio-icon'
+import { DialogRef, TooltipIcon } from '@/components/base'
 import '@/components/orbita/orbita.css'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import { useClash, useClashInfo } from '@/hooks/use-clash'
@@ -13,6 +15,7 @@ import type { TranslationKey } from '@/types/generated/i18n-keys'
 import getSystem from '@/utils/get-system'
 
 import './local-port-panel.css'
+import { NetworkInterfaceViewer } from './mods/network-interface-viewer'
 
 type PortState = 'closed' | 'password' | 'open'
 /** What the panel shows: the saved state, unless the port that should be open does not answer. */
@@ -39,9 +42,11 @@ export function LocalPortPanel() {
   const { t } = useTranslation()
   const { verge, patchVerge } = useVerge()
   const { clashInfo } = useClashInfo()
-  const { clash } = useClash()
+  const { clash, mutateClash, patchClash } = useClash()
   const [busy, setBusy] = useState(false)
+  const [lanBusy, setLanBusy] = useState(false)
   const [shown, setShown] = useState(false)
+  const networkRef = useRef<DialogRef>(null)
 
   const port = verge?.verge_mixed_port ?? clashInfo?.mixed_port ?? 17897
   const systemProxy = verge?.enable_system_proxy === true
@@ -73,6 +78,20 @@ export function LocalPortPanel() {
       showNotice.error(error)
     } finally {
       setBusy(false)
+    }
+  }
+
+  const setLan = async (allow: boolean) => {
+    if (lanBusy) return
+    setLanBusy(true)
+    void mutateClash((old) => old && { ...old, 'allow-lan': allow }, false)
+    try {
+      await patchClash({ 'allow-lan': allow })
+    } catch (error) {
+      void mutateClash()
+      showNotice.error(error)
+    } finally {
+      setLanBusy(false)
     }
   }
 
@@ -176,7 +195,38 @@ export function LocalPortPanel() {
             </span>
           </div>
         )}
+
+        {state === 'password' && (
+          <div className="srow-set">
+            <div className="srow-set-copy">
+              <strong id="local-port-lan-title">
+                {t('settings.localPort.lan.title')}
+              </strong>
+              <small>{t('settings.localPort.lan.hint')}</small>
+            </div>
+            <span className="row-actions">
+              <TooltipIcon
+                title={t('settings.sections.clash.form.tooltips.networkInterface')}
+                onClick={() => networkRef.current?.open()}
+              >
+                <StudioIcon name="network" />
+              </TooltipIcon>
+              <label className="switch">
+                <input
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="local-port-lan-title"
+                  checked={clash?.['allow-lan'] === true}
+                  disabled={lanBusy || busy}
+                  onChange={(event) => void setLan(event.target.checked)}
+                />
+                <span />
+              </label>
+            </span>
+          </div>
+        )}
       </div>
+      <NetworkInterfaceViewer ref={networkRef} />
     </section>
   )
 }

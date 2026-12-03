@@ -13,6 +13,7 @@ import { showNotice } from '@/services/notice-service'
 
 import {
   previewAppearance,
+  SCENE_BRIGHTNESS,
   STYLES,
   styleTone,
   useAppearance,
@@ -40,13 +41,13 @@ const PRESETS = [
 const STYLE_LABELS = {
   standard: 'settings.orbita.look.style.standard',
   monochrome: 'settings.orbita.look.style.monochrome',
-  'monochrome-light': 'settings.orbita.look.style.monochromeLight',
 } as const
 
 type RangeKey =
   | 'abysse_theme_hue'
   | 'abysse_theme_lightness'
   | 'abysse_cosmic_depth'
+  | 'abysse_scene_brightness'
 
 export function AppearanceSettings() {
   const { t } = useTranslation()
@@ -110,7 +111,13 @@ export function AppearanceSettings() {
           onBlur={() => void save()}
         />
         <span className="range-out">
-          {Math.round(value * (key === 'abysse_cosmic_depth' ? 100 : 1))}
+          {Math.round(
+            value *
+              (key === 'abysse_cosmic_depth' ||
+              key === 'abysse_scene_brightness'
+                ? 100
+                : 1),
+          )}
           {key === 'abysse_theme_hue' ? '°' : '%'}
         </span>
       </div>
@@ -124,11 +131,11 @@ export function AppearanceSettings() {
   )
   const hue = appearance.abysse_theme_hue
   const lightness = appearance.abysse_theme_lightness
-  // In monochrome the same colour is a light accent over white: its swatches show that tint.
-  const { mono, light } = styleTone(appearance.abysse_style)
+  // In Dreamcore the same colour is a light accent over white: its swatches show that tint.
+  const { mono } = styleTone(appearance.abysse_style)
   const swatch = (swatchHue: number, swatchLightness: number) =>
     mono
-      ? monoAccentColor(swatchHue, swatchLightness, light)
+      ? monoAccentColor(swatchHue, swatchLightness)
       : themeSwatch(swatchHue, swatchLightness)
   return (
     <>
@@ -147,6 +154,21 @@ export function AppearanceSettings() {
             onChange={(value) => void save({ abysse_style: value })}
           />
         </SettingItem>
+        {mono && (
+          <div className="srow-set is-wide">
+            {copy(
+              t('settings.orbita.look.brightness'),
+              t('settings.orbita.look.brightnessHint'),
+            )}
+            {range(
+              'abysse_scene_brightness',
+              t('settings.orbita.look.brightness'),
+              SCENE_BRIGHTNESS.min,
+              SCENE_BRIGHTNESS.max,
+              0.05,
+            )}
+          </div>
+        )}
         <div className="srow-set is-wide">
               {copy(
                 t(

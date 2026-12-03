@@ -71,19 +71,16 @@ export function themeVars(
 }
 
 /**
- * Monochrome's accent: the theme colour as a light tint over white. The lightness
- * setting runs from a clear accent to a pale one; the light variant takes a pastel.
+ * Dreamcore's accent: the theme colour as a light tint over white. The lightness
+ * setting runs from a clear accent to a pale one.
  */
 export function monoAccent(
   hueValue: number | string | null | undefined,
   lightnessValue: number | string | null | undefined,
-  light: boolean,
 ) {
   const hue = normalizeHue(hueValue, MONO_DEFAULT_HUE)
   const pale = (normalizeThemeLightness(lightnessValue) - 42) / 40
-  return light
-    ? { hue, saturation: 64 - 16 * pale, lightness: 56 + 8 * pale }
-    : { hue, saturation: 100, lightness: 72 + 10 * pale }
+  return { hue, saturation: 100, lightness: 72 + 10 * pale }
 }
 
 /**
@@ -93,57 +90,54 @@ export function monoAccent(
 export function monoAccentColor(
   hueValue: number | string | null | undefined,
   lightnessValue: number | string | null | undefined,
-  light: boolean,
   alpha?: number,
 ) {
-  const tint = monoAccent(hueValue, lightnessValue, light)
+  const tint = monoAccent(hueValue, lightnessValue)
   const hue = tint.hue
-  const saturation = light ? tint.saturation + 8 : tint.saturation
-  const lightness = light ? tint.lightness - 2 : tint.lightness - 6
+  const saturation = tint.saturation
+  const lightness = tint.lightness - 6
   const body = `${hue} ${saturation.toFixed(1)}% ${lightness.toFixed(1)}%`
   return alpha === undefined ? `hsl(${body})` : `hsl(${body} / ${alpha})`
 }
 
-// Monochrome: the main light is cold white on graphite, or graphite on the
-// high-key white of the light variant; the theme colour is its accent. Same keys
-// as themeVars, and the accent's own.
+// Dreamcore: the main light is cold white on graphite; the theme colour is its
+// accent. Same keys as themeVars, and the accent's own.
 export function monochromeVars(
-  light: boolean,
   hueValue?: number | string | null,
   lightnessValue?: number | string | null,
 ) {
   const accent = (alpha?: number) =>
-    monoAccentColor(hueValue, lightnessValue, light, alpha)
+    monoAccentColor(hueValue, lightnessValue, alpha)
   const tone = (lightness: number, alpha?: number) =>
     alpha === undefined
       ? `hsl(222 9% ${lightness}%)`
       : `hsl(222 9% ${lightness}% / ${alpha})`
-  const main = light ? 18 : 94
+  const main = 94
   return {
     '--theme-hue': '222',
     '--theme-sat': '9%',
     '--theme-light': `${main}%`,
-    '--theme-light-deep': `${light ? 10 : 82}%`,
-    '--theme-light-strong': `${light ? 26 : 98}%`,
-    '--theme-light-soft': `${light ? 34 : 99}%`,
-    '--theme-light-glow': `${light ? 30 : 86}%`,
+    '--theme-light-deep': '82%',
+    '--theme-light-strong': '98%',
+    '--theme-light-soft': '99%',
+    '--theme-light-glow': '86%',
     '--accent': tone(main),
-    '--accent-2': tone(light ? 34 : 99),
+    '--accent-2': tone(99),
     '--accent-soft': tone(main, 0.15),
     '--border-violet': tone(main, 0.28),
-    '--accent-glow': tone(light ? 30 : 99, 0.32),
-    '--accent-glow-strong': tone(light ? 30 : 99, 0.58),
-    '--accent-button-a': tone(light ? 26 : 99, 0.96),
-    '--accent-button-b': tone(light ? 12 : 86, 0.92),
-    '--scrollbar-thumb': tone(light ? 40 : 80, 0.5),
-    '--scrollbar-thumb-hover': tone(light ? 30 : 92, 0.7),
+    '--accent-glow': tone(99, 0.32),
+    '--accent-glow-strong': tone(99, 0.58),
+    '--accent-button-a': tone(99, 0.96),
+    '--accent-button-b': tone(86, 0.92),
+    '--scrollbar-thumb': tone(80, 0.5),
+    '--scrollbar-thumb-hover': tone(92, 0.7),
     '--mono-accent': accent(),
-    '--mono-accent-glow': accent(light ? 0.45 : 0.6),
-    '--mono-accent-soft': accent(light ? 0.22 : 0.26),
-    '--mono-accent-faint': accent(light ? 0.1 : 0.12),
+    '--mono-accent-glow': accent(0.6),
+    '--mono-accent-soft': accent(0.26),
+    '--mono-accent-faint': accent(0.12),
     // the ends of the accent's lightness setting
-    '--mono-accent-deep': monoAccentColor(hueValue, 42, light),
-    '--mono-accent-pale': monoAccentColor(hueValue, 82, light),
+    '--mono-accent-deep': monoAccentColor(hueValue, 42),
+    '--mono-accent-pale': monoAccentColor(hueValue, 82),
   }
 }
 

@@ -3,6 +3,7 @@ import i18n from 'i18next'
 import { hostIcon, processIcon } from '@/components/connection/service-icons'
 import { cachedNodeLabel } from '@/components/home/tool-format'
 import { declaredCountry } from '@/components/orbita/countries'
+import { serverLabel, type ServerMarks } from '@/hooks/use-server-marks'
 import type {
   BuiltinModule,
   RouteAction,
@@ -138,11 +139,11 @@ export function moduleInfo(row: RoutingModule, catalog: BuiltinModule[]) {
 }
 
 /**
- * A subscription target as the interface names it: the declared country in
- * the interface language instead of the flag emoji, which Windows draws as letters.
+ * A subscription target as the interface names it: the person's label, else the declared
+ * country in the interface language instead of the flag emoji, which Windows draws as letters.
  */
-export function targetLabel(name: string) {
-  return cachedNodeLabel(name, i18n.resolvedLanguage || 'en')
+export function targetLabel(name: string, marks?: ServerMarks) {
+  return serverLabel(name, i18n.resolvedLanguage || 'en', marks, cachedNodeLabel)
 }
 
 /** The country a node's name declares; groups keep their own icon. */
@@ -231,7 +232,12 @@ export function targetStatus(
   return view.inventory.complete ? 'missing' : 'unavailable'
 }
 
-export function routeInfo(action: RouteAction, status: RouteStatus) {
+/** `marks`: the running subscription's labels, when the card belongs to it. */
+export function routeInfo(
+  action: RouteAction,
+  status: RouteStatus,
+  marks?: ServerMarks,
+) {
   switch (action.kind) {
     case 'subscription':
       return {
@@ -276,7 +282,7 @@ export function routeInfo(action: RouteAction, status: RouteStatus) {
               : kind,
         icon: isGroup ? 'grid' : 'globe',
         code: targetCountry({ name: action.name, kind: action.targetKind }),
-        title: targetLabel(action.name),
+        title: targetLabel(action.name, action.provider ? undefined : marks),
         note:
           status === 'missing'
             ? isGroup

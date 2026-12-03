@@ -21,8 +21,8 @@ notifications:
     'on': TUN mode has been enabled.
     'off': TUN mode has been disabled.
   lightweightModeEntered:
-    title: الوضع الخفيف
-    body: تم الدخول إلى الوضع الخفيف.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: الملفات التعريفية
     body: تمت إعادة تفعيل الملف التعريفي.
@@ -89,7 +89,7 @@ tray:
   systemProxy: وكيل النظام
   tunMode: وضع TUN
   closeAllConnections: إغلاق كل الاتصالات
-  lightweightMode: الوضع الخفيف
+  lightweightMode: Memory Saver
   copyEnv: نسخ متغيرات البيئة
   confDir: دليل الإعدادات
   coreDir: دليل النواة

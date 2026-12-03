@@ -105,14 +105,6 @@ pub async fn restart_core() -> CmdResult {
     result
 }
 
-/// Replaces the managed core binary atomically instead of letting mihomo overwrite itself.
-#[tauri::command]
-#[specta::specta]
-pub async fn upgrade_clash_core(force: bool) -> CmdResult<feat::CoreUpgradeReport> {
-    let _ = force;
-    Err("Use Settings > System to review and install a stable core update".into())
-}
-
 #[tauri::command]
 #[specta::specta]
 pub async fn get_core_update_state() -> CmdResult<feat::CoreUpdateState> {

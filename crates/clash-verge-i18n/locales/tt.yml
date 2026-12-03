@@ -21,8 +21,8 @@ notifications:
     'on': TUN mode has been enabled.
     'off': TUN mode has been disabled.
   lightweightModeEntered:
-    title: Җиңел режим
-    body: Җиңел режимга күчелде.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: Профильләр
     body: Профиль яңадан активлаштырылды.
@@ -89,7 +89,7 @@ tray:
   systemProxy: Системалы прокси
   tunMode: TUN режимы
   closeAllConnections: Барлык тоташуларны ябу
-  lightweightMode: Җиңел режим
+  lightweightMode: Memory Saver
   copyEnv: Мохит үзгәрүчәннәрен күчерү
   confDir: Конфигурация каталогы
   coreDir: Ядро каталогы

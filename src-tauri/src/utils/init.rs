@@ -3,152 +3,16 @@ use crate::{
     constants,
     core::handle,
     logging,
-    process::AsyncHandler,
-    utils::{
-        dirs::{self, PathBufExec as _},
-        help,
-    },
+    utils::{dirs, help},
 };
 use anyhow::{Context as _, Result};
-use chrono::{Local, TimeZone as _};
+#[cfg(target_os = "macos")]
+use chrono::Local;
 use clash_verge_logging::Type;
-#[cfg(any(target_os = "macos", target_os = "windows"))]
-use std::path::Path;
-use std::{path::PathBuf, str::FromStr as _};
+use serde_yaml_ng::{Mapping, Value};
+use std::path::{Path, PathBuf};
 use tauri_plugin_shell::ShellExt as _;
 use tokio::fs;
-use tokio::fs::DirEntry;
-
-#[cfg(target_os = "windows")]
-async fn delete_snapshot_logs(log_dir: &Path) -> Result<()> {
-    let temp_dirs = [
-        log_dir.join("temp"),
-        log_dir.join("service").join("temp"),
-        log_dir.join("sidecar").join("temp"),
-    ];
-
-    for temp_dir in temp_dirs.iter().filter(|d| d.exists()) {
-        let mut entries = fs::read_dir(temp_dir)
-            .await
-            .with_context(|| format!("failed to read log snapshot directory {}", temp_dir.display()))?;
-        while let Some(entry) = entries.next_entry().await.with_context(|| {
-            format!(
-                "failed to read next entry in log snapshot directory {}",
-                temp_dir.display()
-            )
-        })? {
-            let path = entry.path();
-            if path.extension().and_then(|s| s.to_str()) == Some("log") {
-                let _ = path.remove_if_exists().await;
-                logging!(debug, Type::Setup, "delete snapshot log file: {}", path.display());
-            }
-        }
-    }
-
-    Ok(())
-}
-
-// TODO flexi_logger 提供了最大保留天数，或许我们应该用内置删除log文件
-pub async fn delete_log() -> Result<()> {
-    // The new worker uses file timestamps and also runs during long sessions.
-    if clash_verge_logging::protection::enabled() {
-        crate::utils::log_retention::request_cleanup();
-        return Ok(());
-    }
-    let log_dir = dirs::app_logs_dir()?;
-    let service_log_dir = dirs::service_log_dir()?;
-
-    if !log_dir.exists() && !service_log_dir.exists() {
-        return Ok(());
-    }
-
-    #[cfg(target_os = "windows")]
-    if log_dir.exists() {
-        delete_snapshot_logs(&log_dir).await?;
-    }
-
-    let auto_log_clean = {
-        let verge = Config::verge().await;
-        let verge = verge.data_arc();
-        verge.auto_log_clean.unwrap_or(0)
-    };
-
-    let day = match auto_log_clean {
-        1 => 1,
-        2 => 7,
-        3 => 30,
-        4 => 90,
-        _ => return Ok(()),
-    };
-
-    logging!(debug, Type::Setup, "try to delete log files, day: {}", day);
-
-    let parse_time_str = |s: &str| {
-        let sa: Vec<&str> = s.split('-').collect();
-        if sa.len() != 4 {
-            return Err(anyhow::anyhow!("invalid time str"));
-        }
-
-        let year = i32::from_str(sa[0])?;
-        let month = u32::from_str(sa[1])?;
-        let day = u32::from_str(sa[2])?;
-        let time = chrono::NaiveDate::from_ymd_opt(year, month, day)
-            .ok_or_else(|| anyhow::anyhow!("invalid time str"))?
-            .and_hms_opt(0, 0, 0)
-            .ok_or_else(|| anyhow::anyhow!("invalid time str"))?;
-        Ok(time)
-    };
-
-    let process_file = async move |file: DirEntry| -> Result<()> {
-        let file_name = file.file_name();
-        let file_name = file_name.to_str().unwrap_or_default();
-
-        if file_name.ends_with(".log") {
-            let now = Local::now();
-            let created_time = parse_time_str(&file_name[0..file_name.len() - 4])?;
-            let file_time = Local
-                .from_local_datetime(&created_time)
-                .single()
-                .ok_or_else(|| anyhow::anyhow!("invalid local datetime"))?;
-
-            let duration = now.signed_duration_since(file_time);
-            if duration.num_days() > day {
-                let _ = file.path().remove_if_exists().await;
-                logging!(debug, Type::Setup, "delete log file: {}", file_name);
-            }
-        }
-        Ok(())
-    };
-
-    if log_dir.exists() {
-        let mut log_read_dir = fs::read_dir(&log_dir)
-            .await
-            .with_context(|| format!("failed to read log directory {}", log_dir.display()))?;
-        while let Some(entry) = log_read_dir
-            .next_entry()
-            .await
-            .with_context(|| format!("failed to read next entry in log directory {}", log_dir.display()))?
-        {
-            std::mem::drop(process_file(entry).await);
-        }
-    }
-
-    if service_log_dir.exists() {
-        let mut service_log_read_dir = fs::read_dir(&service_log_dir)
-            .await
-            .with_context(|| format!("failed to read service log directory {}", service_log_dir.display()))?;
-        while let Some(entry) = service_log_read_dir.next_entry().await.with_context(|| {
-            format!(
-                "failed to read next entry in service log directory {}",
-                service_log_dir.display()
-            )
-        })? {
-            std::mem::drop(process_file(entry).await);
-        }
-    }
-
-    Ok(())
-}
 
 #[cfg(target_os = "macos")]
 async fn is_logs_dir_writable(log_dir: &Path) -> bool {
@@ -295,100 +159,150 @@ async fn migrate_legacy_macos_logs() -> Result<()> {
     Ok(())
 }
 
-pub(super) async fn init_dns_config() -> Result<()> {
-    use serde_yaml_ng::Value;
+const DNS_CONFIG_HEADER: &str = "# Abysse DNS Config";
 
-    let dns_config = serde_yaml_ng::Mapping::from_iter([
+/// What versions up to 1.1.2 wrote: Clash Verge Rev's preset for China. With the DNS override on,
+/// it sent names to Chinese resolvers and opened a DNS server on port 53 of every interface.
+pub(crate) const EARLIER_DNS_CONFIG: &str = r"dns:
+  enable: true
+  ipv6: false
+  listen: :53
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: fdfe:dcba:9876::1/64
+  fake-ip-filter-mode: blacklist
+  prefer-h3: false
+  respect-rules: false
+  use-hosts: false
+  use-system-hosts: false
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.arpa'
+  - time.*.com
+  - ntp.*.com
+  - time.*.com
+  - +.market.xiaomi.com
+  - localhost.ptlogin2.qq.com
+  - '*.msftncsi.com'
+  - www.msftconnecttest.com
+  default-nameserver:
+  - system
+  - 223.6.6.6
+  - 8.8.8.8
+  - 2400:3200::1
+  - 2001:4860:4860::8888
+  nameserver:
+  - 8.8.8.8
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  fallback: []
+  nameserver-policy: {}
+  proxy-server-nameserver: []
+  direct-nameserver: []
+  direct-nameserver-follow-policy: false
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+    - 240.0.0.0/4
+    - 0.0.0.0/32
+    domain:
+    - +.google.com
+    - +.facebook.com
+    - +.youtube.com
+hosts: {}
+";
+
+/// The DNS page's file until the user changes it: the resolvers Abysse gives a subscription that
+/// brings none, and fake-ip with the ranges TUN sets up. Every field the page edits is present,
+/// because the page fills in a missing one with its own default.
+fn default_dns_config() -> Mapping {
+    use crate::enhance::nameservers::{REMOTE, SYSTEM};
+
+    let list = |entries: &[&str]| Value::Sequence(entries.iter().map(|entry| Value::from(*entry)).collect());
+    let dns = Mapping::from_iter([
         ("enable".into(), Value::Bool(true)),
         // Must match the frontend default used for authoritative `dns.ipv6`.
         ("ipv6".into(), Value::Bool(false)),
-        ("listen".into(), Value::String(":53".into())),
-        ("enhanced-mode".into(), Value::String("fake-ip".into())),
-        ("fake-ip-range".into(), Value::String("198.18.0.1/16".into())),
-        ("fake-ip-range6".into(), Value::String("fdfe:dcba:9876::1/64".into())),
-        ("fake-ip-filter-mode".into(), Value::String("blacklist".into())),
+        // No DNS server for other devices, as for a subscription: TUN answers names inside the core.
+        ("listen".into(), Value::from("")),
+        ("enhanced-mode".into(), Value::from("fake-ip")),
+        ("fake-ip-range".into(), Value::from("198.18.0.1/16")),
+        ("fake-ip-range6".into(), Value::from("2001:2::0/64")),
+        ("fake-ip-filter-mode".into(), Value::from("blacklist")),
         ("prefer-h3".into(), Value::Bool(false)),
-        ("respect-rules".into(), Value::Bool(false)),
+        // The core refuses `respect-rules` without `proxy-server-nameserver`.
+        ("respect-rules".into(), Value::Bool(true)),
         ("use-hosts".into(), Value::Bool(false)),
         ("use-system-hosts".into(), Value::Bool(false)),
         (
             "fake-ip-filter".into(),
-            Value::Sequence(vec![
-                Value::String("*.lan".into()),
-                Value::String("*.local".into()),
-                Value::String("*.arpa".into()),
-                Value::String("time.*.com".into()),
-                Value::String("ntp.*.com".into()),
-                Value::String("time.*.com".into()),
-                Value::String("+.market.xiaomi.com".into()),
-                Value::String("localhost.ptlogin2.qq.com".into()),
-                Value::String("*.msftncsi.com".into()),
-                Value::String("www.msftconnecttest.com".into()),
+            list(&[
+                "*.lan",
+                "*.local",
+                "*.arpa",
+                "time.*.com",
+                "ntp.*.com",
+                "*.msftncsi.com",
+                "www.msftconnecttest.com",
             ]),
         ),
-        (
-            "default-nameserver".into(),
-            Value::Sequence(vec![
-                Value::String("system".into()),
-                Value::String("223.6.6.6".into()),
-                Value::String("8.8.8.8".into()),
-                Value::String("2400:3200::1".into()),
-                Value::String("2001:4860:4860::8888".into()),
-            ]),
-        ),
-        (
-            "nameserver".into(),
-            Value::Sequence(vec![
-                Value::String("8.8.8.8".into()),
-                Value::String("https://doh.pub/dns-query".into()),
-                Value::String("https://dns.alidns.com/dns-query".into()),
-            ]),
-        ),
-        ("fallback".into(), Value::Sequence(vec![])),
-        (
-            "nameserver-policy".into(),
-            Value::Mapping(serde_yaml_ng::Mapping::new()),
-        ),
-        ("proxy-server-nameserver".into(), Value::Sequence(vec![])),
-        ("direct-nameserver".into(), Value::Sequence(vec![])),
+        ("default-nameserver".into(), list(&[SYSTEM])),
+        ("nameserver".into(), list(&REMOTE)),
+        ("fallback".into(), list(&[])),
+        ("nameserver-policy".into(), Value::Mapping(Mapping::new())),
+        ("proxy-server-nameserver".into(), list(&[SYSTEM])),
+        ("direct-nameserver".into(), list(&[SYSTEM])),
         ("direct-nameserver-follow-policy".into(), Value::Bool(false)),
         (
             "fallback-filter".into(),
-            Value::Mapping(serde_yaml_ng::Mapping::from_iter([
-                ("geoip".into(), Value::Bool(true)),
-                ("geoip-code".into(), Value::String("CN".into())),
-                (
-                    "ipcidr".into(),
-                    Value::Sequence(vec![
-                        Value::String("240.0.0.0/4".into()),
-                        Value::String("0.0.0.0/32".into()),
-                    ]),
-                ),
-                (
-                    "domain".into(),
-                    Value::Sequence(vec![
-                        Value::String("+.google.com".into()),
-                        Value::String("+.facebook.com".into()),
-                        Value::String("+.youtube.com".into()),
-                    ]),
-                ),
+            Value::Mapping(Mapping::from_iter([
+                ("geoip".into(), Value::Bool(false)),
+                ("geoip-code".into(), Value::from("")),
+                ("ipcidr".into(), list(&[])),
+                ("domain".into(), list(&[])),
             ])),
         ),
     ]);
+    Mapping::from_iter([
+        ("dns".into(), Value::Mapping(dns)),
+        ("hosts".into(), Value::Mapping(Mapping::new())),
+    ])
+}
 
-    let default_dns_config = serde_yaml_ng::Mapping::from_iter([
-        ("dns".into(), Value::Mapping(dns_config)),
-        ("hosts".into(), Value::Mapping(serde_yaml_ng::Mapping::new())),
-    ]);
+pub(super) async fn init_dns_config() -> Result<()> {
+    ensure_dns_config(&dirs::app_home_dir()?.join(constants::files::DNS_CONFIG)).await
+}
 
-    let app_dir = dirs::app_home_dir()?;
-    let dns_path = app_dir.join(constants::files::DNS_CONFIG);
-
-    if !dns_path.exists() {
-        logging!(info, Type::Setup, "Creating default DNS config file");
-        help::save_yaml(&dns_path, &default_dns_config, Some("# Abysse DNS Config")).await?;
+/// The file with the defaults when `saved` still holds the earlier preset. A file whose values
+/// differ from that preset is the user's.
+pub(crate) fn replace_earlier_dns_config(saved: &str) -> Result<Option<String>> {
+    let earlier: Mapping = serde_yaml_ng::from_str(EARLIER_DNS_CONFIG)?;
+    if !serde_yaml_ng::from_str::<Mapping>(saved).is_ok_and(|saved| saved == earlier) {
+        return Ok(None);
     }
+    default_dns_config_file().map(Some)
+}
 
+fn default_dns_config_file() -> Result<String> {
+    Ok(format!(
+        "{DNS_CONFIG_HEADER}\n\n{}",
+        serde_yaml_ng::to_string(&default_dns_config())?
+    ))
+}
+
+/// Writes the defaults where the file is missing or still holds the earlier preset.
+async fn ensure_dns_config(path: &Path) -> Result<()> {
+    let file = match fs::read_to_string(path).await {
+        Ok(saved) => replace_earlier_dns_config(&saved)?,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Some(default_dns_config_file()?),
+        Err(error) => return Err(error).with_context(|| format!("failed to read {}", path.display())),
+    };
+    if let Some(file) = file {
+        logging!(info, Type::Setup, "Writing the default DNS config");
+        help::save_yaml_str(path, &file).await?;
+    }
     Ok(())
 }
 
@@ -458,13 +372,6 @@ pub async fn init_config() -> Result<()> {
     ensure_directories().await?;
 
     initialize_config_files().await?;
-
-    AsyncHandler::spawn(|| async {
-        if let Err(e) = delete_log().await {
-            logging!(warn, Type::Setup, "Failed to clean old logs: {e:#}");
-        }
-        logging!(debug, Type::Setup, "后台日志清理任务完成");
-    });
 
     Ok(())
 }
@@ -641,6 +548,61 @@ async fn handle_copy(src: &PathBuf, dest: &PathBuf, file: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn the_earlier_dns_preset_gives_way_to_the_defaults_once() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let path = root.path().join(constants::files::DNS_CONFIG);
+        // As versions up to 1.1.2 wrote it, and as the DNS page saves it back unchanged.
+        let earlier: Mapping = serde_yaml_ng::from_str(EARLIER_DNS_CONFIG)?;
+        let mut reordered: Vec<_> = earlier.into_iter().collect();
+        reordered.reverse();
+        let resaved = crate::utils::yaml_emitter::to_mihomo_config_string(&Mapping::from_iter(reordered))?;
+        for file in [format!("{DNS_CONFIG_HEADER}\n\n{EARLIER_DNS_CONFIG}"), resaved] {
+            std::fs::write(&path, file)?;
+            ensure_dns_config(&path).await?;
+            let written = std::fs::read_to_string(&path)?;
+            assert_eq!(serde_yaml_ng::from_str::<Mapping>(&written)?, default_dns_config());
+            for preset in [":53", "223.6.6.6", "doh.pub", "alidns", "xiaomi", "qq.com", "CN"] {
+                assert!(!written.contains(preset), "{preset}");
+            }
+            ensure_dns_config(&path).await?;
+            assert_eq!(std::fs::read_to_string(&path)?, written);
+        }
+
+        let dns = &default_dns_config()["dns"];
+        assert_eq!(
+            dns["nameserver"],
+            Value::from(crate::enhance::nameservers::REMOTE.to_vec())
+        );
+        assert_eq!(dns["respect-rules"], Value::Bool(true));
+        assert!(
+            dns["proxy-server-nameserver"]
+                .as_sequence()
+                .is_some_and(|servers| !servers.is_empty())
+        );
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn a_dns_config_the_user_changed_is_left_alone() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let path = root.path().join(constants::files::DNS_CONFIG);
+        let mut edited: Mapping = serde_yaml_ng::from_str(EARLIER_DNS_CONFIG)?;
+        if let Some(dns) = edited.get_mut("dns").and_then(Value::as_mapping_mut) {
+            dns.insert("nameserver".into(), Value::from(vec!["https://dns.example/dns-query"]));
+        }
+        let file = serde_yaml_ng::to_string(&edited)?;
+        std::fs::write(&path, &file)?;
+        ensure_dns_config(&path).await?;
+        assert_eq!(std::fs::read_to_string(&path)?, file);
+
+        std::fs::remove_file(&path)?;
+        ensure_dns_config(&path).await?;
+        let created: Mapping = serde_yaml_ng::from_str(&std::fs::read_to_string(&path)?)?;
+        assert_eq!(created, default_dns_config());
+        Ok(())
+    }
 
     #[test]
     fn startup_script_never_runs_from_where_the_core_writes() -> Result<()> {

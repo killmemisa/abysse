@@ -21,8 +21,8 @@ notifications:
     'on': TUN mode has been enabled.
     'off': TUN mode has been disabled.
   lightweightModeEntered:
-    title: Lightweight Mode
-    body: Entered lightweight mode.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: Profiles
     body: Profile Reactivated.
@@ -89,7 +89,7 @@ tray:
   systemProxy: System Proxy
   tunMode: TUN Mode
   closeAllConnections: Close All Connections
-  lightweightMode: Lightweight Mode
+  lightweightMode: Memory Saver
   copyEnv: Copy Environment Variables
   confDir: Configuration Directory
   coreDir: Core Directory

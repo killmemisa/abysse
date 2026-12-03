@@ -21,8 +21,8 @@ notifications:
     'on': TUN modu etkinleştirildi.
     'off': TUN modu devre dışı bırakıldı.
   lightweightModeEntered:
-    title: Hafif Mod
-    body: Hafif moda geçildi.
+    title: Memory Saver
+    body: The window is unloaded from memory; the VPN keeps working.
   profilesReactivated:
     title: Profiller
     body: Profil yeniden etkinleştirildi.
@@ -89,7 +89,7 @@ tray:
   systemProxy: Sistem Vekil'i
   tunMode: TUN Modu
   closeAllConnections: Tüm Bağlantıları Kapat
-  lightweightMode: Hafif Mod
+  lightweightMode: Memory Saver
   copyEnv: Ortam Değişkenlerini Kopyala
   confDir: Yapılandırma Dizini
   coreDir: Çekirdek Dizini

@@ -9,6 +9,58 @@ use tempfile::tempdir;
 use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};
 
 #[test]
+fn a_port_password_from_another_installation_is_left_out_and_the_port_closed() -> Result<()> {
+    let foreign = crate::config::encrypt_with_key("\"fixture-password\"", &[7; 32]).expect("synthetic encryption");
+    let archived = format!("abysse_local_port_open: true\nabysse_local_port_password: '{foreign}'\nlanguage: fr\n");
+    // This installation without a key yet, and with a key of its own.
+    for local_key in [None, Some([1u8; 32])] {
+        let destination = tempdir()?;
+        let root = destination.path();
+        if let Some(key) = local_key {
+            fs::write(root.join(".encryption_key"), key)?;
+        }
+        let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+        writer.start_file("verge.yaml", SimpleFileOptions::default())?;
+        writer.write_all(archived.as_bytes())?;
+        extract_backup(&mut ZipArchive::new(writer.finish()?)?, root, None)?;
+        let output: serde_yaml_ng::Value = serde_yaml_ng::from_slice(&fs::read(root.join("verge.yaml"))?)?;
+        assert!(output.get("abysse_local_port_password").is_none());
+        assert_eq!(output["abysse_local_port_open"].as_bool(), Some(false));
+        assert_eq!(output["language"].as_str(), Some("fr"));
+    }
+    Ok(())
+}
+
+#[test]
+fn a_port_password_this_installation_encrypted_is_kept() -> Result<()> {
+    let home = tempdir()?;
+    let key = home.path().join(".encryption_key");
+    fs::write(&key, [7; 32])?;
+    let own = crate::config::encrypt_with_key("\"fixture-password\"", &[7; 32]).expect("synthetic encryption");
+    let mut document: serde_yaml_ng::Mapping = serde_yaml_ng::from_str(&format!(
+        "abysse_local_port_open: true\nabysse_local_port_password: '{own}'\n"
+    ))?;
+    let original = document.clone();
+    assert!(super::drop_unreadable_secrets(&mut document, &key)?.is_empty());
+    assert_eq!(document, original);
+    Ok(())
+}
+
+#[test]
+fn a_backup_holding_the_earlier_dns_preset_restores_the_current_defaults() -> Result<()> {
+    use crate::utils::init::{EARLIER_DNS_CONFIG, replace_earlier_dns_config};
+
+    let destination = tempdir()?;
+    let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+    writer.start_file("dns_config.yaml", SimpleFileOptions::default())?;
+    writer.write_all(EARLIER_DNS_CONFIG.as_bytes())?;
+    extract_backup(&mut ZipArchive::new(writer.finish()?)?, destination.path(), None)?;
+    let restored = fs::read_to_string(destination.path().join("dns_config.yaml"))?;
+    assert_eq!(Some(restored), replace_earlier_dns_config(EARLIER_DNS_CONFIG)?);
+    Ok(())
+}
+
+#[test]
 fn kill_switch_restore_keeps_local_protection_and_leaves_the_owner_marker_private() -> Result<()> {
     for (local_choice, pending, archived_choice) in [(false, false, true), (false, true, true), (true, false, false)] {
         let destination = tempdir()?;

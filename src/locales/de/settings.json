@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Abysse-Erweiterte Einstellungen",
         "tooltips": {
-          "backupInfo": "Unterstützt die Sicherung von Konfigurationsdateien über WebDAV",
-          "openConfDir": "Wenn die Software fehlerhaft funktioniert, !sichern Sie! alle Dateien in diesem Verzeichnis, löschen Sie sie und starten Sie die Software neu.",
-          "liteMode": "GUI-Oberfläche schließen, nur den Kern laufen lassen",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "Protokollverzeichnis",
           "checkUpdates": "Auf Updates prüfen",
           "openDevTools": "Entwicklertools öffnen",
-          "liteModeSettings": "Einstellungen für den Leichtgewichtigen Modus",
           "exit": "Beenden",
           "exportDiagnostics": "Diagnoseinformationen exportieren",
           "vergeVersion": "Abysse-Version",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "Stabile Version",
         "alpha": "Alpha-Version"
-      }
-    },
-    "liteMode": {
-      "title": "Einstellungen für den Leichtgewichtigen Modus",
-      "actions": {
-        "enterNow": "Sofort in den Leichtgewichtigen Modus wechseln"
-      },
-      "toggles": {
-        "autoEnter": "Automatisch in den Leichtgewichtigen Modus wechseln"
-      },
-      "tooltips": {
-        "autoEnter": "Wenn diese Option aktiviert ist, wird der Leichtgewichtige Modus automatisch aktiviert, nachdem das Fenster für eine bestimmte Zeit geschlossen wurde."
-      },
-      "fields": {
-        "delay": "Verzögerung beim automatischen Wechsel in den Leichtgewichtigen Modus"
-      },
-      "messages": {
-        "autoEnterHint": "Nach dem Schließen des Fensters wird der Leichtgewichtige Modus automatisch nach {{n}} Minuten aktiviert."
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "Dashboard öffnen/schließen",
         "toggleSystemProxy": "Systemproxy ein/ausschalten",
         "toggleTunMode": "TUN-Modus ein/ausschalten",
-        "entryLightweightMode": "Leichtgewichtigen Modus betreten",
         "direct": "Direktverbindungs-Modus",
         "reactivateProfiles": "Abonnement erneut aktivieren"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "Wie der Datenverkehr zu Abysse gelangt",
-      "lan": "Lokales Netzwerk, Ports und DNS",
       "window": "Fenster und Tray",
       "core": "Kern",
       "sections": "Bereiche",

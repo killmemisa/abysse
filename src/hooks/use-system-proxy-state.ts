@@ -15,6 +15,7 @@ import {
   revalidateQueries,
   useQuery,
 } from '@/services/query-client'
+import { SYSTEM_PROXY_HOST } from '@/utils/system-proxy'
 
 export const useSystemProxyState = () => {
   const { verge, mutateVerge } = useVerge()
@@ -31,10 +32,10 @@ export const useSystemProxyState = () => {
     queryFn: getEmbeddedServerPort,
   })
 
-  const { proxy_auto_config, proxy_host } = verge ?? {}
+  const { proxy_auto_config } = verge ?? {}
 
   const indicator = (() => {
-    const host = proxy_host || '127.0.0.1'
+    const host = SYSTEM_PROXY_HOST
     if (proxy_auto_config) {
       if (!autoproxy?.enable) return false
       if (!pacPort) return false

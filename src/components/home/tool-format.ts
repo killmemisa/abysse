@@ -3,6 +3,7 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { localeOf, nodeLabel } from '@/components/orbita/countries'
+import { serverLabel, useServerMarks } from '@/hooks/use-server-marks'
 
 /** Settings → Tools, where every tool page leads back to. */
 export const TOOLS_PATH = '/settings?section=tools'
@@ -24,6 +25,7 @@ export function cachedNodeLabel(name: string, language: string) {
 export function useToolText() {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || 'en'
+  const marks = useServerMarks()
   const count = useCallback(
     (name: 'servers' | 'rules', value: number) => {
       const form = new Intl.PluralRules(localeOf(language)).select(value)
@@ -41,8 +43,8 @@ export function useToolText() {
         ? t('shared.routes.direct')
         : name === 'REJECT' || name === 'REJECT-DROP'
           ? t('shared.routes.reject')
-          : cachedNodeLabel(name, language),
-    [language, t],
+          : serverLabel(name, language, marks, cachedNodeLabel),
+    [language, marks, t],
   )
   const updated = useCallback(
     (time?: string | null) =>

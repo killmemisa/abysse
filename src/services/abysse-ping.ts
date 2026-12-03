@@ -42,6 +42,8 @@ export interface PingState {
   completed: number
   total: number
   cooldownUntil: number
+  /** A stopped run still waits for the measurement it had started. */
+  settling: boolean
 }
 
 export class AbyssePingQueue {
@@ -50,7 +52,10 @@ export class AbyssePingQueue {
     completed: 0,
     total: 0,
     cooldownUntil: 0,
+    settling: false,
   }
+  private stopped = false
+  private cooldown = ABYSSE_PING_COOLDOWN
   private listeners = new Set<() => void>()
   getSnapshot = () => this.state
   subscribe = (listener: () => void) => {
@@ -64,25 +69,57 @@ export class AbyssePingQueue {
     this.listeners.forEach((listener) => listener())
   }
   get blocked() {
-    return this.state.running || Date.now() < this.state.cooldownUntil
+    return (
+      this.state.running ||
+      this.state.settling ||
+      Date.now() < this.state.cooldownUntil
+    )
   }
-  /** `measure` resolves to false once the remaining tasks must not run. */
-  async run<T>(tasks: readonly T[], measure: (task: T) => Promise<boolean>) {
+  /**
+   * No further task starts. The measurement already out is left to the core's deadline
+   * and recorded; the wait before the next run counts from now.
+   */
+  stop() {
+    if (!this.state.running) return
+    this.stopped = true
+    this.publish({
+      running: false,
+      settling: true,
+      cooldownUntil: Date.now() + this.cooldown,
+    })
+  }
+  /**
+   * `measure` resolves to false once the remaining tasks must not run. `cooldown` is the
+   * wait after the run: a single server waits as long as the pause between servers.
+   */
+  async run<T>(
+    tasks: readonly T[],
+    measure: (task: T) => Promise<boolean>,
+    cooldown = ABYSSE_PING_COOLDOWN,
+  ) {
     if (!tasks.length || this.blocked) return false
     // Lock synchronously, before the first asynchronous measurement.
+    this.stopped = false
+    this.cooldown = cooldown
     this.publish({ running: true, completed: 0, total: tasks.length })
     try {
       for (let index = 0; index < tasks.length; index += 1) {
         if (index > 0)
           await new Promise((resolve) => setTimeout(resolve, ABYSSE_PING_PAUSE))
+        if (this.stopped) break
         if (!(await measure(tasks[index]))) break
+        if (this.stopped) break
         this.publish({ completed: index + 1 })
       }
     } finally {
       this.publish({
         running: false,
-        cooldownUntil: Date.now() + ABYSSE_PING_COOLDOWN,
+        settling: false,
+        cooldownUntil: this.stopped
+          ? this.state.cooldownUntil
+          : Date.now() + cooldown,
       })
+      this.stopped = false
     }
     return true
   }

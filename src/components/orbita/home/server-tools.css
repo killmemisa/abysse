@@ -1,0 +1,642 @@
+/* The server settings and subscription fingerprint dialogs. MUI draws them outside the
+   page, so nothing here is scoped to .orbita; the sheet itself comes from base-dialog.css
+   and the field grid from profile-dialog.css. */
+
+.orbita-sheet-foot-start {
+  display: flex;
+  margin-right: auto;
+}
+
+/* One height whatever the tab and the notes under the fields: the sheet never moves, the
+   body scrolls. */
+.srv-dialog .MuiDialog-paper {
+  width: 600px;
+  height: min(680px, calc(100% - 64px));
+}
+
+.srv-tabs {
+  margin-bottom: 16px;
+}
+
+.srv-alert {
+  margin: 0 0 16px;
+}
+
+.srv-state {
+  display: grid;
+  height: 100%;
+  min-height: 160px;
+  place-items: center;
+}
+
+.srv-state .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: srv-spin 0.8s linear infinite;
+}
+
+@keyframes srv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-state .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.srv-error {
+  color: var(--bad);
+}
+
+/* The head: the server's flag and the name it shows, the subscription's name under it. */
+.cfg-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cfg-title-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.cfg-title-name,
+.cfg-title-real {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cfg-title-real {
+  margin-top: 1px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.cfg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Flags live in the page's stylesheet, scoped to .orbita; the sheet is drawn outside it. */
+.srv-dialog .flag {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 6%);
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 60%);
+}
+
+.srv-dialog .flag > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.srv-dialog .flag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.srv-dialog .flag.flag-add {
+  display: grid;
+  place-items: center;
+  background: var(--a12);
+  color: var(--accent-hi);
+  box-shadow: none;
+}
+
+.srv-dialog .flag.flag-add::after {
+  content: none;
+}
+
+.srv-dialog .flag.flag-add svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* The settings as grouped rows: a caption in capitals over each group, the group a card of
+   the sheet's glass, its rows parted by hairlines that start where the names start. */
+.cfg {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 6px;
+}
+
+.cfg-caption {
+  margin: 0 0 7px 14px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 640;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cfg-group {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 rgb(255 255 255 / calc(0.05 * var(--spec, 1)));
+}
+
+.cfg-item {
+  position: relative;
+  transition: background 0.15s;
+}
+
+.cfg-item + .cfg-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 14px;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.cfg-item:has(:focus-visible) {
+  background: var(--a08);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 8px 0 14px;
+}
+
+.cfg-label {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  max-width: 50%;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.cfg-label > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cfg-item.is-error .cfg-label {
+  color: var(--bad);
+}
+
+/* A changed row: a small accent dot after its name. */
+.cfg-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--a12);
+}
+
+.cfg-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 6px;
+}
+
+.cfg-value:has(.MuiSwitch-root, .cfg-eye, .cfg-select) {
+  padding-right: 0;
+}
+
+/* Text values stand without frames, flush right like the group's other values. */
+.cfg-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+.cfg-input::placeholder {
+  color: var(--ink-3);
+  opacity: 0.75;
+}
+
+.cfg-input:focus {
+  color: var(--ink);
+  text-overflow: clip;
+}
+
+.cfg-input:disabled {
+  opacity: 0.55;
+}
+
+.cfg-input.is-mono,
+.cfg-area {
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.cfg-input.is-mono:placeholder-shown {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.cfg-input[type="password"] {
+  letter-spacing: 0.12em;
+}
+
+/* WebView2 draws a reveal button of its own in a password field, beside the row's eye. Each
+   selector stands alone: a browser that does not know one drops the whole rule. */
+.cfg-input::-ms-reveal {
+  display: none;
+}
+
+.cfg-input::-ms-clear {
+  display: none;
+}
+
+.cfg-item.is-error .cfg-input {
+  color: var(--bad);
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .cfg-eye.MuiIconButton-root {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  color: var(--ink-3);
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .cfg-eye[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .cfg-eye .ic {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A list: its value and the two chevrons in the accent, no frame. */
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .cfg-select.MuiInputBase-root {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  padding-right: 2px;
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.MuiDialog-root
+  .MuiDialog-container
+  .MuiDialog-paper
+  .cfg-select
+  .MuiSelect-select.MuiInputBase-input {
+  box-sizing: border-box;
+  min-height: 0;
+  height: 40px;
+  padding: 0 22px 0 6px;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  line-height: 40px;
+  text-align: right;
+}
+
+.cfg-select .MuiSelect-select:focus {
+  background: transparent;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiDialog-paper .cfg-select .MuiSelect-icon {
+  top: calc(50% - 9px);
+  right: 4px;
+  color: inherit;
+}
+
+.cfg-updown {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cfg-select.Mui-disabled {
+  opacity: 0.55;
+}
+
+.cfg-fixed {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* Several lines of text: the name above, the text across the group under it. */
+.cfg-item.is-block .cfg-row {
+  min-height: 38px;
+}
+
+.cfg-area {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 28px);
+  min-height: 66px;
+  margin: 0 14px 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  outline: 0;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  color: var(--ink-2);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.cfg-area:focus {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--a40);
+}
+
+.cfg-area::placeholder {
+  color: var(--ink-3);
+  opacity: 0.75;
+}
+
+.cfg-item.is-error .cfg-area {
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+/* Under a row: its problem, warning or note, and the subscription's value with a way back. */
+.cfg-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: -6px;
+  padding: 0 14px 10px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* A switch stands beside its name and what is said under it, in the middle of the row, as in
+   the settings of iOS. */
+.cfg-item.is-aside:has(.cfg-sub) .cfg-row {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.cfg-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cfg-copy .cfg-label {
+  max-width: none;
+}
+
+.cfg-copy .cfg-sub {
+  margin: 0;
+  padding: 0;
+}
+
+.cfg-item.is-aside .cfg-value {
+  flex: none;
+}
+
+.cfg-item.is-block .cfg-sub {
+  margin-top: -4px;
+}
+
+.cfg-error {
+  color: var(--bad);
+}
+
+.cfg-warn {
+  color: var(--warn);
+}
+
+.cfg-revert {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cfg-revert:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cfg-revert:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cfg-revert:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A row that does something: its name in the accent, an icon at its end. */
+.cfg-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cfg-action:hover {
+  background: var(--a08);
+}
+
+.cfg-action:active {
+  background: var(--a12);
+}
+
+.cfg-action[aria-disabled="true"] {
+  background: none;
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.cfg-action .ic {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cfg-action + .cfg-sub {
+  margin-top: -8px;
+}
+
+/* Hints, as footnotes under their group. */
+.cfg-foot {
+  margin: 7px 14px 0;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.cfg-foot + .cfg-foot {
+  margin-top: 4px;
+}
+
+.srv-yaml {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.srv-editor {
+  height: min(400px, calc(100vh - 300px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 9px;
+}
+
+.srv-yaml .srv-error {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.srv-revert-all.MuiButton-root {
+  padding-inline: 10px;
+}
+
+/* The subscription fingerprint: one choice per row, its note under the name. */
+.fp-dialog .MuiDialog-paper {
+  width: 520px;
+}
+
+.fp-choices {
+  gap: 4px;
+}
+
+.fp-choice.MuiFormControlLabel-root {
+  align-items: flex-start;
+  margin: 0;
+  padding: 8px 10px 8px 4px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.fp-choice.is-chosen {
+  background: color-mix(in srgb, var(--mui-palette-primary-main, #c58aff) 10%, transparent);
+}
+
+.fp-choice .MuiRadio-root {
+  margin-top: -3px;
+}
+
+.fp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fp-copy strong {
+  font-weight: 560;
+}
+
+.fp-copy small {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  font-size: 12px;
+}
+
+.fp-tip {
+  margin: 14px 0 0;
+  color: color-mix(in srgb, currentColor 66%, transparent);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.fp-dialog .orbita-profile-error,
+.abysse-profile-confirm-dialog .orbita-profile-error {
+  margin-top: 14px;
+}
+
+.fp-confirm {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}

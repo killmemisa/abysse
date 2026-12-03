@@ -79,9 +79,11 @@ verge_registry! {
     abysse_custom_cursor => NoEffect;
     abysse_simple_mode => NoEffect;
     abysse_style => NoEffect;
+    abysse_scene_brightness => NoEffect;
     abysse_ping => Tun;
     abysse_ping_expected_status => NoEffect;
     abysse_deep_check => NoEffect;
+    abysse_server_advanced => NoEffect;
     abysse_geodata_auto_update => NoEffect;
     abysse_geodata_interval_minutes => NoEffect;
     abysse_log_protection => [LogFile];
@@ -134,7 +136,7 @@ verge_registry! {
     proxy_guard_duration => [SystemProxy];
     proxy_auto_config => [SystemProxy];
     pac_file_content => [SystemProxy];
-    proxy_host => [SystemProxy];
+    proxy_host => NoEffect;
     theme_setting => NoEffect;
     web_ui_list => NoEffect;
     clash_core => NoEffect;
@@ -178,7 +180,7 @@ verge_registry! {
     auto_light_weight_minutes => NoEffect;
     enable_hover_jump_navigator => NoEffect;
     hover_jump_navigator_delay => NoEffect;
-    enable_external_controller => [RestartCore];
+    enable_external_controller => NoEffect;
 }
 
 /// The password port takes over the number the system proxy port holds. On a reload the core
@@ -266,10 +268,7 @@ mod tests {
                 verge_patch(|p| p.use_default_bypass = Some(false)),
                 &[Effect::SystemProxy],
             ),
-            (
-                verge_patch(|p| p.proxy_host = Some("localhost".into())),
-                &[Effect::SystemProxy],
-            ),
+            (verge_patch(|p| p.proxy_host = Some("192.0.2.1".into())), &[]),
             (
                 verge_patch(|p| p.tray_event = Some("show_main_window".into())),
                 &[Effect::TrayClick],

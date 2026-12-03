@@ -176,7 +176,7 @@ export function OrbitaScene({ shot, planet = 'atlas', children }: Props) {
     appearance.abysse_cosmic_enabled,
     appearance.abysse_cosmic_depth,
   ])
-  const { mono, light } = styleTone(appearance.abysse_style)
+  const { mono } = styleTone(appearance.abysse_style)
   useEffect(() => {
     engine?.setAccent(
       mono
@@ -198,7 +198,6 @@ export function OrbitaScene({ shot, planet = 'atlas', children }: Props) {
     const tint = monoAccent(
       appearance.abysse_theme_hue,
       appearance.abysse_theme_lightness,
-      false,
     )
     engine?.setTint(hslToHex(tint.hue, tint.saturation, tint.lightness))
   }, [engine, appearance.abysse_theme_hue, appearance.abysse_theme_lightness])
@@ -206,12 +205,13 @@ export function OrbitaScene({ shot, planet = 'atlas', children }: Props) {
   const tonedRef = useRef<SpaceEngine | null>(null)
   useEffect(() => {
     if (!engine) return
-    engine.setTone(
-      { mono, high: light },
-      { instant: tonedRef.current !== engine },
-    )
+    engine.setTone({ mono }, { instant: tonedRef.current !== engine })
     tonedRef.current = engine
-  }, [engine, mono, light])
+  }, [engine, mono])
+  // Dreamcore's brightness setting dims the scene's light; the standard style keeps it whole.
+  useEffect(() => {
+    engine?.setBrightness(appearance.abysse_scene_brightness)
+  }, [engine, appearance.abysse_scene_brightness])
   useEffect(() => {
     engine?.setStyle(planet)
   }, [engine, planet])

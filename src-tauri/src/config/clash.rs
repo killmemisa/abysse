@@ -14,11 +14,14 @@ use std::{
 /// The default of earlier versions. It is public, so a config that still holds it has no secret.
 const LEGACY_DEFAULT_SECRET: &str = "set-your-secret";
 
-/// Dashboard sites that earlier versions allowed by default, after the app's own origins.
-const LEGACY_DASHBOARD_ORIGINS: [&str; 3] = [
-    "https://yacd.metacubex.one",
-    "https://metacubex.github.io",
-    "https://board.zash.run.place",
+/// The TLS controller listener and the web UI and CORS rules a controller serves. Abysse reaches the
+/// core only through `external-controller-pipe` / `external-controller-unix`, which needs none of them.
+const TCP_CONTROLLER_KEYS: [&str; 5] = [
+    "external-controller-tls",
+    "external-controller-cors",
+    "external-ui",
+    "external-ui-url",
+    "external-ui-name",
 ];
 
 #[derive(Default, Debug, Clone)]
@@ -63,7 +66,6 @@ impl IClashTemp {
         if weak_secret {
             map.insert("secret".into(), Self::generate_secret().into());
         }
-        let legacy_origins = Self::drop_legacy_origins(&mut map);
         let tun_defaults = Self::adopt_tun_defaults(&mut map);
         let forced_tun = Self::force_tun_defaults(&mut map);
 
@@ -74,10 +76,18 @@ impl IClashTemp {
             }
         }
 
-        (
-            Self(Self::guard(map)),
-            weak_secret || legacy_origins || tun_defaults || forced_tun,
-        )
+        (Self(Self::guard(map)), weak_secret || tun_defaults || forced_tun)
+    }
+
+    /// The saved config as the core gets it: no TCP controller, web UI or CORS rules, whatever the
+    /// file or the settings hold.
+    pub fn for_core(&self) -> Mapping {
+        let mut config = self.0.clone();
+        for key in TCP_CONTROLLER_KEYS {
+            config.remove(key);
+        }
+        config.insert("external-controller".into(), "".into());
+        config
     }
 
     /// Moves the saved TUN section to the current stack and DNS mode once per generation, even
@@ -124,34 +134,6 @@ impl IClashTemp {
         false
     }
 
-    /// Removes the dashboard sites of the old default from a saved config. Only that exact list is
-    /// replaced: the settings dialog saves the app's own origins last, so a list the user saved differs.
-    fn drop_legacy_origins(config: &mut Mapping) -> bool {
-        let mut legacy = Self::app_origins();
-        legacy.extend(LEGACY_DASHBOARD_ORIGINS);
-        let legacy = Value::from(legacy);
-        match config
-            .get_mut("external-controller-cors")
-            .and_then(|cors| cors.get_mut("allow-origins"))
-        {
-            Some(origins) if *origins == legacy => {
-                *origins = Self::app_origins().into();
-                true
-            }
-            _ => false,
-        }
-    }
-
-    fn app_origins() -> Vec<&'static str> {
-        vec![
-            "tauri://localhost",
-            "http://tauri.localhost",
-            // Only enable this in dev mode
-            #[cfg(feature = "verge-dev")]
-            "http://localhost:3000",
-        ]
-    }
-
     /// Falls back to the legacy default if the OS random source fails, so that the next load retries.
     fn generate_secret() -> String {
         let mut bytes = [0u8; 32];
@@ -167,7 +149,6 @@ impl IClashTemp {
     pub fn template() -> Self {
         let mut map = Mapping::new();
         let mut tun_config = Mapping::new();
-        let mut cors_map = Mapping::new();
 
         tun_config.insert("enable".into(), false.into());
         #[cfg(target_os = "windows")]
@@ -209,10 +190,7 @@ impl IClashTemp {
         );
         map.insert("tun".into(), tun_config.into());
         map.insert(tun_const::DEFAULTS_KEY.into(), tun_const::DEFAULTS_GENERATION.into());
-        cors_map.insert("allow-private-network".into(), true.into());
-        cors_map.insert("allow-origins".into(), Self::app_origins().into());
         map.insert("secret".into(), Self::generate_secret().into());
-        map.insert("external-controller-cors".into(), cors_map.into());
         map.insert("unified-delay".into(), true.into());
         Self(map)
     }
@@ -536,27 +514,8 @@ mod tests {
         serde_yaml_ng::from_str(yaml).expect("the synthetic config must parse")
     }
 
-    fn with_origins(origins: &[&str]) -> Mapping {
-        let mut cors = Mapping::new();
-        cors.insert("allow-private-network".into(), false.into());
-        cors.insert("allow-origins".into(), origins.to_vec().into());
-        let mut config = saved("secret: my-own-secret");
-        config.insert("external-controller-cors".into(), cors.into());
-        config
-    }
-
     fn secret(config: &IClashTemp) -> String {
         config.get_client_info().secret.unwrap_or_default()
-    }
-
-    fn origins(config: &IClashTemp) -> Vec<String> {
-        config
-            .0
-            .get("external-controller-cors")
-            .and_then(|cors| cors.get("allow-origins"))
-            .and_then(Value::as_sequence)
-            .map(|origins| origins.iter().filter_map(Value::as_str).map(Into::into).collect())
-            .unwrap_or_default()
     }
 
     fn is_generated(secret: &str) -> bool {
@@ -658,54 +617,28 @@ mod tests {
     }
 
     #[test]
-    fn a_new_config_allows_only_the_app_origins() {
-        let allowed = origins(&IClashTemp::template());
+    fn the_core_gets_only_the_local_socket_whatever_the_saved_controller_settings() {
+        let (config, _) = IClashTemp::from_saved(saved(
+            "secret: mine\nexternal-controller: 0.0.0.0:9090\nexternal-controller-tls: 0.0.0.0:9443\n\
+             external-controller-cors: {allow-private-network: true, allow-origins: ['*']}\n\
+             external-ui: ui\nexternal-ui-url: https://ui.example/ui.zip\nexternal-ui-name: ui",
+        ));
+        let core = config.for_core();
+        assert_eq!(core.get("external-controller"), Some(&Value::from("")));
+        for key in TCP_CONTROLLER_KEYS {
+            assert!(!core.contains_key(key), "{key}");
+        }
+        let socket = if cfg!(windows) {
+            "external-controller-pipe"
+        } else {
+            "external-controller-unix"
+        };
         assert!(
-            allowed.iter().any(|origin| origin == "http://tauri.localhost"),
-            "{allowed:?}"
+            core.get(socket)
+                .and_then(Value::as_str)
+                .is_some_and(|path| !path.is_empty())
         );
-        assert!(
-            allowed.iter().all(|origin| !origin.starts_with("https://")),
-            "{allowed:?}"
-        );
-    }
-
-    #[test]
-    fn the_dashboards_of_the_old_default_are_dropped() {
-        let old_default = [
-            "tauri://localhost",
-            "http://tauri.localhost",
-            #[cfg(feature = "verge-dev")]
-            "http://localhost:3000",
-            "https://yacd.metacubex.one",
-            "https://metacubex.github.io",
-            "https://board.zash.run.place",
-        ];
-        let (config, repaired) = IClashTemp::from_saved(with_origins(&old_default));
-        assert_eq!(origins(&config), origins(&IClashTemp::template()));
-        assert!(repaired);
-        assert_eq!(
-            config
-                .0
-                .get("external-controller-cors")
-                .and_then(|cors| cors.get("allow-private-network")),
-            Some(&Value::Bool(false))
-        );
-    }
-
-    #[test]
-    fn origins_saved_by_the_user_are_kept() {
-        // The settings dialog saves the user's entries first and the app's own origins after them.
-        let own = [
-            "https://yacd.metacubex.one",
-            "https://metacubex.github.io",
-            "https://board.zash.run.place",
-            "tauri://localhost",
-            "http://tauri.localhost",
-            "http://localhost:3000",
-        ];
-        let (config, repaired) = IClashTemp::from_saved(with_origins(&own));
-        assert_eq!(origins(&config), own);
-        assert!(!repaired);
+        assert_eq!(core.get(socket), config.0.get(socket));
+        assert!(!IClashTemp::template().0.contains_key("external-controller-cors"));
     }
 }

@@ -1,6 +1,6 @@
 import { memo } from 'react'
 
-import { useToolText } from '@/components/home/tool-format'
+import { cachedNodeLabel, useToolText } from '@/components/home/tool-format'
 import { declaredCountry } from '@/components/orbita/countries'
 import { Flag } from '@/components/orbita/flag'
 import { Ping } from '@/components/orbita/home/home-view'
@@ -30,7 +30,7 @@ export const ProxyNode = memo(function ProxyNode({
   action,
   onPick,
 }: Props) {
-  const { t, route } = useToolText()
+  const { t, route, language } = useToolText()
   // Each server listens to its own result, so a finished check redraws only it.
   const { delayValue, isPreset, timeout, onDelay } = useProxyDelayState(
     member,
@@ -41,7 +41,11 @@ export const ProxyNode = memo(function ProxyNode({
   const locked = action === 'locked' || unresolved
   const code = member.kind === 'node' ? declaredCountry(name) : null
   const state = classifyDelay(delayValue, timeout)
-  const label = route(name)
+  // A provider's node is not the running config's server of that name: no label of its own.
+  const label =
+    member.kind === 'node' && member.node.source.kind === 'provider'
+      ? cachedNodeLabel(name, language)
+      : route(name)
   const hint = locked
     ? t('tools.groups.locked')
     : action === 'pin'

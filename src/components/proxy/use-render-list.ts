@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 
 import { cachedNodeLabel } from '@/components/home/tool-format'
 import { useGroupsDelays } from '@/hooks/use-group-delays'
+import { useServerMarks, type ServerMarks } from '@/hooks/use-server-marks'
 import { useVerge } from '@/hooks/use-verge'
 import { useProxiesData } from '@/providers/app-data-context'
 import type { DelaySnapshot } from '@/services/delay'
@@ -53,6 +54,7 @@ type GroupCache = {
   latencyTimeout: number | undefined
   /// Only a list sorted by latency is rebuilt when this group's results settle.
   delays: DelaySnapshot | undefined
+  marks: ServerMarks | undefined
   rows: GroupRow[]
 }
 
@@ -92,6 +94,7 @@ export const useRenderList = (
   const [headStates, setHeadState] = useHeadStateNew()
   const latencyTimeout = verge?.default_latency_timeout ?? undefined
   const needle = query.trim().toLocaleLowerCase()
+  const marks = useServerMarks()
 
   const groups = useMemo(
     () => (proxyView && mode !== 'direct' ? modeGroups(proxyView, mode) : []),
@@ -116,7 +119,8 @@ export const useRenderList = (
         cached.query === needle &&
         cached.language === language &&
         cached.latencyTimeout === latencyTimeout &&
-        cached.delays === delays
+        cached.delays === delays &&
+        cached.marks === marks
       )
         return cached.rows
 
@@ -127,11 +131,16 @@ export const useRenderList = (
       const matching = needle
         ? all.filter(({ member }) => {
             const name = member.ref.name
+            const label =
+              member.kind === 'node' && member.node.source.kind !== 'provider'
+                ? marks?.[name]?.label
+                : undefined
             return (
               name.toLocaleLowerCase().includes(needle) ||
               cachedNodeLabel(name, language)
                 .toLocaleLowerCase()
-                .includes(needle)
+                .includes(needle) ||
+              !!label?.toLocaleLowerCase().includes(needle)
             )
           })
         : all
@@ -182,6 +191,7 @@ export const useRenderList = (
         language,
         latencyTimeout,
         delays,
+        marks,
         rows: result,
       })
       return result
@@ -193,6 +203,7 @@ export const useRenderList = (
     headStates,
     language,
     latencyTimeout,
+    marks,
     needle,
     proxyView,
   ])

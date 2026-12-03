@@ -589,7 +589,6 @@ uniform sampler2D uSmoke0, uSmoke1, uSmoke2, uCloud0, uCloud1, uCloud2;
 uniform vec2 uSmokeScale;
 uniform float uGuard;     // the cloud buffers see a wider view than the screen, by this factor
 uniform float uMono;
-uniform float uHigh;      // the monochrome light variant: its smoke is drawn far brighter
 uniform float uHazeT;     // the smoke's clock, seconds: it stands still with reduced motion
 out vec4 o;
 // (alpha: how dense the bright smoke is there)
@@ -646,8 +645,7 @@ void main(){
     vec2 on = sunScr / max(length(sunScr), 1e-4) * 8.0 / (uRes * uGuard);
     vec2 g0 = (q0 - 0.5) / uGuard + 0.5 + on, g1 = (q1 - 0.5) / uGuard + 0.5 + on, g2 = (q2 - 0.5) / uGuard + 0.5 + on;
     float ahead = dot(textureLod(uCloud0, g0, 0.0).rgb + textureLod(uCloud1, g1, 0.0).rgb + textureLod(uCloud2, g2, 0.0).rgb, vec3(0.2126, 0.7152, 0.0722));
-    // (measured against the dark variant's brightness: the light variant draws the smoke 2.8 times brighter)
-    float level = light / (1.0 + 1.8 * uHigh);
+    float level = light;
     float crest = smoothstep(0.07, 0.26, level);
     float heart = smoothstep(0.1, 0.36, level);
     float rim = smoothstep(0.04, 0.34, (light - ahead) / (light + 0.04)) * smoothstep(0.02, 0.14, level);
@@ -660,10 +658,9 @@ void main(){
     // silver and pearl on the crests, the smoke's own colour left in its thin shade; then the white
     // of the hearts and of the lit rims
     smoke = mix(smoke, vec3(light) * pearl, 0.8 * crest * uMono);
-    // (the light variant is white already: there the hearts and rims take a small part of this)
     // (in the bright smoke that white takes the pearl's colours, and its knots glow)
     vec3 white = mix(vec3(1.0, 1.0, 1.02), pearl, 0.5 * bright);
-    smoke += white * (1.9 * light * heart + 1.1 * rim * (light + 0.05) + 5.0 * knots) * (1.0 - 0.85 * uHigh) * uMono;
+    smoke += white * (1.9 * light * heart + 1.1 * rim * (light + 0.05) + 5.0 * knots) * uMono;
   }
   col += smoke * breath;
   o = vec4(col, 1.0);
@@ -2153,47 +2150,6 @@ void main(){
   c += (n - 0.5) / 255.0;
   o = vec4(c, 1.0);
 }`;
-  // In the monochrome light variant the glass is drawn in ink as well: a thin graphite line just
-  // outside its edge, and its clear inside a touch darker than the light around it, so the white mist
-  // stands off. Light on light would not show, so the frost on the glass and the butterflies are
-  // drawn in the same pencil, softly. The alpha keeps the coverage, as for the routes.
-  const GLASS_INK_FS = HEADER + CAMERA + LIFE + `
-uniform mat3 uToLocal;
-uniform sampler2D uFrost;
-uniform vec3 uPlanetPx;
-out vec4 o;
-void main(){
-  vec3 d = viewRay(gl_FragCoord.xy);
-  vec3 C = uCamPos;
-  float b = dot(C, d), cc = dot(C, C);
-  float h = sqrt(max(cc - b * b, 0.0));
-  if (b > 0.0){ o = vec4(0.0); return; }
-  float px = uPx * sqrt(max(cc - 1.0, 1e-4));   // one pixel at the limb, in planet radii
-  float e = (h - 1.0) / px;
-  float line = exp(-(e - 1.3) * (e - 1.3) / 0.7) * 0.8;
-  float inside = clamp(0.5 - e, 0.0, 1.0) * 0.1;
-  float ink = max(line, inside);
-  if (h < 1.0){
-    vec3 N = normalize(C + d * (-b - sqrt(max(b * b - cc + 1.0, 0.0))));
-    vec3 Ng = uToLocal * N;
-    float nv = max(dot(N, -d), 0.0);
-    vec2 uv = vec2(atan(-Ng.z, Ng.x) / 6.2831853 + 0.5, 0.5 - asin(clamp(Ng.y, -1.0, 1.0)) / 3.14159265);
-    float frost = textureLod(uFrost, uv, log2(max(163.0 / max(uPlanetPx.z, 1.0), 1.0)) + 0.6 * log2(1.0 / max(nv, 0.15))).r;
-    ink = max(ink, frost * smoothstep(0.55, 0.95, h) * (1.0 - smoothstep(0.985, 1.0, h)) * 0.2);
-    float life = 0.0;
-    for (int i = 0; i < 5; i++){
-      vec4 l = flyLight(C, d, i);
-      life = max(life, max(l.r, max(l.g, l.b)));
-    }
-    // the mist along the lit wall hides them, as it does in the dark variant
-    vec2 sp = gl_FragCoord.xy - uPlanetPx.xy;
-    vec2 sunScr = vec2(dot(uSun, uCamR), dot(uSun, uCamU));
-    float towardSun = dot(sp, sunScr) / max(length(sp) * length(sunScr), 1e-4);
-    float wallMist = smoothstep(0.5, 0.88, h) * (0.45 + 0.55 * smoothstep(-0.5, 0.6, towardSun));
-    ink = max(ink, clamp(life * 1.2, 0.0, 0.34) * (1.0 - 0.8 * wallMist));
-  }
-  o = vec4(0.0, 0.0, 0.0, ink);
-}`;
   // The final pass of the monochrome style. It is a program of its own: any change to the standard
   // one's code lets the shader compiler round its arithmetic differently, by a level in a few pixels.
   const FINAL_MONO_FS = HEADER + `
@@ -2316,7 +2272,7 @@ void main(){
   const REST_MS = 3000;
   // The calls that change the picture: each wakes a sleeping scene. The pointer is not one of them;
   // behind other windows its smoke waits for the window to come forward.
-  const WAKING = ['setStage', 'setHomeInset', 'setMotion', 'setLook', 'setAccent', 'setTint', 'setStyle', 'setTone', 'setShot', 'setOrigin', 'setServers', 'setServer', 'setRoutes', 'setHover', 'setConnection', 'zoomBy', 'focusCountry', 'resetView', 'beginDrag', 'drag', 'endDrag', 'setPaused', 'setSmoke', 'tween', 'addArc', 'removeArc'];
+  const WAKING = ['setStage', 'setHomeInset', 'setMotion', 'setLook', 'setAccent', 'setTint', 'setStyle', 'setTone', 'setBrightness', 'setShot', 'setOrigin', 'setServers', 'setServer', 'setRoutes', 'setHover', 'setConnection', 'zoomBy', 'focusCountry', 'resetView', 'beginDrag', 'drag', 'endDrag', 'setPaused', 'setSmoke', 'tween', 'addArc', 'removeArc'];
   // The monochrome scene's look, as factors on the values its shaders were first tuned to: the
   // clouds' density and glow, the mist along the wall, the pace of the cloud clock, the sky's
   // nebulae, star density and twinkle.
@@ -2388,7 +2344,7 @@ void main(){
     const c = Math.cos(bank.tilt), s = Math.sin(bank.tilt);
     return norm([bank.dir[0] + x * c - y * s, bank.dir[1] + x * s + y * c, bank.dir[2]]);
   }
-  const BRIGHT_GAIN = 0.22, BRIGHT_HIGH = 0.4;
+  const BRIGHT_GAIN = 0.22;
   function readTuning(out) {
     const given = globalThis.__abysseSceneTuning;
     for (const key of TUNING) {
@@ -2473,7 +2429,7 @@ void main(){
       this.homeFitCache = { key: '', dcx: 0, dlr: 0 };
       this.globe = { lat: s(30, 2.6), lon: s(20, 2.6), dLat: 0, dLon: 0, vLat: 0, vLon: 0, dragging: false, lastInput: -10, spin: 2.2, samples: [], mode: '', spinLon: 20, backLat: s(0, 1.5), backLon: s(0, 1.5), homing: false };
       this.styleMix = STYLES.atlas.map((v) => s(v, 3));
-      this.tone = { mono: s(0, 2.2), high: s(0, 2.2) };
+      this.tone = { mono: s(0, 2.2) };
       this.shotName = 'intro';
       this.focus = null;
 
@@ -3146,12 +3102,15 @@ void main(){
       const st = STYLES[name] || STYLES.atlas;
       this.styleMix.forEach((sp, i) => { sp.target = st[i]; });
     }
-    // The monochrome style: white light over graphite (mono), and the high-key haze of its light
-    // variant (high). Both ease over like the planet styles; instant settles them, as at start-up.
-    setTone({ mono = false, high = false } = {}, { instant = false } = {}) {
+    // The monochrome style (Dreamcore): white light over graphite. It eases over like the planet
+    // styles; instant settles it, as at start-up.
+    setTone({ mono = false } = {}, { instant = false } = {}) {
       this.tone.mono.target = mono ? 1 : 0;
-      this.tone.high.target = high ? 1 : 0;
-      if (instant || this.reducedMotion) { this.tone.mono.snap(); this.tone.high.snap(); }
+      if (instant || this.reducedMotion) this.tone.mono.snap();
+    }
+    // Dreamcore's brightness setting, 0.4 to 1: how much of the scene's light reaches the screen.
+    setBrightness(level = 1) {
+      this.brightness = Number.isFinite(level) ? Math.max(0.4, Math.min(1, level)) : 1;
     }
     // The crystal's cloud noise, baked once on the first monochrome frame: the standard style never
     // needs it.
@@ -3607,8 +3566,8 @@ void main(){
       this.mistMat ||= new Float32Array(9);
       return this.frameIn(this.snow ? this.snow.mist.frame : [1, 0, 0, 0, 1, 0, 0, 0, 1], this.mistMat, 0);
     }
-    // The snow's flakes, after the crystal: as light, or in the light variant as ink.
-    drawSnow(cs, mono, high, planetPx, W, H) {
+    // The snow's flakes, after the crystal, as light.
+    drawSnow(cs, mono, planetPx, W, H) {
       this.snow ||= this.makeSnow();
       const gl = this.gl, s = this.snow, N = SNOW_COUNT, d = s.data, turn = s.turn;
       for (let i = 0; i < N; i++) {
@@ -3634,23 +3593,12 @@ void main(){
       this.set('uTint', this.tint);
       this.set('uPlanetPx', planetPx);
       gl.bindVertexArray(s.vao);
-      // light where the style is dark, ink where it is light; while one turns into the other, both
-      if (high < 0.999) {
-        this.set('uInk', 0);
-        this.set('uGain', mono * (1 - high));
-        gl.drawArrays(gl.POINTS, 0, N);
-      }
-      if (high > 0.001) {
-        this.set('uInk', 1);
-        this.set('uGain', mono * high);
-        gl.colorMask(false, false, false, true);
-        gl.drawArrays(gl.POINTS, 0, N);
-        gl.colorMask(true, true, true, true);
-      }
+      this.set('uInk', 0);
+      this.set('uGain', mono);
+      gl.drawArrays(gl.POINTS, 0, N);
     }
-    // The bubbles, after the snow: as light over a bent view of what lies behind them, or in the
-    // light variant as ink.
-    drawBubbles(cs, mono, high, planetPx, W, H) {
+    // The bubbles, after the snow: as light over a bent view of what lies behind them.
+    drawBubbles(cs, mono, planetPx, W, H) {
       this.bubbles ||= this.makeBubbles();
       const gl = this.gl, a = this.bubbles, d = a.data;
       let n = 0;
@@ -3673,22 +3621,12 @@ void main(){
       this.programs.bubble ||= this.program(BUBBLE_VS, BUBBLE_FS);
       const g = a.large, T = this.toWorld, count = LARGE_BUBBLES.length;
       this.behindLarge ||= this.target(LARGE_COPY * count, LARGE_COPY, true);
-      const light = high < 0.999;
-      // light where the style is dark (it takes the picture's place inside the bubble and leaves the
-      // ink's coverage alone), ink where it is light; while one turns into the other, both
+      // as light: it takes the picture's place inside the bubble and leaves the scene's alpha alone
       const draw = (first, many, large) => {
-        if (light) {
-          this.set('uInk', 0);
-          this.set('uGain', mono * (1 - high));
-          gl.colorMask(true, true, true, false);
-          if (large) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, many); else gl.drawArrays(gl.POINTS, first, many);
-        }
-        if (high > 0.001) {
-          this.set('uInk', 1);
-          this.set('uGain', mono * high);
-          gl.colorMask(false, false, false, true);
-          if (large) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, many); else gl.drawArrays(gl.POINTS, first, many);
-        }
+        this.set('uInk', 0);
+        this.set('uGain', mono);
+        gl.colorMask(true, true, true, false);
+        if (large) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, many); else gl.drawArrays(gl.POINTS, first, many);
         gl.colorMask(true, true, true, true);
       };
       const ready = (behind, copies, large) => {
@@ -3750,11 +3688,9 @@ void main(){
       const run = [];
       const flush = () => {
         if (!many) return;
-        if (light) {
-          gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.hdr.fbo);
-          gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.behind.fbo);
-          gl.blitFramebuffer(x0, y0, x1, y1, 0, 0, BEHIND_SIDE, BEHIND_SIDE, gl.COLOR_BUFFER_BIT, gl.LINEAR);
-        }
+        gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.hdr.fbo);
+        gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.behind.fbo);
+        gl.blitFramebuffer(x0, y0, x1, y1, 0, 0, BEHIND_SIDE, BEHIND_SIDE, gl.COLOR_BUFFER_BIT, gl.LINEAR);
         ready(this.behind.tex, 1, 0);
         gl.bindVertexArray(a.vao);
         draw(first, many, false);
@@ -3773,14 +3709,12 @@ void main(){
         flush();
         // a large one: its own copy, taken now, and it alone
         const i = b.k, [bx, by, side] = b.box;
-        if (light) {
-          const sx0 = clamp(bx, 0, W), sx1 = clamp(bx + side, 0, W), sy0 = clamp(by, 0, H), sy1 = clamp(by + side, 0, H);
-          if (sx1 > sx0 && sy1 > sy0) {
-            const k = LARGE_COPY / side;
-            gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.hdr.fbo);
-            gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.behindLarge.fbo);
-            gl.blitFramebuffer(sx0, sy0, sx1, sy1, Math.round(i * LARGE_COPY + (sx0 - bx) * k), Math.round((sy0 - by) * k), Math.round(i * LARGE_COPY + (sx1 - bx) * k), Math.round((sy1 - by) * k), gl.COLOR_BUFFER_BIT, gl.LINEAR);
-          }
+        const sx0 = clamp(bx, 0, W), sx1 = clamp(bx + side, 0, W), sy0 = clamp(by, 0, H), sy1 = clamp(by + side, 0, H);
+        if (sx1 > sx0 && sy1 > sy0) {
+          const k = LARGE_COPY / side;
+          gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.hdr.fbo);
+          gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.behindLarge.fbo);
+          gl.blitFramebuffer(sx0, sy0, sx1, sy1, Math.round(i * LARGE_COPY + (sx0 - bx) * k), Math.round((sy0 - by) * k), Math.round(i * LARGE_COPY + (sx1 - bx) * k), Math.round((sy1 - by) * k), gl.COLOR_BUFFER_BIT, gl.LINEAR);
         }
         ready(this.behindLarge.tex, count, 1);
         gl.bindVertexArray(g.vao);
@@ -4506,7 +4440,7 @@ void main(){
       // the water in the monochrome globe comes to rest first; its last slow turn does not count
       if (this.snow && this.tone.mono.value > 0.001 && (this.snow.storm > 0.06 || this.snow.flow > 0.12 || dot(this.snow.shear, this.snow.shear) > 0.09)) return false;
       const still = (sp, near = 1e-3) => Math.abs(sp.target - sp.value) < near && Math.abs(sp.velocity) < near;
-      const springs = [...Object.values(this.cam), this.lens, this.bgBlend, this.conn.value, this.highlight.sel, this.highlight.hov, this.routes.k, this.overlayAlpha, ...this.styleMix, this.tone.mono, this.tone.high, this.swirl];
+      const springs = [...Object.values(this.cam), this.lens, this.bgBlend, this.conn.value, this.highlight.sel, this.highlight.hov, this.routes.k, this.overlayAlpha, ...this.styleMix, this.tone.mono, this.swirl];
       if (this.homeInset) springs.push(this.homeInset);
       return springs.every((sp) => still(sp)) && still(this.parallax.x, 0.01) && still(this.parallax.y, 0.01);
     }
@@ -4549,7 +4483,6 @@ void main(){
       this.conn.value.step(dt);
       this.styleMix.forEach((sp) => sp.step(dt));
       this.tone.mono.step(dt);
-      this.tone.high.step(dt);
       this.highlight.sel.target = this.server ? 1 : 0;
       this.highlight.hov.target = this.hoverCode ? 1 : 0;
       this.highlight.sel.step(dt); this.highlight.hov.step(dt);
@@ -4593,7 +4526,7 @@ void main(){
       const W = this.canvas.width, H = this.canvas.height;
       const c = this.cam, L = this.look;
       const accent = this.accent;
-      const mono = this.tone.mono.value, high = this.tone.high.value;
+      const mono = this.tone.mono.value;
       const conn = this.conn.value.value;
       const atmoDay = mix3(mix3([0.16, 0.36, 1.0], accent, 0.28 + 0.42 * conn), mix3([0.94, 0.95, 1.0], this.tint, 0.4), mono);
       const atmoTwi = mix3(mix3([0.85, 0.32, 0.55], accent, 0.3), mix3([0.8, 0.8, 0.9], this.tint, 0.55), mono);
@@ -4617,7 +4550,12 @@ void main(){
       // hearts and a second set of stars over the standard one. A look-tuning stand's factors
       // (readTuning) scale them; at mono 0 every factor here is exactly 1.
       const tune = this.tuning;
-      const nebK = lerp(1, (2.8 + 5.0 * high) * tune.nebula, mono);
+      // Dreamcore's brightness setting (setBrightness) dims the light of space with the rest: its
+      // clouds and smoke the most, its stars less. At full brightness, and in the standard style,
+      // each factor is exactly 1.
+      const dim = this.brightness ?? 1;
+      const dimmed = (k) => 1 + (k - 1) * mono;
+      const nebK = lerp(1, 2.8 * tune.nebula, mono) * dimmed(dim);
       // the accent deeper than its tint: the colour of the smoke's veins and edges
       const deepest = Math.max(this.tint[0] ** 2, this.tint[1] ** 2, this.tint[2] ** 2, 1e-3);
       const tintDeep = this.tint.map((v) => v ** 2 / deepest);
@@ -4664,7 +4602,7 @@ void main(){
         this.set('uAtlas', this.cloudTex);
         this.set('uColA', [0.94, 0.95, 0.99]);
         this.set('uColB', mix3([0.52, 0.55, 0.64], tintDeep.map((v) => v * 0.7), 0.7));
-        this.set('uGain', skyGain * L.nebula * nebK * mono * BRIGHT_GAIN * lerp(1, BRIGHT_HIGH, high));
+        this.set('uGain', skyGain * L.nebula * nebK * mono * BRIGHT_GAIN);
         this.set('uTime', this.lifeT * 3);
         this.set('uSun', cs.sun);
         gl.bindVertexArray(this.brightGeo.vao);
@@ -4686,7 +4624,6 @@ void main(){
       camUniforms();
       if (mono > 0.001) {
         this.set('uMono', mono);
-        this.set('uHigh', high);
         this.set('uHazeT', this.lifeT);
       }
       this.set('uLens', cs.lens);
@@ -4721,7 +4658,7 @@ void main(){
       this.set('uTime', this.time);
       this.set('uPx', this.pxScale);
       this.set('uTwinkle', this.reducedMotion ? 0 : L.twinkle * lerp(1, tune.twinkle, mono));
-      const starGain = 0.85 * (0.15 + 0.85 * skyGain) * L.stars;
+      const starGain = 0.85 * (0.15 + 0.85 * skyGain) * L.stars * dimmed(0.5 + 0.5 * dim);
       this.set('uGain', starGain);
       this.set('uSpikeK', 1 + 0.9 * mono);
       gl.bindVertexArray(this.starVao);
@@ -4822,7 +4759,9 @@ void main(){
         this.set('uPx', (2 * cs.tanY) / H);
         this.set('uAtmoGain', atmoGain);
         this.set('uMono', mono);
-        this.set('uHigh', high);
+        // The crystal's terms for the light variant, gone with it, stay in its shader at 0: taking them
+        // out lets the compiler round the dark picture differently, by a level in a few pixels.
+        this.set('uHigh', 0);
         this.set('uSel', [sel[0], sel[1], sel[2], selStrength]);
         this.set('uOrig', [org[0], org[1], org[2], this.origin ? (0.35 + 0.65 * conn) * overlay : 0]);
         this.set('uPlanetPx', [pc.x * ps, H - pc.y * ps, pc.r * ps]);
@@ -4864,40 +4803,18 @@ void main(){
       gl.bindVertexArray(this.dustVao);
       gl.drawArrays(gl.POINTS, 0, this.dustCount);
 
-      // In monochrome the routes and stars below also use the alpha: a soft dark band darkens what
-      // lies behind them, so they stand off white clouds; in the light variant the alpha, reset to 1
-      // here, keeps how much of each pixel they cover, and the final pass inks that over the haze.
-      const alphaUse = mono > 0.001 ? (high > 0.001 ? 2 : 1) : 0;
+      // In Dreamcore the routes and stars below also use the alpha: a soft dark band darkens what
+      // lies behind them, so they stand off white clouds.
+      const alphaUse = mono > 0.001 ? 1 : 0;
       if (alphaUse) {
         gl.colorMask(false, false, false, true);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.colorMask(true, true, true, true);
         gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
       }
-      if (alphaUse === 2 && x1 > x0 && y1 > y0) {
-        this.programs.glassInk ||= this.program(FULLSCREEN_VS, GLASS_INK_FS);
-        this.use(this.programs.glassInk);
-        camUniforms();
-        this.set('uPx', (2 * cs.tanY) / H);
-        const life = this.crystalLife(cs);
-        this.set('uToLocal', this.toLocal);
-        this.set('uSun', cs.sun);
-        this.set('uTint', this.tint);
-        this.set('uFrost', this.frostTex);
-        this.set('uPlanetPx', [pc.x * ps, H - pc.y * ps, pc.r * ps]);
-        this.set('uFly', life.fly);
-        this.set('uFlyK', life.flyK);
-        gl.colorMask(false, false, false, true);
-        gl.enable(gl.SCISSOR_TEST);
-        gl.scissor(x0, y0, x1 - x0, y1 - y0);
-        this.fullscreen();
-        gl.disable(gl.SCISSOR_TEST);
-        gl.colorMask(true, true, true, true);
-      }
-
       if (mono > 0.001 && x1 > x0 && y1 > y0) {
-        this.drawSnow(cs, mono, high, [pc.x * ps, H - pc.y * ps, pc.r * ps], W, H);
-        this.drawBubbles(cs, mono, high, [pc.x * ps, H - pc.y * ps, pc.r * ps], W, H);
+        this.drawSnow(cs, mono, [pc.x * ps, H - pc.y * ps, pc.r * ps], W, H);
+        this.drawBubbles(cs, mono, [pc.x * ps, H - pc.y * ps, pc.r * ps], W, H);
       }
 
       // arcs
@@ -4985,8 +4902,7 @@ void main(){
         this.set('uTint', this.tint);
         this.set('uLifeT', this.lifeT);
         this.set('uColumn', this.homeInset ? ((this.stage.left + this.homeInset.value) / this.cssW) * 2 - 1 : -2);
-        // (in the light variant light on light hardly shows: there they are stronger)
-        this.set('uKind', [36 * ps, 160 * ps, 0.34 * (1 + 2.2 * high) * mono * skyGain]);
+        this.set('uKind', [36 * ps, 160 * ps, 0.34 * mono * skyGain * dimmed(dim)]);
         gl.colorMask(true, true, true, false);
         gl.bindVertexArray(this.lightVao);
         gl.drawArrays(gl.POINTS, 0, 15);
@@ -5031,9 +4947,12 @@ void main(){
       this.set('uHdr', this.hdr.tex);
       this.set('uBloom', this.bloom[0].tex);
       this.set('uRes', [W, H]);
-      this.set('uBloomK', 0.35 + 0.27 * mono);
+      // The brightness setting dims the glow and the glint the most and the picture itself less, so
+      // the planet, its clouds and the stars stay clear (dim and dimmed are set with the sky above).
+      this.set('uBloomK', (0.35 + 0.27 * mono) * dimmed(dim));
       this.set('uMono', mono);
-      this.set('uHighKey', high);
+      // (the light variant's high-key pass stays in the final shader at 0, as the crystal's terms do)
+      this.set('uHighKey', 0);
       if (mono > 0.001) {
         this.set('uGlow', this.bloom[2].tex);
         // The sun's glint on the glass, where the lens flare starts: the point of the ball whose
@@ -5044,10 +4963,10 @@ void main(){
         const depth = dot(rel, cs.F);
         const gx = dot(rel, cs.R) / (depth * cs.tanX), gy = dot(rel, cs.U) / (depth * cs.tanY);
         const seen = smoothstep(0.2, 0.55, dot(glint, eye)) * (1 - smoothstep(0.9, 1.15, Math.max(Math.abs(gx), Math.abs(gy))));
-        this.set('uFlare', [0.5 + 0.5 * gx, 0.5 + 0.5 * gy, seen * c.sky.value, W / H]);
+        this.set('uFlare', [0.5 + 0.5 * gx, 0.5 + 0.5 * gy, seen * c.sky.value * dimmed(dim * dim), W / H]);
         this.set('uTint', this.tint);
       }
-      this.set('uExposure', c.exposure.value);
+      this.set('uExposure', c.exposure.value * dimmed(Math.sqrt(dim)));
       this.set('uTime', this.time);
       this.fullscreen();
     }

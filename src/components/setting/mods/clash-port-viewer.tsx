@@ -38,16 +38,20 @@ const LISTENERS: {
   key: ListenerKey
   label: TranslationKey
   visible: boolean
+  // Only the system proxy opens these; otherwise the core keeps them closed.
+  systemProxy?: boolean
 }[] = [
   {
     key: 'socks',
     label: 'settings.modals.clashPort.fields.socks',
     visible: true,
+    systemProxy: true,
   },
   {
     key: 'http',
     label: 'settings.modals.clashPort.fields.http',
     visible: true,
+    systemProxy: true,
   },
   {
     key: 'redir',
@@ -157,6 +161,10 @@ export const ClashPortViewer = forwardRef<ClashPortViewerRef>((_, ref) => {
   const configuredMixedPort =
     verge?.verge_mixed_port ?? clashInfo?.mixed_port ?? 17897
   const displayedMixedPort = useDisplayedMixedPort()
+  const systemProxy = verge?.enable_system_proxy === true
+  const shown = LISTENERS.filter(
+    (listener) => listener.visible && (systemProxy || !listener.systemProxy),
+  )
   const [open, setOpen] = useState(false)
   const [ports, setPorts] = useState(() =>
     readPortSettings(verge, configuredMixedPort),
@@ -215,7 +223,10 @@ export const ClashPortViewer = forwardRef<ClashPortViewerRef>((_, ref) => {
     // 端口冲突检测
     const enabledPorts = [
       ports.mixedPort,
-      ...listeners.filter(({ enabled }) => enabled).map(({ port }) => port),
+      ...shown
+        .map(({ key }) => ports[key])
+        .filter(({ enabled }) => enabled)
+        .map(({ port }) => port),
     ]
     if (new Set(enabledPorts).size !== enabledPorts.length) {
       showNotice.error('settings.modals.clashPort.messages.duplicatePort')
@@ -261,7 +272,7 @@ export const ClashPortViewer = forwardRef<ClashPortViewerRef>((_, ref) => {
             setPorts((prev) => ({ ...prev, mixedPort }))
           }
         />
-        {LISTENERS.filter(({ visible }) => visible).map(({ key, label }) => (
+        {shown.map(({ key, label }) => (
           <PortRow
             key={key}
             label={t(label)}

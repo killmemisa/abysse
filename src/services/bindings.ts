@@ -83,9 +83,6 @@ export const commands = {
   /**  Returns only when the update was not installed. */
   installAppUpdate: () => __TAURI_INVOKE<AppUpdateState>('install_app_update'),
   restartCore: () => __TAURI_INVOKE<null>('restart_core'),
-  /**  Replaces the managed core binary atomically instead of letting mihomo overwrite itself. */
-  upgradeClashCore: (force: boolean) =>
-    __TAURI_INVOKE<CoreUpgradeReport>('upgrade_clash_core', { force }),
   /**  Returns one coherent core/service snapshot instead of independently refreshed state. */
   getRuntimeState: () => __TAURI_INVOKE<RunStateView>('get_runtime_state'),
   /**  When the connection came up (RFC 3339), while it is up: Home counts its session timer from it. */
@@ -166,6 +163,51 @@ export const commands = {
   getRuntimeLogs: () => __TAURI_INVOKE<RuntimeLogs>('get_runtime_logs'),
   getServerDescriptions: () =>
     __TAURI_INVOKE<{ [key in string]: string }>('get_server_descriptions'),
+  /**  The names shown in place of server names, and the servers with edits, in the running config. */
+  getServerMarks: () =>
+    __TAURI_INVOKE<{ [key in string]: ServerMark }>('get_server_marks'),
+  /**  One server of the running subscription, for its settings. */
+  getServerSettings: (profileUid: string, name: string) =>
+    __TAURI_INVOKE<ServerSettings_Serialize>('get_server_settings', {
+      profileUid,
+      name,
+    }),
+  /**  Keeps the person's edit of one server of the running subscription; none drops it. */
+  setServerEdit: (
+    profileUid: string,
+    name: string,
+    edit: {
+      /**  Shown in place of the name. */
+      label?: string | null
+      /**  Top-level keys of the server that replace the subscription's; null removes the key. */
+      fields?: { [key in string]: JsonValue }
+    } | null,
+  ) =>
+    __TAURI_INVOKE<ValidationOutcome>('set_server_edit', {
+      profileUid,
+      name,
+      edit,
+    }),
+  /**  One TLS fingerprint for every node of a subscription; none leaves each node the subscription's. */
+  setProfileFingerprint: (
+    profileUid: string,
+    fingerprint:
+      | 'firefox'
+      | 'safari'
+      /**
+       *  TLS nodes without Reality open with a single packet and no ML-KEM key share
+       *  (`firefox120`). Reality nodes keep theirs: current Reality servers require that key share.
+       */
+      | 'compatible'
+      | null,
+  ) =>
+    __TAURI_INVOKE<ValidationOutcome>('set_profile_fingerprint', {
+      profileUid,
+      fingerprint,
+    }),
+  /**  Drops every server edit of a subscription, including those of servers it no longer has. */
+  resetServerEdits: (profileUid: string) =>
+    __TAURI_INVOKE<ValidationOutcome>('reset_server_edits', { profileUid }),
   getRuntimeProxyChainConfig: (proxyChainExitNode: string) =>
     __TAURI_INVOKE<string>('get_runtime_proxy_chain_config', {
       proxyChainExitNode,
@@ -685,6 +727,10 @@ export type IVerge_Deserialize = {
   proxy_guard_duration?: number | null
   proxy_auto_config?: boolean | null
   pac_file_content?: string | null
+  /**
+   *  Not read: the system proxy and the copied terminal proxy name 127.0.0.1, the only address
+   *  the core listens on for them.
+   */
   proxy_host?: string | null
   theme_setting?: IVergeTheme | null
   abysse_theme_hue?: number | null
@@ -697,8 +743,16 @@ export type IVerge_Deserialize = {
    *  starts with it on (the template); a settings file from before it has none, read as off.
    */
   abysse_simple_mode?: boolean | null
-  /**  The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`. */
+  /**
+   *  The interface style: `standard` (also when unset) or `monochrome`, shown as Dreamcore. The
+   *  `monochrome-light` of earlier versions reads as `monochrome`.
+   */
   abysse_style?: string | null
+  /**
+   *  How bright the light of the Dreamcore scene is, from 0.4 to 1 (also when unset). The
+   *  interface itself is not dimmed.
+   */
+  abysse_scene_brightness?: number | null
   /**
    *  ISO 3166-1 alpha-2 country the globe draws the user in, or `auto` (also when unset) for the
    *  place of the user's own address.
@@ -724,8 +778,16 @@ export type IVerge_Deserialize = {
   abysse_update_check?: boolean | null
   abysse_ping?: boolean | null
   abysse_ping_expected_status?: number | null
-  /**  The server list offers the deep check of a node. */
+  /**
+   *  The server list offers the deep check of a node. Read only while
+   *  `abysse_server_advanced` was never set, which took its place.
+   */
   abysse_deep_check?: boolean | null
+  /**
+   *  Shows the advanced server tools: the deep check, the TLS fingerprint of a subscription and
+   *  the settings of single servers. Hiding them leaves what they set in effect.
+   */
+  abysse_server_advanced?: boolean | null
   abysse_geodata_auto_update?: boolean | null
   abysse_geodata_interval_minutes?: number | null
   abysse_log_protection?: boolean | null
@@ -749,7 +811,7 @@ export type IVerge_Deserialize = {
   enable_builtin_enhanced?: boolean | null
   proxy_layout_column?: number | null
   test_list?: IVergeTestItem[] | null
-  /**  0: 不清理; 1: 1天；2: 7天; 3: 30天; 4: 90天 */
+  /**  Not read: logs are bounded by size and count. Kept for settings files that still hold it. */
   auto_log_clean?: number | null
   enable_auto_backup_schedule?: boolean | null
   /**  Automatic backup interval in hours */
@@ -788,6 +850,7 @@ export type IVerge_Deserialize = {
   enable_hover_jump_navigator?: boolean | null
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay?: number | null
+  /**  Not read: the core never opens its TCP controller; Abysse talks to it over the local socket. */
   enable_external_controller?: boolean | null
   tray_icon?: string | null
   verge_redir_port?: number | null
@@ -850,6 +913,10 @@ export type IVerge_Serialize = {
   proxy_guard_duration: number | null
   proxy_auto_config: boolean | null
   pac_file_content: string | null
+  /**
+   *  Not read: the system proxy and the copied terminal proxy name 127.0.0.1, the only address
+   *  the core listens on for them.
+   */
   proxy_host: string | null
   theme_setting: IVergeTheme | null
   abysse_theme_hue: number | null
@@ -862,8 +929,16 @@ export type IVerge_Serialize = {
    *  starts with it on (the template); a settings file from before it has none, read as off.
    */
   abysse_simple_mode: boolean | null
-  /**  The interface style: `standard` (also when unset), `monochrome` or `monochrome-light`. */
+  /**
+   *  The interface style: `standard` (also when unset) or `monochrome`, shown as Dreamcore. The
+   *  `monochrome-light` of earlier versions reads as `monochrome`.
+   */
   abysse_style: string | null
+  /**
+   *  How bright the light of the Dreamcore scene is, from 0.4 to 1 (also when unset). The
+   *  interface itself is not dimmed.
+   */
+  abysse_scene_brightness: number | null
   /**
    *  ISO 3166-1 alpha-2 country the globe draws the user in, or `auto` (also when unset) for the
    *  place of the user's own address.
@@ -889,8 +964,16 @@ export type IVerge_Serialize = {
   abysse_update_check: boolean | null
   abysse_ping: boolean | null
   abysse_ping_expected_status: number | null
-  /**  The server list offers the deep check of a node. */
+  /**
+   *  The server list offers the deep check of a node. Read only while
+   *  `abysse_server_advanced` was never set, which took its place.
+   */
   abysse_deep_check: boolean | null
+  /**
+   *  Shows the advanced server tools: the deep check, the TLS fingerprint of a subscription and
+   *  the settings of single servers. Hiding them leaves what they set in effect.
+   */
+  abysse_server_advanced: boolean | null
   abysse_geodata_auto_update: boolean | null
   abysse_geodata_interval_minutes: number | null
   abysse_log_protection: boolean | null
@@ -914,7 +997,7 @@ export type IVerge_Serialize = {
   enable_builtin_enhanced: boolean | null
   proxy_layout_column: number | null
   test_list: IVergeTestItem[] | null
-  /**  0: 不清理; 1: 1天；2: 7天; 3: 30天; 4: 90天 */
+  /**  Not read: logs are bounded by size and count. Kept for settings files that still hold it. */
   auto_log_clean: number | null
   enable_auto_backup_schedule: boolean | null
   /**  Automatic backup interval in hours */
@@ -953,6 +1036,7 @@ export type IVerge_Serialize = {
   enable_hover_jump_navigator: boolean | null
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay: number | null
+  /**  Not read: the core never opens its TCP controller; Abysse talks to it over the local socket. */
   enable_external_controller: boolean | null
   tray_icon?: string | null
   verge_redir_port?: number | null
@@ -1065,6 +1149,8 @@ export type LookupFailure =
   | 'busy'
   /**  No lookup service answered. */
   | 'noAnswer'
+  /**  The person stopped the check. */
+  | 'cancelled'
 
 /**  Where an active module's lines stand: before `rules[before]`, or after all when it equals the length. */
 export type ModulePlacement = {
@@ -1199,6 +1285,10 @@ export type PrfItem_Deserialize = {
   home?: string | null
   /**  What the provider sent with the last update: Abysse settings, an announcement, a support link. */
   provider?: ProviderOffer_Deserialize | null
+  /**  One TLS fingerprint for every node of the subscription, as the person chose it. */
+  fingerprint?: ProfileFingerprint | null
+  /**  The person's edits of single servers, by the subscription's server name. */
+  servers?: { [key in string]: ServerEdit_Deserialize } | null
 }
 
 export type PrfItem_Serialize = {
@@ -1220,6 +1310,10 @@ export type PrfItem_Serialize = {
   home?: string | null
   /**  What the provider sent with the last update: Abysse settings, an announcement, a support link. */
   provider?: ProviderOffer_Serialize | null
+  /**  One TLS fingerprint for every node of the subscription, as the person chose it. */
+  fingerprint?: ProfileFingerprint | null
+  /**  The person's edits of single servers, by the subscription's server name. */
+  servers?: { [key in string]: ServerEdit_Serialize } | null
 }
 
 export type PrfOption = PrfOption_Serialize | PrfOption_Deserialize
@@ -1298,6 +1392,16 @@ export type ProfileDnsSettings_Serialize = {
   enabled: boolean
   confirmation?: string | null
 }
+
+/**  One fingerprint for every node of a subscription; absent, each node keeps the subscription's. */
+export type ProfileFingerprint =
+  | 'firefox'
+  | 'safari'
+  /**
+   *  TLS nodes without Reality open with a single packet and no ML-KEM key share
+   *  (`firefox120`). Reality nodes keep theirs: current Reality servers require that key share.
+   */
+  | 'compatible'
 
 export type ProfilePatch = ProfilePatch_Serialize | ProfilePatch_Deserialize
 
@@ -1789,6 +1893,65 @@ export type ServerCheck =
    *  refused the credentials, such as a Reality key.
    */
   | { status: 'failed'; rejected: boolean }
+
+/**
+ *  A change to one server. The core keeps the subscription's name, so the groups, rules, module
+ *  routes and remembered choices that name the server stay valid.
+ */
+export type ServerEdit = ServerEdit_Serialize | ServerEdit_Deserialize
+
+/**
+ *  A change to one server. The core keeps the subscription's name, so the groups, rules, module
+ *  routes and remembered choices that name the server stay valid.
+ */
+export type ServerEdit_Deserialize = {
+  /**  Shown in place of the name. */
+  label?: string | null
+  /**  Top-level keys of the server that replace the subscription's; null removes the key. */
+  fields?: { [key in string]: JsonValue }
+}
+
+/**
+ *  A change to one server. The core keeps the subscription's name, so the groups, rules, module
+ *  routes and remembered choices that name the server stay valid.
+ */
+export type ServerEdit_Serialize = {
+  /**  Shown in place of the name. */
+  label?: string | null
+  /**  Top-level keys of the server that replace the subscription's; null removes the key. */
+  fields?: { [key in string]: JsonValue }
+}
+
+export type ServerMark = {
+  /**  Shown in place of the name. */
+  label: string | null
+  /**  Some keys of the server differ from the subscription's. */
+  edited: boolean
+}
+
+export type ServerSettings =
+  | ServerSettings_Serialize
+  | ServerSettings_Deserialize
+
+export type ServerSettings_Deserialize = {
+  /**  The server as the core runs it. */
+  current: { [key in string]: JsonValue }
+  /**  The server as the subscription gives it, before the person's choices and Abysse's fixes. */
+  base: { [key in string]: JsonValue }
+  edit: ServerEdit_Deserialize | null
+  /**  The fingerprint chosen for the whole subscription. */
+  fingerprint: ProfileFingerprint | null
+}
+
+export type ServerSettings_Serialize = {
+  /**  The server as the core runs it. */
+  current: { [key in string]: JsonValue }
+  /**  The server as the subscription gives it, before the person's choices and Abysse's fixes. */
+  base: { [key in string]: JsonValue }
+  edit: ServerEdit_Serialize | null
+  /**  The fingerprint chosen for the whole subscription. */
+  fingerprint: ProfileFingerprint | null
+}
 
 /**  Why the Service was unavailable when the core fell back to Sidecar. */
 export type ServiceFallbackNotice =

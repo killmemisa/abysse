@@ -317,21 +317,66 @@ fn saved_local_settings(destination: &Path) -> Result<LocalRestoreSettings, Erro
     serde_yaml_ng::from_value(serde_yaml_ng::Value::Mapping(document)).context("Cannot read the local restore settings")
 }
 
-fn prepare_restored_verge(path: &Path, local: &LocalRestoreSettings, keep_tun: bool) -> Result<(), Error> {
+/// The settings `verge.yaml` keeps encrypted with the key of the installation that wrote them. The
+/// key never goes into a backup, which may leave the machine over WebDAV.
+const ENCRYPTED_SETTINGS: [&str; 4] = [LOCAL_PORT_PASSWORD, "webdav_url", "webdav_username", "webdav_password"];
+const LOCAL_PORT_PASSWORD: &str = "abysse_local_port_password";
+
+/// Removes the encrypted settings the key at `key_path` cannot open, and reports their names.
+fn drop_unreadable_secrets(document: &mut serde_yaml_ng::Mapping, key_path: &Path) -> Result<Vec<&'static str>, Error> {
+    let mut dropped = Vec::new();
+    for name in ENCRYPTED_SETTINGS {
+        let Some(serde_yaml_ng::Value::String(encrypted)) = document.get(name) else {
+            continue;
+        };
+        if !encrypted.is_empty() && !crate::config::opens_with(encrypted, key_path)? {
+            document.remove(name);
+            dropped.push(name);
+        }
+    }
+    // Without its password the port stays closed; opening it again makes a new one.
+    if dropped.contains(&LOCAL_PORT_PASSWORD) {
+        document.insert("abysse_local_port_open".into(), false.into());
+    }
+    Ok(dropped)
+}
+
+fn prepare_restored_verge(
+    path: &Path,
+    local: &LocalRestoreSettings,
+    keep_tun: bool,
+    key_path: &Path,
+) -> Result<(), Error> {
     const INVALID: &str = "Invalid settings in verge.yaml";
     let bytes = std::fs::read(path)?;
     let yaml = std::str::from_utf8(&bytes).map_err(|_| Error::msg(INVALID))?;
-    let settings = parse_encrypted_yaml::<IVerge>(yaml).map_err(|_| Error::msg(INVALID))?;
+    // Edit the on-disk representation so existing credential ciphertext and unknown settings survive.
+    let mut document: serde_yaml_ng::Mapping = serde_yaml_ng::from_str(yaml).map_err(|_| Error::msg(INVALID))?;
+    let dropped = drop_unreadable_secrets(&mut document, key_path)?;
+    let settings =
+        parse_encrypted_yaml::<IVerge>(&serde_yaml_ng::to_string(&document)?).map_err(|_| Error::msg(INVALID))?;
     let selected = local.startup_script.as_deref();
-    if settings.startup_script.as_deref() == selected
+    if dropped.is_empty()
+        && settings.startup_script.as_deref() == selected
         && settings.abysse_kill_switch == local.abysse_kill_switch
         && (!keep_tun || settings.enable_tun_mode == local.enable_tun_mode)
     {
         return Ok(());
     }
+    if !dropped.is_empty() {
+        let port = if dropped.contains(&LOCAL_PORT_PASSWORD) {
+            "; the local port is closed"
+        } else {
+            ""
+        };
+        logging!(
+            warn,
+            Type::Backup,
+            "Restoring without {}, encrypted with another installation's key{port}",
+            dropped.join(", ")
+        );
+    }
 
-    // Edit the on-disk representation so existing credential ciphertext and unknown settings survive.
-    let mut document: serde_yaml_ng::Mapping = serde_yaml_ng::from_str(yaml).map_err(|_| Error::msg(INVALID))?;
     let key = serde_yaml_ng::Value::from("startup_script");
     if let Some(script) = selected {
         document.insert(key, serde_yaml_ng::Value::from(script));
@@ -359,6 +404,18 @@ fn prepare_restored_verge(path: &Path, local: &LocalRestoreSettings, keep_tun: b
         "Cannot preserve local startup or protection settings"
     );
     std::fs::write(path, yaml)?;
+    Ok(())
+}
+
+/// A backup from 1.1.2 or earlier holds the DNS preset that startup replaces; replacing it here keeps
+/// it out of the session that restores the backup.
+fn prepare_restored_dns(path: &Path) -> Result<(), Error> {
+    let bytes = std::fs::read(path)?;
+    if let Ok(saved) = std::str::from_utf8(&bytes)
+        && let Some(file) = crate::utils::init::replace_earlier_dns_config(saved)?
+    {
+        std::fs::write(path, file)?;
+    }
     Ok(())
 }
 
@@ -398,7 +455,14 @@ pub(crate) fn extract_backup_with_protection<R: Read + Seek>(
     }
     for (path, _) in &entries {
         if path.to_str().is_some_and(|name| paths::matches_component(name, dirs::VERGE_CONFIG)) {
-            prepare_restored_verge(&staged.join(path), local, pending_protection || local.abysse_kill_switch == Some(true))?;
+            prepare_restored_verge(
+                &staged.join(path),
+                local,
+                pending_protection || local.abysse_kill_switch == Some(true),
+                &destination.join(dirs::ENCRYPTION_KEY),
+            )?;
+        } else if path.to_str().is_some_and(|name| paths::matches_component(name, DNS_CONFIG)) {
+            prepare_restored_dns(&staged.join(path))?;
         }
     }
 

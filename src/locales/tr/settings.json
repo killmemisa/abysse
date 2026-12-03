@@ -238,10 +238,6 @@
         "busy": "Wait for the current check to finish",
         "integerRange": "Enter a whole number from {{min}} to {{max}}",
         "invalidUrl": "Enter a valid HTTP or HTTPS address"
-      },
-      "deep": {
-        "title": "Deep check button",
-        "hint": "Adds a button to the server list that downloads 1 MB through each listed server in turn. It finds servers that pass the delay check but cut the transfer after 16–20 KB, the way Russian DPI does. About 1 MB of traffic per server."
       }
     },
     "geoData": {
@@ -337,9 +333,6 @@
       "advanced": {
         "title": "Abysse Gelişmiş Ayarı",
         "tooltips": {
-          "backupInfo": "WebDAV yedekleme yapılandırma dosyalarını destekler",
-          "openConfDir": "Yazılım anormal çalışıyorsa, bu klasördeki tüm dosyaları YEDEKLEYİN ve silin, ardından yazılımı yeniden başlatın",
-          "liteMode": "GUI'yi kapatın ve yalnızca çekirdeği çalışır durumda tutun",
           "autoCheckUpdates": "After the start and every 6 hours"
         },
         "actions": {
@@ -362,7 +355,6 @@
           "openLogsDir": "Günlük Dizinini Aç",
           "checkUpdates": "Güncellemeleri Kontrol Et",
           "openDevTools": "Geliştirici Araçları",
-          "liteModeSettings": "Hafif Mod Ayarları",
           "exit": "Çıkış",
           "exportDiagnostics": "Tanılama Bilgilerini Dışa Aktar",
           "vergeVersion": "Abysse Sürümü",
@@ -468,24 +460,6 @@
       "variants": {
         "release": "Kararlı Sürüm",
         "alpha": "Alfa Sürümü"
-      }
-    },
-    "liteMode": {
-      "title": "Hafif Mod Ayarları",
-      "actions": {
-        "enterNow": "Şimdi Hafif Moda Gir"
-      },
-      "toggles": {
-        "autoEnter": "Otomatik Hafif Moda Gir"
-      },
-      "tooltips": {
-        "autoEnter": "Pencere belirli bir süre kapatıldıktan sonra Hafif Modun otomatik olarak etkinleştirilmesi için etkinleştirin"
-      },
-      "fields": {
-        "delay": "Otomatik Hafif Mod Giriş Gecikmesi"
-      },
-      "messages": {
-        "autoEnterHint": "Pencere kapatıldığında, Hafif Mod {{n}} dakika sonra otomatik olarak etkinleştirilecek"
       }
     },
     "backup": {
@@ -813,7 +787,6 @@
         "openOrCloseDashboard": "Kontrol Panelini Aç/Kapat",
         "toggleSystemProxy": "Sistem Vekil'ini Etkinleştir/Devre Dışı Bırak",
         "toggleTunMode": "Tun Modunu Etkinleştir/Devre Dışı Bırak",
-        "entryLightweightMode": "Hafif Moda Gir",
         "direct": "Doğrudan Mod",
         "reactivateProfiles": "Profilleri Yeniden Etkinleştir"
       }
@@ -1008,7 +981,6 @@
     },
     "groups": {
       "traffic": "Trafik Abysse'e nasıl ulaşır",
-      "lan": "Yerel ağ, bağlantı noktaları ve DNS",
       "window": "Pencere ve tepsi",
       "core": "Çekirdek",
       "sections": "Bölümler",

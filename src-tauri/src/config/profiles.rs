@@ -293,6 +293,17 @@ impl IProfiles {
         bail!("failed to find the profile item \"uid:{uid}\"")
     }
 
+    /// Changes what the person chose about a subscription's servers, in memory only.
+    pub(crate) fn tune_servers(&mut self, uid: &str, change: impl FnOnce(&mut PrfItem)) -> Result<()> {
+        let item = self
+            .items
+            .as_mut()
+            .and_then(|items| items.iter_mut().find(|item| item.uid.as_deref() == Some(uid)))
+            .with_context(|| format!("failed to find the profile item \"uid:{uid}\""))?;
+        change(item);
+        Ok(())
+    }
+
     fn validate_profile_file(file: &str) -> Result<()> {
         let mut components = Path::new(file).components();
         if file.is_empty()

@@ -16,31 +16,18 @@ import {
 import { withAbysseComponents } from '@/components/abysse/mui-theme'
 import { useSetThemeMode } from '@/services/states'
 
-// Monochrome's MUI palette: one muted rose stands for errors and warnings, so a
+// Dreamcore's MUI palette: one muted rose stands for errors and warnings, so a
 // problem still reads at a glance without a second colour in the interface.
-const MONO_PALETTES = {
-  dark: {
-    mode: 'dark',
-    primary: { main: '#eceef3' },
-    secondary: { main: '#ffffff' },
-    info: { main: '#c4c9d3' },
-    error: { main: '#e2a3ab' },
-    warning: { main: '#e7c8c3' },
-    success: { main: '#ffffff' },
-    text: { primary: '#f1f2f5', secondary: '#b2b6bf' },
-    background: { default: '#0e0f12', paper: '#17181c' },
-  },
-  light: {
-    mode: 'light',
-    primary: { main: '#25272d' },
-    secondary: { main: '#3b3e46' },
-    info: { main: '#555b68' },
-    error: { main: '#9b4753' },
-    warning: { main: '#8a5d55' },
-    success: { main: '#1f2126' },
-    text: { primary: '#1b1c21', secondary: '#4a4d56' },
-    background: { default: '#eceef2', paper: '#f7f8fa' },
-  },
+const MONO_PALETTE = {
+  mode: 'dark',
+  primary: { main: '#eceef3' },
+  secondary: { main: '#ffffff' },
+  info: { main: '#c4c9d3' },
+  error: { main: '#e2a3ab' },
+  warning: { main: '#e7c8c3' },
+  success: { main: '#ffffff' },
+  text: { primary: '#f1f2f5', secondary: '#b2b6bf' },
+  background: { default: '#0e0f12', paper: '#17181c' },
 } as const
 
 export const useCustomTheme = () => {
@@ -51,8 +38,9 @@ export const useCustomTheme = () => {
     abysse_cosmic_enabled: motion,
     abysse_style: style,
   } = useAppearance()
-  const { mono, light } = styleTone(style)
-  const mode = light ? 'light' : 'dark'
+  const { mono } = styleTone(style)
+  // Both styles are dark.
+  const mode = 'dark'
   const setMode = useSetThemeMode()
   useEffect(() => {
     setMode(mode)
@@ -66,7 +54,7 @@ export const useCustomTheme = () => {
             values: { xs: 0, sm: 650, md: 900, lg: 1200, xl: 1536 },
           },
           palette: mono
-            ? MONO_PALETTES[mode]
+            ? MONO_PALETTE
             : {
                 mode: 'dark',
                 primary: { main: muiAccent(hue, lightness) },
@@ -85,7 +73,7 @@ export const useCustomTheme = () => {
           shadows: Array(25).fill('none') as Shadows,
         }),
       ),
-    [hue, lightness, mono, mode],
+    [hue, lightness, mono],
   )
   useEffect(() => {
     const root = document.documentElement
@@ -104,11 +92,11 @@ export const useCustomTheme = () => {
     }
     const vars = {
       ...(mono
-        ? monochromeVars(light, hue, lightness)
+        ? monochromeVars(hue, lightness)
         : themeVars(hue, lightness)),
       '--abysse-font-family': ABYSSE_FONT,
-      '--divider-color': mono ? (light ? '#d4d7dd' : '#2a2b31') : '#2c2b32',
-      '--background-color': mono ? (light ? '#eceef2' : '#0e0f12') : '#101014',
+      '--divider-color': mono ? '#2a2b31' : '#2c2b32',
+      '--background-color': mono ? '#0e0f12' : '#101014',
       '--selection-color': theme.palette.primary.main,
       '--primary-main': theme.palette.primary.main,
       '--background-color-alpha': alpha(theme.palette.primary.main, 0.1),
@@ -129,6 +117,6 @@ export const useCustomTheme = () => {
       for (const key of ['--app-cursor-default', '--app-cursor-pointer'])
         root.style.setProperty(key, style.getPropertyValue(key))
     }
-  }, [hue, lightness, cursor, motion, theme, mono, light, mode])
+  }, [hue, lightness, cursor, motion, theme, mono])
   return { theme }
 }

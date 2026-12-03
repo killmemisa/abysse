@@ -349,23 +349,6 @@ export default function SettingPing() {
             />
           </SettingItem>
         )}
-        <SettingItem
-          label={t('settings.sections.serverCheck.deep.title')}
-          secondary={t('settings.sections.serverCheck.deep.hint')}
-        >
-          <Switch
-            checked={!!verge?.abysse_deep_check}
-            disabled={disabled}
-            slotProps={{
-              input: {
-                'aria-label': t('settings.sections.serverCheck.deep.title'),
-              },
-            }}
-            onChange={(_, checked) =>
-              void save(() => patchVerge({ abysse_deep_check: checked }))
-            }
-          />
-        </SettingItem>
       </SettingList>
       <Popover
         open={!!infoAnchor}

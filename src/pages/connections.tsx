@@ -11,12 +11,12 @@ import { hostIcon, processIcon } from '@/components/connection/service-icons'
 import {
   declaredCountry,
   localeOf,
-  nodeLabel,
   withoutFlag,
 } from '@/components/orbita/countries'
 import { Flag } from '@/components/orbita/flag'
 import { OrbitaIcon } from '@/components/profile/orbita-icon'
 import { useConnectionData } from '@/hooks/use-connection-data'
+import { serverLabel, useServerMarks } from '@/hooks/use-server-marks'
 import { useVisibility } from '@/hooks/use-visibility'
 import { mutate } from '@/services/mutate'
 import { showNotice } from '@/services/notice-service'
@@ -138,12 +138,13 @@ function Rate({ value, idle }: { value: number; idle: string }) {
 
 const ConnectionsPage = () => {
   const { t, i18n } = useTranslation()
+  const serverMarks = useServerMarks()
   const route = (node: string) =>
     node === 'DIRECT'
       ? t('shared.routes.direct')
       : node === 'REJECT'
         ? t('shared.routes.reject')
-        : nodeLabel(node, i18n.resolvedLanguage || 'en')
+        : serverLabel(node, i18n.resolvedLanguage || 'en', serverMarks)
   const pageVisible = useVisibility()
   const [kind, setKind] = useState<Kind>('active')
   const [query, setQuery] = useState('')

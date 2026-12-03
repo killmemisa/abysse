@@ -26,6 +26,7 @@ pub static BACKUP_DIR: &str = "abysse-backup-dev";
 pub static CLASH_CONFIG: &str = "config.yaml";
 pub static VERGE_CONFIG: &str = "verge.yaml";
 pub static PROFILE_YAML: &str = "profiles.yaml";
+pub static ENCRYPTION_KEY: &str = ".encryption_key";
 
 /// Uses the same platform data resolver as Tauri, including before its handle exists.
 pub fn app_home_dir() -> Result<PathBuf> {
@@ -151,7 +152,7 @@ pub fn path_to_str(path: &Path) -> Result<&str> {
 }
 
 pub(crate) fn encryption_key_path() -> Result<PathBuf> {
-    Ok(app_home_dir()?.join(".encryption_key"))
+    Ok(app_home_dir()?.join(ENCRYPTION_KEY))
 }
 
 pub fn get_encryption_key() -> Result<Vec<u8>> {

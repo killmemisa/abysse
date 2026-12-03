@@ -1,5 +1,4 @@
 import {
-  Autocomplete,
   Box,
   Button,
   Chip,
@@ -35,14 +34,10 @@ import { useDisplayedMixedPort } from '@/hooks/use-displayed-mixed-port'
 import { useSystemProxyState } from '@/hooks/use-system-proxy-state'
 import { useVerge } from '@/hooks/use-verge'
 import { useSystemData } from '@/providers/app-data-context'
-import {
-  getEmbeddedServerPort,
-  getNetworkInterfacesInfo,
-  getSystemHostname,
-} from '@/services/cmds'
+import { getEmbeddedServerPort } from '@/services/cmds'
 import { showNotice } from '@/services/notice-service'
-import { debugLog } from '@/utils/debug'
 import getSystem from '@/utils/get-system'
+import { SYSTEM_PROXY_HOST } from '@/utils/system-proxy'
 
 import { settingDialogContentSx } from './setting-styles'
 
@@ -101,7 +96,6 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
   const [pacEditorSavedValue, setPacEditorSavedValue] = useState(DEFAULT_PAC)
   const [saving, setSaving] = useState(false)
   const { verge, patchVerge, mutateVerge } = useVerge()
-  const [hostOptions, setHostOptions] = useState<string[]>([])
 
   const { indicator: isProxyReallyEnabled, invalidateProxyState } =
     useSystemProxyState()
@@ -115,7 +109,6 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
     use_default_bypass,
     system_proxy_bypass,
     proxy_guard_duration,
-    proxy_host,
   } = verge ?? {}
 
   const [value, setValue] = useState({
@@ -126,7 +119,6 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
     use_default: use_default_bypass ?? true,
     pac: proxy_auto_config,
     pac_content: pac_file_content ?? DEFAULT_PAC,
-    proxy_host: proxy_host ?? '127.0.0.1',
   })
   const [embeddedServerPort, setEmbeddedServerPort] = useState<number | null>(
     null,
@@ -155,18 +147,18 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
     const isPacMode = value.pac ?? false
 
     if (isPacMode) {
-      const host = value.proxy_host || '127.0.0.1'
-      return `${host}:${displayedMixedPort}`
+      return `${SYSTEM_PROXY_HOST}:${displayedMixedPort}`
     } else {
       return systemProxyAddress
     }
-  }, [value.pac, value.proxy_host, displayedMixedPort, systemProxyAddress])
-  const getCurrentPacUrl = useMemo(() => {
-    const host = value.proxy_host || '127.0.0.1'
-    return embeddedServerPort
-      ? `http://${host}:${embeddedServerPort}/commands/pac`
-      : '-'
-  }, [embeddedServerPort, value.proxy_host])
+  }, [value.pac, displayedMixedPort, systemProxyAddress])
+  const getCurrentPacUrl = useMemo(
+    () =>
+      embeddedServerPort
+        ? `http://${SYSTEM_PROXY_HOST}:${embeddedServerPort}/commands/pac`
+        : '-',
+    [embeddedServerPort],
+  )
 
   const bypassError =
     value.enable_bypass_check &&
@@ -202,61 +194,10 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
         use_default: use_default_bypass ?? true,
         pac: proxy_auto_config,
         pac_content: pac_file_content ?? DEFAULT_PAC,
-        proxy_host: proxy_host ?? '127.0.0.1',
       })
-      fetchNetworkInterfaces()
     },
     close: () => setOpen(false),
   }))
-
-  const fetchNetworkInterfaces = async () => {
-    try {
-      const interfaces = await getNetworkInterfacesInfo()
-      const ipAddresses: string[] = []
-
-      interfaces.forEach((iface) => {
-        iface.addr.forEach((address) => {
-          if (address.V4?.ip) {
-            ipAddresses.push(address.V4.ip)
-          }
-          if (address.V6?.ip) {
-            ipAddresses.push(address.V6.ip)
-          }
-        })
-      })
-
-      let hostname = ''
-      try {
-        hostname = await getSystemHostname()
-        debugLog('获取到主机名:', hostname)
-      } catch (err) {
-        console.error('获取主机名失败:', err)
-      }
-
-      const options = ['127.0.0.1', 'localhost']
-
-      if (hostname) {
-        if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
-          hostname = `${hostname}.local`
-          options.push(hostname)
-          debugLog('主机名已添加到选项中:', hostname)
-        } else {
-          debugLog('主机名与已有选项重复:', hostname)
-        }
-      } else {
-        debugLog('主机名为空')
-      }
-
-      options.push(...ipAddresses)
-
-      const uniqueOptions = Array.from(new Set(options))
-      debugLog('最终选项列表:', uniqueOptions)
-      setHostOptions(uniqueOptions)
-    } catch (error) {
-      console.error('获取网络接口失败:', error)
-      setHostOptions(['127.0.0.1', 'localhost'])
-    }
-  }
 
   const onSave = useLockFn(async () => {
     if (value.duration < 1) {
@@ -271,22 +212,6 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
       !validReg.test(value.bypass)
     ) {
       showNotice.error('settings.modals.sysproxy.messages.invalidBypass')
-      return
-    }
-
-    const ipv4Regex =
-      /^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
-    const ipv6Regex =
-      /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/
-    const hostnameRegex =
-      /^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$/
-
-    if (
-      !ipv4Regex.test(value.proxy_host) &&
-      !ipv6Regex.test(value.proxy_host) &&
-      !hostnameRegex.test(value.proxy_host)
-    ) {
-      showNotice.error('settings.modals.sysproxy.messages.invalidProxyHost')
       return
     }
 
@@ -316,26 +241,13 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
 
     let pacContent = value.pac_content
     if (pacContent) {
-      pacContent = pacContent.replace(/%proxy_host%/g, value.proxy_host)
+      pacContent = pacContent.replace(/%proxy_host%/g, SYSTEM_PROXY_HOST)
       const mixedPortStr = displayedMixedPort.toString()
       pacContent = pacContent.replace(/%mixed-port%/g, mixedPortStr)
     }
 
     if (pacContent !== pac_file_content) {
       patch.pac_file_content = pacContent
-    }
-
-    let proxyHost = value.proxy_host
-    if (
-      ipv6Regex.test(proxyHost) &&
-      !proxyHost.startsWith('[') &&
-      !proxyHost.endsWith(']')
-    ) {
-      proxyHost = `[${proxyHost}]`
-    }
-
-    if (proxyHost !== proxy_host) {
-      patch.proxy_host = proxyHost
     }
 
     Promise.resolve().then(async () => {
@@ -406,33 +318,6 @@ export const SysproxyViewer = forwardRef<DialogRef>((props, ref) => {
             </FlexBox>
           )}
         </BaseFieldset>
-        <ListItem sx={{ padding: '5px 2px' }}>
-          <ListItemText
-            primary={t('settings.modals.sysproxy.fields.proxyHost')}
-          />
-          <Autocomplete
-            size="small"
-            sx={{ width: 150 }}
-            options={hostOptions}
-            value={value.proxy_host}
-            freeSolo
-            renderInput={(params) => (
-              <TextField {...params} placeholder="127.0.0.1" size="small" />
-            )}
-            onChange={(_, newValue) => {
-              setValue((v) => ({
-                ...v,
-                proxy_host: newValue || '127.0.0.1',
-              }))
-            }}
-            onInputChange={(_, newInputValue) => {
-              setValue((v) => ({
-                ...v,
-                proxy_host: newInputValue || '127.0.0.1',
-              }))
-            }}
-          />
-        </ListItem>
         <ListItem sx={{ padding: '5px 2px' }}>
           <ListItemText
             primary={t('settings.modals.sysproxy.fields.usePacMode')}

@@ -301,3 +301,236 @@ test('queues a server listed after a nested group before that group, which keeps
     ['Fastest', 'main'],
   ])
 })
+
+test('a stopped Abysse Ping starts no further server, records the one out and waits from the stop', async () => {
+  const manager = new DelayManager()
+  manager.configure({ abysse_ping: true })
+  const [a, b, c] = [node('a'), node('b'), node('c')]
+  let finish!: (value: { status: 'passed'; delay: number }) => void
+  vi.mocked(abyssePing).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve
+      }),
+  )
+  const run = manager.checkGroupsDelay([{ group: 'g', members: [a, b, c] }], 8000)
+  expect(manager.ping.getSnapshot()).toMatchObject({ running: true, total: 3 })
+  manager.stop()
+  // The button leaves the run at once; the queue stays closed until the measurement is in.
+  expect(manager.ping.getSnapshot()).toMatchObject({
+    running: false,
+    settling: true,
+    cooldownUntil: Date.now() + 10000,
+  })
+  expect(manager.canStartPing).toBe(false)
+  expect(manager.hasActiveChecks).toBe(true)
+  finish({ status: 'passed', delay: 64 })
+  await vi.advanceTimersByTimeAsync(2000)
+  await run
+  expect(abyssePing).toHaveBeenCalledTimes(1)
+  expect(manager.getDelay(a, 'g')).toBe(64)
+  expect(manager.getDelay(b, 'g')).toBe(-1)
+  expect(manager.getDelay(c, 'g')).toBe(-1)
+  expect(manager.ping.getSnapshot()).toMatchObject({ settling: false })
+  expect(manager.hasActiveChecks).toBe(false)
+})
+
+test('one server alone waits only the pause between servers before the next check', async () => {
+  const manager = new DelayManager()
+  manager.configure({ abysse_ping: true })
+  await manager.checkDelay(node('one'), 'g', 8000, true)
+  expect(manager.ping.getSnapshot().cooldownUntil).toBe(Date.now() + 1000)
+  await vi.advanceTimersByTimeAsync(1000)
+  await manager.checkDelay(node('two'), 'g', 8000, true)
+  expect(abyssePing).toHaveBeenCalledTimes(2)
+})
+
+test('a stopped standard check starts no further server and puts back what it never measured', async () => {
+  const manager = new DelayManager()
+  const members = ['a', 'b', 'c', 'd'].map((name) => node(name))
+  manager.setDelay(members[3], 'g', 88)
+  const finishes: ((value: { delay: number }) => void)[] = []
+  vi.mocked(delayProxyByName).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finishes.push(resolve)
+      }),
+  )
+  const run = manager.checkListDelay(members, 'g', 10000, 2)
+  await vi.advanceTimersByTimeAsync(250)
+  expect(manager.getRun()).toMatchObject({ running: true, total: 4, completed: 0 })
+  manager.stop()
+  expect(manager.getRun()).toMatchObject({ running: true, stopping: true })
+  finishes.forEach((finish) => finish({ delay: 50 }))
+  await vi.runAllTimersAsync()
+  await run
+  expect(delayProxyByName).toHaveBeenCalledTimes(2)
+  expect(manager.getDelay(members[0], 'g')).toBe(50)
+  expect(manager.getDelay(members[2], 'g')).toBe(-1)
+  expect(manager.getDelay(members[3], 'g')).toBe(88)
+  expect(manager.getRun()).toMatchObject({ running: false, stopping: false })
+  vi.mocked(delayProxyByName).mockImplementation(async () => ({ delay: 123 }))
+})
+
+test('while a stopped standard run is still out, no standard check starts anywhere', async () => {
+  const manager = new DelayManager()
+  const finishes: ((value: { delay: number }) => void)[] = []
+  vi.mocked(delayProxyByName).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finishes.push(resolve)
+      }),
+  )
+  const a = node('a')
+  const runA = manager.checkListDelay([a, node('a2')], 'A', 10000, 1)
+  await vi.advanceTimersByTimeAsync(10)
+  expect(manager.getTestingGroups().has('A')).toBe(true)
+  manager.stop()
+  expect(manager.getRun().stopping).toBe(true)
+  // Another group, one server and a whole run are all refused until the run is in.
+  await manager.checkListDelay([node('b')], 'B', 10000)
+  await manager.checkDelay(node('c'), 'C', 10000, true)
+  expect(await manager.checkGroupsDelay([{ group: 'D', members: [node('d')] }], 10000)).toBe(false)
+  expect(delayProxyByName).toHaveBeenCalledTimes(1)
+  expect(manager.getTestingGroups().has('B')).toBe(false)
+  finishes[0]({ delay: 40 })
+  await vi.runAllTimersAsync()
+  await runA
+  expect(manager.getRun()).toMatchObject({ running: false, stopping: false })
+  expect(manager.getTestingGroups().size).toBe(0)
+  // Once it is in, a new run is a run of its own and stops on its own.
+  const runB = manager.checkListDelay([node('b'), node('b2')], 'B', 10000, 1)
+  await vi.advanceTimersByTimeAsync(10)
+  expect(manager.getRun()).toMatchObject({ running: true, stopping: false, total: 2 })
+  manager.stop()
+  finishes[1]({ delay: 50 })
+  await vi.runAllTimersAsync()
+  await runB
+  expect(delayProxyByName).toHaveBeenCalledTimes(2)
+  vi.mocked(delayProxyByName).mockImplementation(async () => ({ delay: 123 }))
+})
+
+test('a server a stopped run never reached shows what it showed before, with its own time', async () => {
+  const manager = new DelayManager()
+  const finishes: ((value: { delay: number }) => void)[] = []
+  vi.mocked(delayProxyByName).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finishes.push(resolve)
+      }),
+  )
+  const [a, b, c, d] = ['a', 'b', 'c', 'd'].map((name) => node(name))
+  const old = manager.setDelay(b, 'g', 77)
+  await vi.advanceTimersByTimeAsync(5000)
+  // A wait marker left by another check is never put back.
+  manager.setDelay(c, 'g', -2)
+  const run = manager.checkListDelay([a, b, c, d], 'g', 10000, 1)
+  await vi.advanceTimersByTimeAsync(10)
+  // A second batch of the same group does not start.
+  await manager.checkListDelay([a], 'g', 10000)
+  expect(delayProxyByName).toHaveBeenCalledTimes(1)
+  // Another check writes d while the run is out: its result wins.
+  const fresh = manager.setDelay(d, 'g', 66)
+  manager.stop()
+  finishes[0]({ delay: 40 })
+  await vi.runAllTimersAsync()
+  await run
+  expect(manager.getDelay(a, 'g')).toBe(40)
+  expect(manager.getDelayUpdate(b, 'g')).toEqual(old)
+  expect(manager.getDelay(c, 'g')).toBe(-1)
+  expect(manager.getDelayUpdate(d, 'g')).toEqual(fresh)
+  vi.mocked(delayProxyByName).mockImplementation(async () => ({ delay: 123 }))
+})
+
+test('a stopped run of several groups puts back the groups it never reached', async () => {
+  const manager = new DelayManager()
+  const finishes: ((value: { delay: number }) => void)[] = []
+  vi.mocked(delayProxyByName).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finishes.push(resolve)
+      }),
+  )
+  const [a, b] = [node('a'), node('b')]
+  const kept = manager.setDelay(b, 'second', 91)
+  const run = manager.checkGroupsDelay(
+    [
+      { group: 'first', members: [a] },
+      { group: 'second', members: [b] },
+    ],
+    10000,
+  )
+  await vi.advanceTimersByTimeAsync(10)
+  expect(manager.getDelay(b, 'second')).toBe(-1)
+  manager.stop()
+  finishes[0]({ delay: 33 })
+  await vi.runAllTimersAsync()
+  await run
+  expect(manager.getDelay(a, 'first')).toBe(33)
+  expect(manager.getDelayUpdate(b, 'second')).toEqual(kept)
+  vi.mocked(delayProxyByName).mockImplementation(async () => ({ delay: 123 }))
+})
+
+test('a stopped Abysse Ping puts back the results of the servers it never reached', async () => {
+  const manager = new DelayManager()
+  manager.configure({ abysse_ping: true })
+  const [a, b] = [node('a'), node('b')]
+  const kept = manager.setDelay(b, 'g', 58)
+  let finish!: (value: { status: 'passed'; delay: number }) => void
+  vi.mocked(abyssePing).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve
+      }),
+  )
+  const run = manager.checkGroupsDelay([{ group: 'g', members: [a, b] }], 8000)
+  expect(manager.getTestingGroups().has('g')).toBe(true)
+  manager.stop()
+  finish({ status: 'passed', delay: 61 })
+  await vi.advanceTimersByTimeAsync(2000)
+  await run
+  expect(manager.getDelay(a, 'g')).toBe(61)
+  expect(manager.getDelayUpdate(b, 'g')).toEqual(kept)
+  expect(manager.getTestingGroups().size).toBe(0)
+})
+
+test('a stop during the stagger of a wide batch leaves no wait marker behind', async () => {
+  for (const stopAt of [50, 'mid'] as const) {
+    vi.mocked(delayProxyByName).mockClear()
+    const manager = new DelayManager()
+    const finishes: ((value: { delay: number }) => void)[] = []
+    vi.mocked(delayProxyByName).mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          finishes.push(resolve)
+        }),
+    )
+    const members = Array.from({ length: 25 }, (_, index) => node(`n${index}`))
+    const kept = members.map((member, index) =>
+      manager.setDelay(member, 'wide', 100 + index),
+    )
+    const run = manager.checkListDelay(members, 'wide', 10000, 36)
+    if (stopAt === 'mid') {
+      // Ten workers out; answer three so their workers take the next servers and stagger.
+      await vi.advanceTimersByTimeAsync(250)
+      finishes.slice(0, 3).forEach((finish) => finish({ delay: 40 }))
+      await vi.advanceTimersByTimeAsync(1)
+    } else await vi.advanceTimersByTimeAsync(stopAt)
+    manager.stop()
+    for (let round = 0; round < 5; round++) {
+      finishes.forEach((finish) => finish({ delay: 40 }))
+      await vi.runAllTimersAsync()
+    }
+    await run
+    const measured = new Set(
+      vi.mocked(delayProxyByName).mock.calls.map(([name]) => name),
+    )
+    members.forEach((member, index) => {
+      const shown = manager.getDelayUpdate(member, 'wide')
+      expect(shown?.delay, `${stopAt} ${member.ref.name}`).not.toBe(-2)
+      if (!measured.has(member.ref.name)) expect(shown).toEqual(kept[index])
+    })
+    expect(measured.size).toBeLessThan(members.length)
+  }
+  vi.mocked(delayProxyByName).mockImplementation(async () => ({ delay: 123 }))
+})

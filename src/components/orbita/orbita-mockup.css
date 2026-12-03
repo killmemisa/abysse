@@ -514,9 +514,9 @@
     height: 46px; padding: 0 10px; border-radius: 11px; text-align: left;
     color: var(--ink-2); transition: background .15s, color .15s;
   }
-  .srow:hover, .srow.is-focus { background: rgba(255, 255, 255, .05); color: var(--ink); }
-  .srow.is-selected { background: linear-gradient(90deg, var(--a18), var(--a08) 65%, var(--a04)); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(.08 * var(--spec))); }
-  .srow > .ic { width: 16px; height: 16px; color: var(--accent-hi); }
+  .srow:hover, .srow-line:hover > .srow, .srow.is-focus { background: rgba(255, 255, 255, .05); color: var(--ink); }
+  /* the chosen row has no check mark: its accent ring tells it from the row under the pointer */
+  .srow.is-selected { background: linear-gradient(90deg, var(--a18), var(--a08) 65%, var(--a04)); color: var(--ink); box-shadow: inset 0 0 0 1px var(--a26), inset 0 1px 0 rgba(255, 255, 255, calc(.08 * var(--spec))); }
   .srow-name { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
   .srow-name strong { font-size: 13px; font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .srow-name small { display: flex; gap: 4px; margin-top: 2px; }
